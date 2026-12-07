@@ -16,7 +16,7 @@
     } catch (e) {}
   })();
 </script>
-<meta name="description" content="인생 2회차: 루저의 역습 — 1화 20컷 확장판. 다시 돌아온 스무 살, 이번엔 다르다. 2화부터 50화까지 순차 연재 예정.">
+<meta name="description" content="인생 2회차: 루저의 역습 — 1화·2화 각 20컷 공개. 첫 번째 반전, 그놈들 앞에서의 등장. 3화부터 50화까지 순차 연재 예정.">
 <title>인생 2회차: 루저의 역습</title>
 <style>
   /* ── tokens ───────────────────────────────────────────── */
@@ -333,6 +333,7 @@
   a.next:hover{border-color:var(--accent)}
   a.next:active{transform:translateY(1px)}
   .next-bg.ep1{background-image:url("ep1-cut20.jpg");background-position:50% 40%}
+  .next-bg.ep2{background-image:url("ep2-cut20.jpg");background-position:50% 42%}
   .next-bg{
     position:absolute;inset:0;
     background-image:url("cover.jpg");background-size:cover;background-position:50% 28%;
@@ -567,7 +568,7 @@
         <div class="badges">
           <span class="badge ep" id="epBadge">EP.01</span>
           <span class="badge free">무료</span>
-          <span class="badge ongoing">1화 20컷</span>
+          <span class="badge ongoing">1·2화 20컷씩</span>
         </div>
         <h1 id="epTitle">다시 돌아온 스무 살,<br>이번엔 다르다</h1>
         <p class="byline">글·그림 <b>홀리쉣</b> · <span id="epDate">2026.12.07</span> 연재</p>
@@ -578,7 +579,7 @@
           <span class="dot" aria-hidden="true"></span>
           <span>댓글 <span id="statComments">1,204</span></span>
           <span class="dot" aria-hidden="true"></span>
-          <span>2화 ~ 50화 연재 예정</span>
+          <span>3화 ~ 50화 연재 예정</span>
         </div>
 
         <div class="ep-pick">
@@ -595,11 +596,16 @@
               <span class="t">다시 돌아온 스무 살, 이번엔 다르다<small>2026.12.07 · 20컷 · 25분</small></span>
               <span class="now">읽는 중</span>
             </button>
-            <button class="ep-item" type="button" disabled aria-disabled="true">
+            <button class="ep-item" type="button" data-ep="2">
               <span class="n">2</span>
-              <span class="t">2화 ~ 50화<small>연재 예정</small></span>
+              <span class="t">첫 번째 반전, 그놈들 앞에서의 등장<small>2026.12.07 · 20컷 · 25분</small></span>
+              <span class="now">읽는 중</span>
             </button>
-            <p class="note">1화는 20컷으로 완결 공개. 2화부터 50화까지 순차 연재 예정이에요.</p>
+            <button class="ep-item" type="button" disabled aria-disabled="true">
+              <span class="n">3</span>
+              <span class="t">3화 ~ 50화<small>연재 예정</small></span>
+            </button>
+            <p class="note">1화·2화는 각 20컷으로 공개. 3화부터 50화까지 순차 연재 예정이에요.</p>
           </div>
         </div>
       </div>
@@ -888,26 +894,337 @@
       <nav class="ep-nav" aria-label="회차 이동">
         <span class="is-off">‹ 이전 화</span>
         <span class="is-off">현재 화 · 1화</span>
-        <span class="is-off">2화 준비 중</span>
+        <a href="#ep2">2화 보기 ›</a>
+      </nav>
+
+      <a class="next" href="#ep2" aria-label="2화 보기">
+        <div class="next-bg ep2" aria-hidden="true"></div>
+        <div class="next-in">
+          <img class="next-thumb" src="ep2-cut01.jpg" alt="" width="48" height="62">
+          <div class="next-t">
+            <span class="next-k">2화 · 20컷</span>
+            <h3>첫 번째 반전, 그놈들 앞에서의 등장</h3>
+            <p>2014년 3월 3일. 12년 만의 캠퍼스, 그리고 그 선배</p>
+          </div>
+          <span class="next-go" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg>
+          </span>
+        </div>
+      </a>
+
+      <a class="cta" href="#ep2">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h13M12 5l7 7-7 7"/></svg>
+        2화 바로 읽기
+      </a>
+      <p class="cta-sub">1화 20컷 · 2화 20컷 공개 · 3화부터 50화까지 순차 연재</p>
+    </section>
+
+  </div>
+
+  <!-- ═══════════ 2화 (20컷) ═══════════ -->
+  <div class="ep-view" id="view-2" hidden>
+
+    <div class="reader" id="reader-2">
+
+      <!-- CUT 1 -->
+      <figure class="panel">
+        <div class="art">
+          <img src="ep2-cut01.jpg" width="1086" height="1448" fetchpriority="high"
+               alt="2014년 3월 새벽, 파란 여명이 남은 골목길을 회색 후드와 반바지 차림으로 달리는 스무 살 청년. 입김이 하얗게 서린다.">
+          <figcaption class="narration"><b>2014년 3월 3일.</b><br>월요일, 새벽 5시 42분.</figcaption>
+          <span class="sfx small" aria-hidden="true">턱, 턱—</span>
+        </div>
+        <div class="say">
+          <p class="bubble left think">12년 만에, 이 몸으로 달린다.</p>
+          <p class="bubble left think">숨은 차고, 다리는 무겁고. 그래도— 살아 있다.</p>
+        </div>
+      </figure>
+
+      <!-- CUT 2 -->
+      <figure class="panel">
+        <div class="art">
+          <img src="ep2-cut02.jpg" width="1086" height="1448" loading="lazy"
+               alt="이른 아침 대학 캠퍼스의 긴 돌계단을 오르는 청년의 뒷모습. 이마와 목에 땀이 맺혀 있고, 아직 캠퍼스는 비어 있다.">
+          <figcaption class="narration">1회차의 나는, 이 계단을 4년 동안 오르지 않았다.</figcaption>
+        </div>
+        <div class="say">
+          <p class="bubble left">한 칸씩. 천천히.</p>
+          <p class="bubble left think">대신, 오늘은 끝까지.</p>
+        </div>
+      </figure>
+
+      <!-- CUT 3 -->
+      <figure class="panel">
+        <div class="art">
+          <img src="ep2-cut03.jpg" width="1086" height="1448" loading="lazy"
+               alt="낡은 고시원 화장실. 세면대 위로 찬물을 끼얹는 스무 살 청년의 옆모습. 물방울이 튀고 아침 빛이 창문으로 들어온다.">
+          <figcaption class="narration">찬물을 끼얹었다. 잠이, 후회가, 같이 씻겨 내려갔다.</figcaption>
+          <span class="sfx small" aria-hidden="true">촤아—</span>
+        </div>
+        <div class="say">
+          <p class="bubble left">차갑다.</p>
+          <p class="bubble right">이 감각, 오랜만이야.</p>
+        </div>
+      </figure>
+
+      <!-- CUT 4 -->
+      <figure class="panel">
+        <div class="art">
+          <img src="ep2-cut04.jpg" width="1086" height="1448" loading="lazy"
+               alt="깨진 거울 앞. 수건으로 젖은 머리를 닦으며 자신을 바라보는 청년. 볼은 아직 통통하지만 눈빛이 날카롭고, 방은 정돈되어 있다.">
+          <figcaption class="narration">거울 속 볼은 아직 통통하다. 하지만 눈은 달라졌다.</figcaption>
+        </div>
+        <div class="say">
+          <p class="bubble left think">3개월이면 된다. 1회차에 알았더라면.</p>
+          <p class="bubble left">아니, 지금 알았으니까.</p>
+        </div>
+      </figure>
+
+      <!-- CUT 5 -->
+      <figure class="panel">
+        <div class="art">
+          <img src="ep2-cut05.jpg" width="1086" height="1448" loading="lazy"
+               alt="2014년 3월 아침, 대학 정문을 걸어 들어가는 청년. 회색 후드에 검은 백팩, 손에는 작은 수첩. 등교하는 학생들이 배경에 흩어져 있다.">
+          <figcaption class="narration">12년 만의 캠퍼스 공기. 비린 듯, 싸한 봄 냄새.</figcaption>
+        </div>
+        <div class="say">
+          <p class="bubble left think">이 공기를, 나는 그리워했다.</p>
+          <p class="bubble left think">돌아오고 싶었던 게 아니라, 다시 시작하고 싶었던 거다.</p>
+        </div>
+      </figure>
+
+      <!-- CUT 6 -->
+      <figure class="panel">
+        <div class="art">
+          <img src="ep2-cut06.jpg" width="1086" height="1448" loading="lazy"
+               alt="강의동 복도. 지나가는 청년을 힐끗거리며 수군거리는 학생들. 창밖으로 봄볕이 길게 들어온다.">
+          <figcaption class="narration">복도가, 한 박자 늦게 조용해졌다.</figcaption>
+          <span class="sfx small" aria-hidden="true">술렁—</span>
+        </div>
+        <div class="say">
+          <p class="bubble right">쟤… 우리 과 맞아?</p>
+          <p class="bubble right">작년이랑 뭔가 다른데.</p>
+        </div>
+      </figure>
+
+      <!-- CUT 7 -->
+      <figure class="panel">
+        <div class="art">
+          <img src="ep2-cut07.jpg" width="1086" height="1448" loading="lazy"
+               alt="강의동 앞 광장. 벤치에 다리를 꼬고 앉은 잘생긴 복학생 선배와 두 명의 무리. 흰 셔츠를 단정히 입고 거만하게 웃고 있다.">
+          <figcaption class="narration">그리고, 그 웃음소리.</figcaption>
+        </div>
+        <div class="say">
+          <p class="bubble left think">박준혁. 1회차에, 내 200만 원을 들고 사라진 선배.</p>
+          <p class="bubble left think">지금은, 저렇게 잘난 얼굴로 웃고 있지.</p>
+        </div>
+      </figure>
+
+      <!-- CUT 8 -->
+      <figure class="panel">
+        <div class="art">
+          <img src="ep2-cut08.jpg" width="1086" height="1448" loading="lazy"
+               alt="박준혁의 손목 클로즈업. 은색 고급 손목시계와 반지가 햇빛에 반짝이고, 손가락으로 여유롭게 허공을 가리킨다.">
+          <figcaption class="narration">2014년 3월. 저 시계는, 아직 안 팔았다.</figcaption>
+        </div>
+        <div class="say">
+          <p class="bubble right">야, 이번 학기 뭐 들어?</p>
+          <p class="bubble right">형은 졸업 유예. 인생 편하게 살아야지.</p>
+        </div>
+      </figure>
+
+      <!-- CUT 9 -->
+      <figure class="panel">
+        <div class="art">
+          <img src="ep2-cut09.jpg" width="1086" height="1448" loading="lazy"
+               alt="박준혁이 청년의 어깨에 팔을 두르고 귀에 대고 말하는 장면. 뒤에서는 무리 두 명이 비웃고 있고, 청년은 무표정하다.">
+          <figcaption class="narration">선배는, 늘 이렇게 시작했다. 친한 척.</figcaption>
+        </div>
+        <div class="say">
+          <p class="bubble right">어? 이번에도 혼자 왔네?</p>
+          <p class="bubble right">마침 잘됐다. 형이 좋은 거 하나 알려 줄게.</p>
+        </div>
+      </figure>
+
+      <!-- CUT 10 -->
+      <figure class="panel">
+        <div class="art">
+          <img src="ep2-cut10.jpg" width="1086" height="1448" loading="lazy"
+               alt="청년의 얼굴 클로즈업. 담담하고 차가운 눈동자, 굳게 다문 입. 배경에는 흐릿한 박준혁의 손이 어깨에 얹혀 있다.">
+          <figcaption class="narration">1회차의 나는, 이 말에 고개를 끄덕였다.</figcaption>
+        </div>
+        <div class="say">
+          <p class="bubble left think">그때는 그게 호의인 줄 알았다.</p>
+          <p class="bubble left think">이번엔, 다르게 듣는다.</p>
+        </div>
+      </figure>
+
+      <!-- CUT 11 -->
+      <figure class="panel">
+        <div class="art">
+          <img src="ep2-cut11.jpg" width="1086" height="1448" loading="lazy"
+               alt="박준혁이 스마트폰을 내밀며 코인 차트를 보여주는 장면. 캠퍼스 벤치, 무리들이 뒤에서 지켜본다. 청년은 팔짱을 낀 채 듣고 있다.">
+          <figcaption class="narration">선배가 폰을 내밀었다. 초록색 선이, 예쁘게 올라가 있었다.</figcaption>
+        </div>
+        <div class="say">
+          <p class="bubble right">마운트곡스 터진 거 알지? 다들 공포에 질렸잖아.</p>
+          <p class="bubble right">이때 사는 거야. 형이 물량 있는데, 특별히 네게 넘겨줄게.</p>
+        </div>
+      </figure>
+
+      <!-- CUT 12 -->
+      <figure class="panel">
+        <div class="art">
+          <img src="ep2-cut12.jpg" width="1086" height="1448" loading="lazy"
+               alt="스마트폰 화면 클로즈업. 초록색과 빨간색 캔들 차트가 그려져 있고, 마지막 봉이 급격히 꺾여 내려간다. 화면에 글자는 없다.">
+          <figcaption class="narration">화면 아래, 작은 글씨가 깜빡였다. <b>-18%.</b></figcaption>
+        </div>
+        <div class="say">
+          <p class="bubble right">300만 원어치만 가져가. 두 달이면 두 배야.</p>
+          <p class="bubble left think">두 달이면, 반 토막이다.</p>
+        </div>
+      </figure>
+
+      <!-- CUT 13 -->
+      <figure class="panel">
+        <div class="art">
+          <img src="ep2-cut13.jpg" width="1086" height="1448" loading="lazy"
+               alt="한 손을 주머니에 넣은 채 차분하게 말하는 청년. 박준혁의 거만한 미소가 처음으로 흔들리고, 무리들이 시선을 모은다.">
+          <figcaption class="narration">나는, 숫자부터 말했다.</figcaption>
+        </div>
+        <div class="say">
+          <p class="bubble left">선배. 마운트곡스, 2월 28일에 파산보호 신청했어요.</p>
+          <p class="bubble left">85만 비트코인이 사라졌고, 시세는 1월 고점에서 반 토막. 뉴스에 다 나왔어요.</p>
+        </div>
+      </figure>
+
+      <!-- CUT 14 -->
+      <figure class="panel">
+        <div class="art">
+          <img src="ep2-cut14.jpg" width="1086" height="1448" loading="lazy"
+               alt="청년을 똑바로 응시하는 박준혁의 얼굴. 입꼬리가 굳고 눈이 커져 있으며, 이마에 식은땀이 맺힌다.">
+          <figcaption class="narration">선배의 얼굴에서, 웃음이 한 겹 벗겨졌다.</figcaption>
+          <span class="sfx small" aria-hidden="true">철렁</span>
+        </div>
+        <div class="say">
+          <p class="bubble left">지금 사면, 2015년 1월에 20만 원대예요.</p>
+          <p class="bubble left">그거, 좋은 거 타는 게 아니라 <b>물량 받는</b> 거죠. 선배가 물린 거.</p>
+        </div>
+      </figure>
+
+      <!-- CUT 15 -->
+      <figure class="panel">
+        <div class="art">
+          <img src="ep2-cut15.jpg" width="1086" height="1448" loading="lazy"
+               alt="말문이 막힌 박준혁이 입을 반쯤 벌린 채 굳어 있다. 뒤의 무리들은 서로 눈치를 보며 어색하게 웃는다.">
+          <figcaption class="narration">광장이, 조용해졌다.</figcaption>
+        </div>
+        <div class="say">
+          <p class="bubble right">…뭐? 너, 그걸 어떻게.</p>
+          <p class="bubble right">어디서 들은 거야. 기자라도 돼?</p>
+        </div>
+      </figure>
+
+      <!-- CUT 16 -->
+      <figure class="panel">
+        <div class="art">
+          <img src="ep2-cut16.jpg" width="1086" height="1448" loading="lazy"
+               alt="누군가의 손에 든 스마트폰 화면. 빨간 속보 배너와 급락하는 차트가 보이지만 화면에 읽을 수 있는 글자는 없다. 주변은 흐릿하다.">
+          <figcaption class="narration">그때, 옆자리 폰이 울렸다.</figcaption>
+          <div class="phone-chip" aria-hidden="true">
+            <span class="pc-k">속보</span>
+            <strong>마운트곡스, 파산보호 신청</strong>
+            <span class="pc-s">비트코인 -32% · 거래 중단</span>
+          </div>
+        </div>
+        <div class="say">
+          <p class="bubble right">형… 이거 봐.</p>
+          <p class="bubble right">뉴스에 진짜 떴어.</p>
+        </div>
+      </figure>
+
+      <!-- CUT 17 -->
+      <figure class="panel">
+        <div class="art">
+          <img src="ep2-cut17.jpg" width="1086" height="1448" loading="lazy"
+               alt="박준혁의 얼굴 클로즈업. 핏기가 가신 하얀 얼굴, 크게 뜬 눈, 떨리는 입술. 배경의 캠퍼스가 흐릿하다.">
+          <figcaption class="narration">선배의 얼굴이, 종이처럼 하얘졌다.</figcaption>
+        </div>
+        <div class="say">
+          <p class="bubble right">아, 아니야. 이건… 잠깐이야. 다시 오를 거야.</p>
+          <p class="bubble left think">그 말, 1회차에도 들었다.</p>
+        </div>
+      </figure>
+
+      <!-- CUT 18 -->
+      <figure class="panel">
+        <div class="art">
+          <img src="ep2-cut18.jpg" width="1086" height="1448" loading="lazy"
+               alt="주변 학생들이 박준혁을 보며 수군거린다. 한 명은 입을 가리고 놀란 표정, 또 한 명은 고개를 젓는다.">
+          <figcaption class="narration">웃고 있던 얼굴들이, 하나둘 계산을 시작했다.</figcaption>
+          <span class="sfx small" aria-hidden="true">웅성웅성</span>
+        </div>
+        <div class="say">
+          <p class="bubble right">형, 그거 진짜 물린 거야?</p>
+          <p class="bubble right">나한테도 팔려고 했잖아.</p>
+        </div>
+      </figure>
+
+      <!-- CUT 19 -->
+      <figure class="panel">
+        <div class="art">
+          <img src="ep2-cut19.jpg" width="1086" height="1448" loading="lazy"
+               alt="벤치에 힘없이 주저앉은 박준혁. 손목의 비싼 시계를 멍하니 내려다보고, 무리들은 등을 돌려 떠난다. 앞쪽에 청년의 뒷모습.">
+          <figcaption class="narration">비싼 시계가, 갑자기 우스워 보였다.</figcaption>
+        </div>
+        <div class="say">
+          <p class="bubble left think">1회차의 나는, 저 손에 200만 원을 맡겼다.</p>
+          <p class="bubble left think">이번엔, 아무것도 맡기지 않는다.</p>
+        </div>
+      </figure>
+
+      <!-- CUT 20 -->
+      <figure class="panel">
+        <div class="art">
+          <img src="ep2-cut20.jpg" width="1086" height="1448" loading="lazy"
+               alt="봄 햇살이 쏟아지는 계단을 내려가는 청년의 뒷모습. 두 손은 주머니에, 어깨는 펴져 있다. 뒤편 벤치에 작아진 박준혁이 남아 있다.">
+          <figcaption class="narration">계단을 내려왔다. 12년 전의 공기가, 이번엔 다르게 느껴졌다.</figcaption>
+        </div>
+        <div class="say">
+          <p class="bubble left">선배.</p>
+          <p class="bubble left hit">다음엔 내 차례가 아니라, <b>네 차례야.</b></p>
+        </div>
+      </figure>
+
+    </div>
+
+    <section class="end">
+      <span class="end-mark">2화 끝 · 20컷</span>
+      <p class="end-line">다음엔 내 차례가 아니라,<br>네 차례야.</p>
+
+      <nav class="ep-nav" aria-label="회차 이동">
+        <a href="#ep1">‹ 1화 다시 보기</a>
+        <span class="is-off">현재 화 · 2화</span>
+        <span class="is-off">3화 준비 중</span>
       </nav>
 
       <div class="next">
-        <div class="next-bg ep1" aria-hidden="true"></div>
+        <div class="next-bg ep2" aria-hidden="true"></div>
         <div class="next-in">
           <span class="lock" aria-hidden="true">🔒</span>
           <div class="next-t">
-            <span class="next-k">2화 ~ 50화 · 연재 예정</span>
-            <h3>다음 화는 준비 중입니다</h3>
-            <p>1화는 20컷으로 먼저 공개했어요</p>
+            <span class="next-k">3화 ~ 50화 · 연재 예정</span>
+            <h3>3화 · 3평 방에 붙은 첫 번째 전략</h3>
+            <p>4월 15일, 1,200만 원. 그날, 선배의 카톡이 온다</p>
           </div>
         </div>
       </div>
 
-      <a class="cta" href="prompt:인생 2회차 2화도 이어서 만들어 줘!">
+      <a class="cta" href="prompt:인생 2회차 3화도 이어서 만들어 줘!">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v4M12 17v4M3 12h4M17 12h4M5.6 5.6l2.8 2.8M15.6 15.6l2.8 2.8M18.4 5.6l-2.8 2.8M8.4 15.6l-2.8 2.8"/></svg>
-        2화도 만들어 줘
+        3화도 만들어 줘
       </a>
-      <p class="cta-sub">1화 20컷 공개 · 2화부터 50화까지 순차 연재</p>
+      <p class="cta-sub">2화 20컷 공개 · 3화부터 50화까지 순차 연재</p>
     </section>
 
   </div>
@@ -915,7 +1232,7 @@
   <section class="comments" id="comments">
     <div class="cm-head">
       <h2>댓글 <span id="cmCount">1,204</span></h2>
-      <span class="cm-hint">내 댓글은 이 기기에만 저장돼요</span>
+      <span class="cm-hint">댓글은 회차별로 이 기기에 저장돼요</span>
     </div>
 
     <form class="cm-form" id="cmForm" autocomplete="off">
@@ -959,9 +1276,9 @@
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v4M12 17v4M3 12h4M17 12h4"/><circle cx="12" cy="12" r="3.2"/></svg>
       <span id="bbNextT">2화 보기</span>
     </a>
-    <a class="bb-cta" id="bbAsk" href="prompt:인생 2회차 2화도 이어서 만들어 줘!" hidden aria-label="2화 제작 요청">
+    <a class="bb-cta" id="bbAsk" href="prompt:인생 2회차 3화도 이어서 만들어 줘!" hidden aria-label="3화 제작 요청">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v4M12 17v4M3 12h4M17 12h4"/><circle cx="12" cy="12" r="3.2"/></svg>
-      2화 요청
+      3화 요청
     </a>
   </div>
 </div>
@@ -991,6 +1308,23 @@
         liked: "wt_life2_liked",
         likeCount: "wt_life2_like_count",
         comments: "wt_life2_comments"
+      }
+    },
+    "2": {
+      badge: "EP.02",
+      titleHtml: "첫 번째 반전,<br>그놈들 앞에서의 등장",
+      pickK: "2화",
+      pickTitle: "첫 번째 반전, 그놈들 앞에서의 등장",
+      date: "2026.12.07",
+      star: "★ 9.7",
+      views: "98,412",
+      likes: 1042,
+      commentsBase: 861,
+      placeholder: "이번 화, 어떠셨나요? 그 선배에게 한마디 남긴다면?",
+      keys: {
+        liked: "wt_life2_ep2_liked",
+        likeCount: "wt_life2_ep2_like_count",
+        comments: "wt_life2_ep2_comments"
       }
     }
   };
@@ -1108,8 +1442,8 @@
       pkK = el("pkK"), pkT = el("pkT");
   var bbPrev = el("bbPrev"), bbNext = el("bbNext"), bbAsk = el("bbAsk"),
       bbNextT = el("bbNextT"), bbPrevT = document.querySelector("#bbPrev .bb-ep-t");
-  var NEXT_EP = {};
-  var EP_NAME = { "1": "1화" };
+  var NEXT_EP = { "1": "2" };
+  var EP_NAME = { "1": "1화", "2": "2화" };
 
   var likeState = {};
   (function initLikes() {
@@ -1324,7 +1658,7 @@
         if (bbNextT) bbNextT.textContent = EP_NAME[nextEp] + " 보기";
       }
     }
-    if (bbAsk) bbAsk.hidden = ep !== "1";
+    if (bbAsk) bbAsk.hidden = ep !== "2";
 
     if (cmInput) cmInput.placeholder = d.placeholder;
     if (cmChars) cmChars.textContent = (cmInput ? cmInput.value.length : 0) + " / 300";
