@@ -16,7 +16,7 @@
     } catch (e) {}
   })();
 </script>
-<meta name="description" content="인생 2회차: 루저의 역습 — 1화·2화 각 20컷 공개. 첫 번째 반전, 그놈들 앞에서의 등장. 3화부터 50화까지 순차 연재 예정.">
+<meta name="description" content="인생 2회차: 루저의 역습 — 1화~7화 각 20컷(총 140컷) 공개. 다시 돌아온 스무 살, 이번엔 다르다. 8화부터 50화까지 순차 연재 예정.">
 <title>인생 2회차: 루저의 역습</title>
 <style>
   /* ── tokens ───────────────────────────────────────────── */
@@ -327,18 +327,12 @@
   .next{
     display:block;position:relative;overflow:hidden;text-align:left;
     border-radius:16px;border:1.5px solid var(--line);
-    background:var(--card);box-shadow:var(--shadow);
+    background:linear-gradient(135deg,color-mix(in srgb,var(--accent) 10%,var(--card)),var(--card));
+    box-shadow:var(--shadow);
     transition:border-color .18s ease,transform .16s ease;
   }
   a.next:hover{border-color:var(--accent)}
   a.next:active{transform:translateY(1px)}
-  .next-bg.ep1{background-image:url("ep1-cut20.jpg");background-position:50% 40%}
-  .next-bg.ep2{background-image:url("ep2-cut20.jpg");background-position:50% 42%}
-  .next-bg{
-    position:absolute;inset:0;
-    background-image:url("cover.jpg");background-size:cover;background-position:50% 28%;
-    filter:blur(10px) saturate(.9);opacity:.34;transform:scale(1.12);
-  }
   .next-in{position:relative;display:flex;gap:14px;align-items:center;padding:18px}
   .lock{
     flex:0 0 auto;width:46px;height:46px;border-radius:12px;display:grid;place-items:center;
@@ -568,7 +562,7 @@
         <div class="badges">
           <span class="badge ep" id="epBadge">EP.01</span>
           <span class="badge free">무료</span>
-          <span class="badge ongoing">1·2화 20컷씩</span>
+          <span class="badge ongoing">1~7화 · 140컷</span>
         </div>
         <h1 id="epTitle">다시 돌아온 스무 살,<br>이번엔 다르다</h1>
         <p class="byline">글·그림 <b>홀리쉣</b> · <span id="epDate">2026.12.07</span> 연재</p>
@@ -579,7 +573,7 @@
           <span class="dot" aria-hidden="true"></span>
           <span>댓글 <span id="statComments">1,204</span></span>
           <span class="dot" aria-hidden="true"></span>
-          <span>3화 ~ 50화 연재 예정</span>
+          <span>8화 ~ 50화 연재 예정</span>
         </div>
 
         <div class="ep-pick">
@@ -601,11 +595,36 @@
               <span class="t">첫 번째 반전, 그놈들 앞에서의 등장<small>2026.12.07 · 20컷 · 25분</small></span>
               <span class="now">읽는 중</span>
             </button>
-            <button class="ep-item" type="button" disabled aria-disabled="true">
+            <button class="ep-item" type="button" data-ep="3">
               <span class="n">3</span>
-              <span class="t">3화 ~ 50화<small>연재 예정</small></span>
+              <span class="t">3평 방에 붙은 첫 번째 전략<small>2026.12.07 · 20컷 · 25분</small></span>
+              <span class="now">읽는 중</span>
             </button>
-            <p class="note">1화·2화는 각 20컷으로 공개. 3화부터 50화까지 순차 연재 예정이에요.</p>
+            <button class="ep-item" type="button" data-ep="4">
+              <span class="n">4</span>
+              <span class="t">첫 번째 시드머니, 판을 여는 열쇠<small>2026.12.07 · 20컷 · 25분</small></span>
+              <span class="now">읽는 중</span>
+            </button>
+            <button class="ep-item" type="button" data-ep="5">
+              <span class="n">5</span>
+              <span class="t">이번 생엔, 내 편부터 지킨다<small>2026.12.07 · 20컷 · 25분</small></span>
+              <span class="now">읽는 중</span>
+            </button>
+            <button class="ep-item" type="button" data-ep="6">
+              <span class="n">6</span>
+              <span class="t">강의실 전체가 얼어붙은 발표 시간<small>2026.12.07 · 20컷 · 25분</small></span>
+              <span class="now">읽는 중</span>
+            </button>
+            <button class="ep-item" type="button" data-ep="7">
+              <span class="n">7</span>
+              <span class="t">누구세요? 캠퍼스가 뒤집힌 날<small>2026.12.07 · 20컷 · 25분</small></span>
+              <span class="now">읽는 중</span>
+            </button>
+            <button class="ep-item" type="button" disabled aria-disabled="true">
+              <span class="n">8</span>
+              <span class="t">8화 ~ 50화<small>연재 예정</small></span>
+            </button>
+            <p class="note">1~7화는 각 20컷으로 공개. 8화부터 50화까지 순차 연재 예정이에요.</p>
           </div>
         </div>
       </div>
@@ -898,13 +917,12 @@
       </nav>
 
       <a class="next" href="#ep2" aria-label="2화 보기">
-        <div class="next-bg ep2" aria-hidden="true"></div>
         <div class="next-in">
           <img class="next-thumb" src="ep2-cut01.jpg" alt="" width="48" height="62">
           <div class="next-t">
             <span class="next-k">2화 · 20컷</span>
             <h3>첫 번째 반전, 그놈들 앞에서의 등장</h3>
-            <p>2014년 3월 3일. 12년 만의 캠퍼스, 그리고 그 선배</p>
+            <p>2014년 3월 3일.월요일, 새벽 5시 42분.</p>
           </div>
           <span class="next-go" aria-hidden="true">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg>
@@ -916,7 +934,7 @@
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h13M12 5l7 7-7 7"/></svg>
         2화 바로 읽기
       </a>
-      <p class="cta-sub">1화 20컷 · 2화 20컷 공개 · 3화부터 50화까지 순차 연재</p>
+      <p class="cta-sub">1화 20컷 · 2화 20컷 공개 · 8화부터 50화까지 순차 연재</p>
     </section>
 
   </div>
@@ -1205,26 +1223,1554 @@
       <nav class="ep-nav" aria-label="회차 이동">
         <a href="#ep1">‹ 1화 다시 보기</a>
         <span class="is-off">현재 화 · 2화</span>
-        <span class="is-off">3화 준비 중</span>
+        <a href="#ep3">3화 보기 ›</a>
+      </nav>
+
+      <a class="next" href="#ep3" aria-label="3화 보기">
+        <div class="next-in">
+          <img class="next-thumb" src="ep3-cut01.jpg" alt="" width="48" height="62">
+          <div class="next-t">
+            <span class="next-k">3화 · 20컷</span>
+            <h3>3평 방에 붙은 첫 번째 전략</h3>
+            <p>2014년 3월 4일.화요일, 새벽 5시.</p>
+          </div>
+          <span class="next-go" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg>
+          </span>
+        </div>
+      </a>
+
+      <a class="cta" href="#ep3">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h13M12 5l7 7-7 7"/></svg>
+        3화 바로 읽기
+      </a>
+      <p class="cta-sub">2화 20컷 · 3화 20컷 공개 · 8화부터 50화까지 순차 연재</p>
+    </section>
+
+  </div>
+
+  <!-- ═══════════ 3화 (20컷) ═══════════ -->
+  <div class="ep-view" id="view-3" hidden>
+
+    <div class="reader" id="reader-3">
+
+      <!-- CUT 1 -->
+      <figure class="panel">
+        <div class="art">
+          <img src="ep3-cut01.jpg" width="1086" height="1448" fetchpriority="high"
+               alt="2014년 3월 4일 새벽, 3평 자취방. 낡은 이불 위에 앉아 창밖 어둠을 바라보는 스무 살 청년의 뒷모습. 벽지가 벗겨진 벽과 낮은 책상, 그 위에 새 공책 한 권.">
+          <figcaption class="narration"><b>2014년 3월 4일.</b><br>화요일, 새벽 5시.</figcaption>
+        </div>
+        <div class="say">
+          <p class="bubble left think">1회차의 이 방에서, 나는 12년을 그냥 버렸다.</p>
+          <p class="bubble left think">이번엔, 하루도 그냥 쓰지 않는다.</p>
+        </div>
+      </figure>
+
+      <!-- CUT 2 -->
+      <figure class="panel">
+        <div class="art">
+          <img src="ep3-cut02.jpg" width="1086" height="1448" loading="lazy"
+               alt="좁은 방 문가에 놓인 검은 봉투 다섯 개. 라면 용기와 빈 병, 안 입는 옷가지가 쏟아져 나온다. 청년이 손에 장갑을 끼고 봉투를 묶고 있다.">
+          <figcaption class="narration">첫날 한 일은, 버리는 일이었다.</figcaption>
+          <span class="sfx small" aria-hidden="true">부스럭—</span>
+        </div>
+        <div class="say">
+          <p class="bubble left">라면 용기 열두 개, 빈 병 아홉 개, 안 입는 옷 한 보따리.</p>
+          <p class="bubble left think">안 쓰는 걸 안고 살면, 몸도 마음도 그렇게 굳는다.</p>
+        </div>
+      </figure>
+
+      <!-- CUT 3 -->
+      <figure class="panel">
+        <div class="art">
+          <img src="ep3-cut03.jpg" width="1086" height="1448" loading="lazy"
+               alt="벽면에 나란히 붙은 종이 세 장과 펼친 공책. 손글씨가 빼곡하지만 흐릿하고, 청년의 손가락이 한 줄을 짚고 있다. 책상 위 낡은 형광등 불빛.">
+          <figcaption class="narration">벽에 붙인 건, 4월까지의 ‘아직 싼 것’ 목록.</figcaption>
+        </div>
+        <div class="say">
+          <p class="bubble left">중고 노트북. 문구 도매. 헌 책. 아직 아무도 안 올린 가격.</p>
+          <p class="bubble left think">2014년 3월의 값과, 6월의 값을 나는 둘 다 안다.</p>
+        </div>
+      </figure>
+
+      <!-- CUT 4 -->
+      <figure class="panel">
+        <div class="art">
+          <img src="ep3-cut04.jpg" width="1086" height="1448" loading="lazy"
+               alt="해 뜨기 전 좁고 가파른 골목 언덕을 달리는 스무 살 청년. 회색 후드에 반바지, 입김이 하얗게 서리고, 벽돌담과 가로등 하나. 낮은 앵글의 전신 뒷모습.">
+          <figcaption class="narration">몸이 먼저였다. 기억은 머리에 있어도, 실행은 몸으로 한다.</figcaption>
+          <span class="sfx small" aria-hidden="true">턱, 턱—</span>
+        </div>
+        <div class="say">
+          <p class="bubble left think">숨은 아직 차갑고, 무릎은 아직 아프다.</p>
+          <p class="bubble left think">그래도 오늘 30분은, 1회차에 없던 30분이다.</p>
+        </div>
+      </figure>
+
+      <!-- CUT 5 -->
+      <figure class="panel">
+        <div class="art">
+          <img src="ep3-cut05.jpg" width="1086" height="1448" loading="lazy"
+               alt="좁은 방 책상 위, 삶은 계란 네 개와 닭가슴살, 보리밥 한 그릇, 물 한 컵. 옆에 낡은 체중계와 접힌 운동복. 아침 햇살이 창가로 비스듬히 들어온다.">
+          <figcaption class="narration">하루 세 끼. 야식은 끊고, 잠은 11시.</figcaption>
+        </div>
+        <div class="say">
+          <p class="bubble left think">12년 망친 습관이 하루에 바뀌진 않는다.</p>
+          <p class="bubble left think">그래도 순서는 바꿀 수 있다. 밥, 잠, 그리고 달리기.</p>
+        </div>
+      </figure>
+
+      <!-- CUT 6 -->
+      <figure class="panel">
+        <div class="art">
+          <img src="ep3-cut06.jpg" width="1086" height="1448" loading="lazy"
+               alt="학교 도서관 열람실. 청년이 낡은 노트북 앞에 앉아 중고 거래 장터 화면을 보고 있고, 옆 공책에 손으로 가격표를 정리하고 있다. 창밖은 아직 앙상한 나뭇가지.">
+          <figcaption class="narration">3월의 중고 노트북은, 6월보다 12만 원 쌌다.</figcaption>
+        </div>
+        <div class="say">
+          <p class="bubble left think">신입생이 몰리는 3월, 중고는 아직 바닥이다.</p>
+          <p class="bubble left">사기 전에 산다. 모두가 찾기 전에.</p>
+        </div>
+      </figure>
+
+      <!-- CUT 7 -->
+      <figure class="panel">
+        <div class="art">
+          <img src="ep3-cut07.jpg" width="1086" height="1448" loading="lazy"
+               alt="전자상가 좁은 통로. 청년이 커다란 비닐봉지에 노트북 세 대를 담아 나오고, 점원이 손을 흔들어 배웅한다. 천장엔 형광등이 줄지어 빛난다.">
+          <figcaption class="narration">가진 돈 42만 원. 그중 36만 원으로 노트북 세 대.</figcaption>
+        </div>
+        <div class="say">
+          <p class="bubble left think">고장 난 게 아니라, 관리가 안 됐을 뿐이다.</p>
+          <p class="bubble left think">1회차엔 이 돈으로 남의 말을 샀다. 이번엔 물건을 산다.</p>
+        </div>
+      </figure>
+
+      <!-- CUT 8 -->
+      <figure class="panel">
+        <div class="art">
+          <img src="ep3-cut08.jpg" width="1086" height="1448" loading="lazy"
+               alt="좁은 방 바닥에 깐 신문지 위, 분해된 노트북. 청년이 작은 드라이버로 팬과 방열판을 열고 붓으로 먼지를 털어낸다. 옆에 작은 부품들이 가지런히 놓여 있다.">
+          <figcaption class="narration">열고, 닦고, 다시 조립하면 절반은 살아난다.</figcaption>
+          <span class="sfx small" aria-hidden="true">위잉—</span>
+        </div>
+        <div class="say">
+          <p class="bubble left">서멀 한 통이 3천 원. 먼지 한 줌이 12만 원.</p>
+          <p class="bubble left think">사람도, 물건도, 손볼 줄 아는 놈이 이긴다.</p>
+        </div>
+      </figure>
+
+      <!-- CUT 9 -->
+      <figure class="panel">
+        <div class="art">
+          <img src="ep3-cut09.jpg" width="1086" height="1448" loading="lazy"
+               alt="편의점 앞 파라솔 아래, 청년이 노트북 한 대를 넘겨주고 만원권 다발을 받는다. 구매자는 검은 점퍼를 입은 대학생. 저녁 햇살, 봉투에 담긴 부품들.">
+          <figcaption class="narration">3월 9일, 첫 판매. 45만 원.</figcaption>
+        </div>
+        <div class="say">
+          <p class="bubble left think">원가 12만 원. 남는 건 33만 원.</p>
+          <p class="bubble left think">작아 보여도, 1회차의 나는 이 33만 원이 없어서 무너졌다.</p>
+        </div>
+      </figure>
+
+      <!-- CUT 10 -->
+      <figure class="panel">
+        <div class="art">
+          <img src="ep3-cut10.jpg" width="1086" height="1448" loading="lazy"
+               alt="문구 도매상가 좁은 골목. 청년이 머리 위로 문구 박스 두 개를 이고 나오고, 상인들이 지나간다. 박스에는 글자 없이 테이프만 붙어 있다. 오후의 담담한 빛.">
+          <figcaption class="narration">문구는 3월에 사서, 4월에 판다.</figcaption>
+          <span class="sfx small" aria-hidden="true">와르르—</span>
+        </div>
+        <div class="say">
+          <p class="bubble left">신입생 3천 명. 형광펜과 노트는 개강 첫 주에 다 나간다.</p>
+          <p class="bubble left think">이건 투자가 아니라 계산이다. 100원짜리 확실한 계산.</p>
+        </div>
+      </figure>
+
+      <!-- CUT 11 -->
+      <figure class="panel">
+        <div class="art">
+          <img src="ep3-cut11.jpg" width="1086" height="1448" loading="lazy"
+               alt="골목 편의점 계산대. 뚱뚱한 중년 사장이 턱을 괴고 앉아 있고, 청년이 문 앞에 서 있다. 형광등 아래 진열대, 창밖은 저녁. 사장의 무심한 눈빛.">
+          <figcaption class="narration">1회차, 이 가게 사장은 나를 ‘야’라고만 불렀다.</figcaption>
+        </div>
+        <div class="say">
+          <p class="bubble right">야, 야간 알바할래? 시급 5,210원이야.</p>
+          <p class="bubble left think">그때는 그 5,210원이 전부였다. 지금은 아니다.</p>
+        </div>
+      </figure>
+
+      <!-- CUT 12 -->
+      <figure class="panel">
+        <div class="art">
+          <img src="ep3-cut12.jpg" width="1086" height="1448" loading="lazy"
+               alt="계산대 위, 손으로 적은 발주 장부와 그 옆에 놓인 청년의 노트북 화면. 청년의 손가락이 장부의 한 줄을 짚고, 사장이 팔짱을 낀 채 들여다본다.">
+          <figcaption class="narration">야간 알바 대신, 계산대 옆 장부를 봤다.</figcaption>
+        </div>
+        <div class="say">
+          <p class="bubble left">사장님, 이거 손으로 세면 하루 두 시간입니다.</p>
+          <p class="bubble left">품목별로 3주치를 미리 뽑게 해 드릴게요. 재고는 반으로, 폐기는 없게.</p>
+        </div>
+      </figure>
+
+      <!-- CUT 13 -->
+      <figure class="panel">
+        <div class="art">
+          <img src="ep3-cut13.jpg" width="1086" height="1448" loading="lazy"
+               alt="편의점 계산대, 사장이 노트북 화면을 뚫어지게 보다가 고개를 끄덕인다. 옆에 선 청년은 담담한 얼굴. 형광등 빛과 진열대의 색색 포장이 배경.">
+          <figcaption class="narration">다음 날, 사장은 ‘야’ 대신 내 이름을 불렀다.</figcaption>
+        </div>
+        <div class="say">
+          <p class="bubble right">…이거, 네가 만든 거야?</p>
+          <p class="bubble right">대학생이 이걸 왜 이렇게 잘 알아?</p>
+        </div>
+      </figure>
+
+      <!-- CUT 14 -->
+      <figure class="panel">
+        <div class="art">
+          <img src="ep3-cut14.jpg" width="1086" height="1448" loading="lazy"
+               alt="편의점 앞, 사장이 청년에게 두툼한 흰 봉투를 건넨다. 청년이 두 손으로 받고, 사장은 어색하게 손을 내젓는다. 저녁 골목, 가로등 불빛.">
+          <figcaption class="narration">사장은 시스템값으로 20만 원을 줬다.</figcaption>
+        </div>
+        <div class="say">
+          <p class="bubble right">다음 달에도 쓸 수 있는 거지?</p>
+          <p class="bubble left">네. 대신, 발주는 제가 뽑은 걸로 하세요.</p>
+        </div>
+      </figure>
+
+      <!-- CUT 15 -->
+      <figure class="panel">
+        <div class="art">
+          <img src="ep3-cut15.jpg" width="1086" height="1448" loading="lazy"
+               alt="좁은 방 책상, 스탠드 불빛 아래 놓인 공책과 휴대폰. 공책에 손글씨가 빼곡하고, 휴대폰 화면은 흐릿한 은행 앱. 청년의 손이 공책 위에 놓여 있다.">
+          <figcaption class="narration">3월 21일.<br>통장 잔고 <b>100만 원</b>.</figcaption>
+          <span class="sfx small" aria-hidden="true">띡—</span>
+        </div>
+        <div class="say">
+          <p class="bubble left think">1회차엔 3년 걸린 일을, 이번엔 3주에 했다.</p>
+          <p class="bubble left think">이제 이 100만 원을, 어디에 먼저 놓을지가 문제다.</p>
+        </div>
+      </figure>
+
+      <!-- CUT 16 -->
+      <figure class="panel">
+        <div class="art">
+          <img src="ep3-cut16.jpg" width="1086" height="1448" loading="lazy"
+               alt="좁은 방 창가, 청년이 휴대폰을 귀에 대고 창밖을 본다. 창틀에 작은 화분 하나, 밖은 봄 저녁의 옅은 남색. 어깨가 조금 풀린 옆얼굴.">
+          <figcaption class="narration">이번 생에서 가장 먼저 바꾼 건, 전화였다.</figcaption>
+        </div>
+        <div class="say">
+          <p class="bubble left">엄마, 나 잘 지내. 밥도 잘 먹고.</p>
+          <p class="bubble right">…응. 엄마는 네가 밥 잘 먹는 소리만 들으면 돼.</p>
+        </div>
+      </figure>
+
+      <!-- CUT 17 -->
+      <figure class="panel">
+        <div class="art">
+          <img src="ep3-cut17.jpg" width="1086" height="1448" loading="lazy"
+               alt="스탠드 불빛 아래 펼친 공책, 청년의 손이 펜으로 마지막 줄을 쓰고 있다. 공책 위로 길게 드리운 손 그림자, 옆에 식은 물컵.">
+          <figcaption class="narration">그날 밤, 수첩 마지막 줄에 날짜 하나를 적었다.</figcaption>
+        </div>
+        <div class="say">
+          <p class="bubble left">4월 15일. 1,200만 원.</p>
+          <p class="bubble left think">그날이 오기 전에, 판을 다 깔아 둔다.</p>
+        </div>
+      </figure>
+
+      <!-- CUT 18 -->
+      <figure class="panel">
+        <div class="art">
+          <img src="ep3-cut18.jpg" width="1086" height="1448" loading="lazy"
+               alt="불 꺼진 방, 이불 위에 놓인 휴대폰 화면이 켜지며 방을 파랗게 비춘다. 청년의 손이 화면을 집어 들고, 벽에 붙은 종이들이 희미하게 보인다.">
+          <figcaption class="narration">밤 11시 47분. 휴대폰이 울렸다.</figcaption>
+          <span class="sfx mid" aria-hidden="true">부르릉—</span>
+        </div>
+        <div class="say">
+          <p class="bubble left">카톡이다.</p>
+          <p class="bubble left think">1회차에도, 이 알림은 왔었다. 그때는 읽고도 답을 못 했다.</p>
+        </div>
+      </figure>
+
+      <!-- CUT 19 -->
+      <figure class="panel">
+        <div class="art">
+          <img src="ep3-cut19.jpg" width="1086" height="1448" loading="lazy"
+               alt="어두운 캠퍼스 골목, 가로등 아래 박준혁이 휴대폰을 들고 서 있다. 흰 셔츠 소매에 비싼 시계, 입가에 흐릿한 미소. 뒤로 낡은 건물과 앙상한 나무.">
+          <figcaption class="narration">보낸 사람: 박준혁 선배.</figcaption>
+        </div>
+        <div class="say">
+          <p class="bubble right">너, 요즘 뭐 하냐. 내일 잠깐 보자. 혼자 와.</p>
+          <p class="bubble left think">문자는 짧다. 짧은 문자는, 준비가 없다는 뜻이다.</p>
+        </div>
+      </figure>
+
+      <!-- CUT 20 -->
+      <figure class="panel">
+        <div class="art">
+          <img src="ep3-cut20.jpg" width="1086" height="1448" loading="lazy"
+               alt="새벽 5시, 좁은 방 문을 열고 나가는 청년의 뒷모습. 복도 끝 창으로 푸른 여명이 쏟아지고, 손에는 공책과 운동화. 그림자가 길게 앞으로 뻗는다.">
+          <figcaption class="narration">3화의 답은 정해져 있었다.<br>4월 15일까지, 한 걸음도 흔들리지 않는 것.</figcaption>
+        </div>
+        <div class="say">
+          <p class="bubble left">선배. 나도 할 말이 있어.</p>
+          <p class="bubble left hit">이번엔, <b>네가 먼저 찾아왔으니까.</b></p>
+        </div>
+      </figure>
+
+    </div>
+
+    <section class="end">
+      <span class="end-mark">3화 끝 · 20컷</span>
+      <p class="end-line">4월 15일까지,<br>한 걸음도 흔들리지 않는다.</p>
+
+      <nav class="ep-nav" aria-label="회차 이동">
+        <a href="#ep2">‹ 2화 다시 보기</a>
+        <span class="is-off">현재 화 · 3화</span>
+        <a href="#ep4">4화 보기 ›</a>
+      </nav>
+
+      <a class="next" href="#ep4" aria-label="4화 보기">
+        <div class="next-in">
+          <img class="next-thumb" src="ep4-cut01.jpg" alt="" width="48" height="62">
+          <div class="next-t">
+            <span class="next-k">4화 · 20컷</span>
+            <h3>첫 번째 시드머니, 판을 여는 열쇠</h3>
+            <p>2014년 4월 1일.화요일, 새벽 5시 40분.</p>
+          </div>
+          <span class="next-go" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg>
+          </span>
+        </div>
+      </a>
+
+      <a class="cta" href="#ep4">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h13M12 5l7 7-7 7"/></svg>
+        4화 바로 읽기
+      </a>
+      <p class="cta-sub">3화 20컷 · 4화 20컷 공개 · 8화부터 50화까지 순차 연재</p>
+    </section>
+
+  </div>
+
+  <!-- ═══════════ 4화 (20컷) ═══════════ -->
+  <div class="ep-view" id="view-4" hidden>
+
+    <div class="reader" id="reader-4">
+
+      <!-- CUT 1 -->
+      <figure class="panel">
+        <div class="art">
+          <img src="ep4-cut01.jpg" width="1086" height="1448" fetchpriority="high"
+               alt="2014년 4월 새벽, 벚꽃이 흩날리는 좁은 골목길을 회색 후드 차림으로 달리는 스무 살 청년의 뒷모습. 입김이 하얗게 서리고, 아직 도시는 잠들어 있다.">
+          <figcaption class="narration"><b>2014년 4월 1일.</b><br>화요일, 새벽 5시 40분.</figcaption>
+          <span class="sfx small" aria-hidden="true">턱, 턱—</span>
+        </div>
+        <div class="say">
+          <p class="bubble left think">한 달 전엔, 10분도 못 뛰었다.</p>
+          <p class="bubble left think">이제는 40분을 뛴다. 숨이, 덜 차다.</p>
+        </div>
+      </figure>
+
+      <!-- CUT 2 -->
+      <figure class="panel">
+        <div class="art">
+          <img src="ep4-cut02.jpg" width="1086" height="1448" loading="lazy"
+               alt="이른 아침 자취방. 젖은 회색 티셔츠를 벗어 든 청년의 옆모습. 어깨는 넓고 몸은 아직 두툼하지만, 허리선이 한 달 전보다 들어가 있다. 창으로 봄 볕이 들어온다.">
+          <figcaption class="narration">체중계 바늘은, 일주일에 1킬로씩 왼쪽으로 갔다.</figcaption>
+        </div>
+        <div class="say">
+          <p class="bubble left">셔츠가, 헐렁해졌다.</p>
+          <p class="bubble left think">1회차엔 12년을 굶어도 못 뺀 살이다.</p>
+        </div>
+      </figure>
+
+      <!-- CUT 3 -->
+      <figure class="panel">
+        <div class="art">
+          <img src="ep4-cut03.jpg" width="1086" height="1448" loading="lazy"
+               alt="깨진 거울 앞, 물기를 닦으며 자신을 똑바로 보는 청년의 얼굴 클로즈업. 볼은 아직 말랑하지만 턱선이 드러나기 시작했고, 눈빛이 차갑고 또렷하다.">
+          <figcaption class="narration">거울 속 얼굴이, 조금씩 내가 되고 있었다.</figcaption>
+          <span class="sfx small" aria-hidden="true">뚝, 뚝</span>
+        </div>
+        <div class="say">
+          <p class="bubble left">거울아.</p>
+          <p class="bubble left hit">이번엔, <b>제대로 보자.</b></p>
+        </div>
+      </figure>
+
+      <!-- CUT 4 -->
+      <figure class="panel">
+        <div class="art">
+          <img src="ep4-cut04.jpg" width="1086" height="1448" loading="lazy"
+               alt="4월의 대학 복도. 청년이 지나가자 학생 둘이 뒤돌아보며 눈을 크게 뜬다. 창밖으로 벚꽃이 흩날리고, 볕이 바닥에 길게 깔려 있다.">
+          <figcaption class="narration">복도의 온도가 바뀌었다. 한 달 전과, 다르게.</figcaption>
+        </div>
+        <div class="say">
+          <p class="bubble right">야, 저 사람… 우리 과 맞아? 확 빠졌는데?</p>
+          <p class="bubble right">박준혁 선배 그거, 진짜였대. 그 자리에서 다 망신당했다던데.</p>
+        </div>
+      </figure>
+
+      <!-- CUT 5 -->
+      <figure class="panel">
+        <div class="art">
+          <img src="ep4-cut05.jpg" width="1086" height="1448" loading="lazy"
+               alt="강의실 창가 자리. 청년이 수첩을 펼치고 볼펜을 쥔 채 창밖 벚꽃을 본다. 이제는 지나가는 학생들이 먼저 고개를 끄덕인다.">
+          <figcaption class="narration">시선은, 이제 내 쪽으로 온다.</figcaption>
+        </div>
+        <div class="say">
+          <p class="bubble left think">몸은 준비됐다. 이제 남은 건 하나.</p>
+          <p class="bubble left think">돈이다.</p>
+        </div>
+      </figure>
+
+      <!-- CUT 6 -->
+      <figure class="panel">
+        <div class="art">
+          <img src="ep4-cut06.jpg" width="1086" height="1448" loading="lazy"
+               alt="좁은 자취방 책상. 낡은 수첩이 덮인 채 놓여 있고, 그 위에 볼펜과 작은 스탠드 불빛. 책상 한쪽에 구겨진 영수증 뭉치와 동전 몇 개.">
+          <figcaption class="narration">수첩 한 장에, 4월의 정답이 적혀 있었다.</figcaption>
+        </div>
+        <div class="say">
+          <p class="bubble left think">4월 15일. 1,200만 원.</p>
+          <p class="bubble left think">1회차의 나는, 그날 아무것도 사지 않았다.</p>
+        </div>
+      </figure>
+
+      <!-- CUT 7 -->
+      <figure class="panel">
+        <div class="art">
+          <img src="ep4-cut07.jpg" width="1086" height="1448" loading="lazy"
+               alt="회상 장면. 어두운 방의 낡은 모니터에 초록색 선이 가파르게 올라가는 차트가 떠 있고, 화면 불빛만이 방을 비춘다. 전체적으로 바랜 세피아 톤.">
+          <figcaption class="narration">12년 치 기억 중, 딱 하나만 쓴다.</figcaption>
+        </div>
+        <div class="say">
+          <p class="bubble left think">1회차의 4월, 나는 이 화면을 처음 봤다.</p>
+          <p class="bubble left think">그때는 돈이 없어서, 손가락만 빨았다.</p>
+        </div>
+      </figure>
+
+      <!-- CUT 8 -->
+      <figure class="panel">
+        <div class="art">
+          <img src="ep4-cut08.jpg" width="1086" height="1448" loading="lazy"
+               alt="용산 중고 노트북 상가의 좁은 창고. 노트북이 산처럼 쌓여 있고, 체크무늬 셔츠를 입은 50대 사장이 담배를 물고 손사래를 친다. 청년은 장갑을 낀 채 노트북 밑면을 들여다본다.">
+          <figcaption class="narration">4월 첫째 주, 용산 중고 상가에서 사흘짜리 알바를 했다.</figcaption>
+        </div>
+        <div class="say">
+          <p class="bubble right">학생, 그거 새 거나 다름없어. 함부로 만지지 마.</p>
+          <p class="bubble left think">새 거나 다름없는 게, 왜 열 대씩 쌓여 있지.</p>
+        </div>
+      </figure>
+
+      <!-- CUT 9 -->
+      <figure class="panel">
+        <div class="art">
+          <img src="ep4-cut09.jpg" width="1086" height="1448" loading="lazy"
+               alt="청년의 손이 드라이버로 노트북 밑판을 열고 배터리 팩을 꺼내는 장면. 옆에 검수표 대신 빈 종이와 연필. 형광등 아래 먼지가 떠다닌다.">
+          <figcaption class="narration">검수는, 3분이면 끝났다.</figcaption>
+          <span class="sfx small" aria-hidden="true">달그락</span>
+        </div>
+        <div class="say">
+          <p class="bubble left">사장님. 이 열 대, 배터리 사이클이 800을 넘어요.</p>
+          <p class="bubble left">리퍼라고 하셨죠. 이건 그냥 중고예요.</p>
+        </div>
+      </figure>
+
+      <!-- CUT 10 -->
+      <figure class="panel">
+        <div class="art">
+          <img src="ep4-cut10.jpg" width="1086" height="1448" loading="lazy"
+               alt="사장이 지폐 뭉치를 세다 말고 고개를 들어 청년을 본다. 청년은 장갑을 벗으며 담담한 표정으로 노트북 더미를 가리킨다. 창고 문으로 봄 햇살이 들어온다.">
+          <figcaption class="narration">사장은, 알바비를 세다 말고 웃었다.</figcaption>
+        </div>
+        <div class="say">
+          <p class="bubble right">학생이 뭘 안다고. 어차피 다 팔려.</p>
+          <p class="bubble left">그럼 알바비 대신, 저 열 대 주세요. 제가 팔아볼게요.</p>
+        </div>
+      </figure>
+
+      <!-- CUT 11 -->
+      <figure class="panel">
+        <div class="art">
+          <img src="ep4-cut11.jpg" width="1086" height="1448" loading="lazy"
+               alt="사장의 얼굴 클로즈업. 비웃음 반, 짜증 반. 이마에 주름이 깊고 입가에 담배 연기가 남아 있다. 배경 창고는 흐릿하다.">
+          <figcaption class="narration">사장은, 웃으면서 물량을 넘겼다.</figcaption>
+        </div>
+        <div class="say">
+          <p class="bubble right">좋아. 대신 안 팔리면 알바비도 없는 거야.</p>
+          <p class="bubble left think">1회차에도, 이 말을 들었다.</p>
+        </div>
+      </figure>
+
+      <!-- CUT 12 -->
+      <figure class="panel">
+        <div class="art">
+          <img src="ep4-cut12.jpg" width="1086" height="1448" loading="lazy"
+               alt="나흘 뒤 창고. 청년이 빈 손으로 돌아와 노트북이 비어 있는 선반을 가리키고, 사장이 계산기를 쥔 채 어리둥절하게 입을 벌리고 있다.">
+          <figcaption class="narration">나흘 만에, 열 대가 다 나갔다.</figcaption>
+        </div>
+        <div class="say">
+          <p class="bubble right">…벌써? 그걸 다 팔았다고?</p>
+          <p class="bubble left">네. 그래서 이제, 단가를 다시 정하죠.</p>
+        </div>
+      </figure>
+
+      <!-- CUT 13 -->
+      <figure class="panel">
+        <div class="art">
+          <img src="ep4-cut13.jpg" width="1086" height="1448" loading="lazy"
+               alt="사장이 손바닥으로 탁자를 치며 일어서고, 청년은 의자에 앉은 채 팔짱을 끼고 올려다본다. 창고 형광등이 둘의 얼굴을 갈라 비춘다.">
+          <figcaption class="narration">사장은, 갑자기 말을 바꿨다.</figcaption>
+          <span class="sfx small" aria-hidden="true">탁!</span>
+        </div>
+        <div class="say">
+          <p class="bubble right">역시 안 되겠어. 그건 내가 잘못 봤어. 물량 다시 내놔.</p>
+          <p class="bubble left">사장님. 그 말, 사흘 전에도 하셨어요.</p>
+        </div>
+      </figure>
+
+      <!-- CUT 14 -->
+      <figure class="panel">
+        <div class="art">
+          <img src="ep4-cut14.jpg" width="1086" height="1448" loading="lazy"
+               alt="청년이 가방에서 서류 봉투를 꺼내 탁자 위로 밀어 놓는다. 사장의 손이 허공에서 멈춘다. 봉투는 봉인된 채이고, 표식은 보이지 않는다.">
+          <figcaption class="narration">나는, 종이부터 꺼냈다.</figcaption>
+        </div>
+        <div class="say">
+          <p class="bubble left">물량 인수증, 사장님 도장 찍힌 거예요.</p>
+          <p class="bubble left">단가 32만 원, 제가 45만 원에 정리했으니 남는 건 제 몫이죠.</p>
+        </div>
+      </figure>
+
+      <!-- CUT 15 -->
+      <figure class="panel">
+        <div class="art">
+          <img src="ep4-cut15.jpg" width="1086" height="1448" loading="lazy"
+               alt="사장이 힘없이 의자에 앉아 손을 내젓고, 청년이 악수를 위해 손을 내민다. 창고 바닥에 볕과 먼지가 내려앉아 있다.">
+          <figcaption class="narration">마찰은, 30분 만에 정리됐다.</figcaption>
+          <span class="sfx small" aria-hidden="true">싹—</span>
+        </div>
+        <div class="say">
+          <p class="bubble left">다음 달 물량도, 같은 조건으로 받겠습니다.</p>
+          <p class="bubble left">거절하시면, 옆 상가로 가면 되니까요.</p>
+        </div>
+      </figure>
+
+      <!-- CUT 16 -->
+      <figure class="panel">
+        <div class="art">
+          <img src="ep4-cut16.jpg" width="1086" height="1448" loading="lazy"
+               alt="밤의 자취방. 청년이 침대에 앉아 스마트폰 화면을 내려다본다. 화면에는 초록색 선이 가파르게 올라가는 차트가 떠 있고, 얼굴에 푸른 불빛이 비친다.">
+          <figcaption class="narration">그리고, 4월 15일.</figcaption>
+          <span class="sfx small" aria-hidden="true">딸깍</span>
+        </div>
+        <div class="say">
+          <p class="bubble left think">차트가, 내 기억대로 움직인다.</p>
+          <p class="bubble left">전량 매도.</p>
+        </div>
+      </figure>
+
+      <!-- CUT 17 -->
+      <figure class="panel">
+        <div class="art">
+          <img src="ep4-cut17.jpg" width="1086" height="1448" loading="lazy"
+               alt="스마트폰을 쥔 손 클로즈업. 화면 불빛이 손가락을 밝히고, 화면 내용은 흐릿하게 번져 읽을 수 없다. 배경은 어두운 방.">
+          <figcaption class="narration">잔고가, 1,200만 원을 찍었다.</figcaption>
+        </div>
+        <div class="say">
+          <p class="bubble left think">12년 치 기억, 하나만 써도 이 정도야.</p>
+          <p class="bubble left think">손이 떨린다. 이번엔, 무섭지 않다.</p>
+        </div>
+      </figure>
+
+      <!-- CUT 18 -->
+      <figure class="panel">
+        <div class="art">
+          <img src="ep4-cut18.jpg" width="1086" height="1448" loading="lazy"
+               alt="낮의 은행 창구 앞. 청년이 통장을 두 손으로 쥐고 내려다본다. 옆 창구에 앉은 사람들은 흐릿하고, 햇빛이 유리창을 통해 들어온다.">
+          <figcaption class="narration">통장을 뽑았다. 종이 한 장에, 1,200만 원.</figcaption>
+        </div>
+        <div class="say">
+          <p class="bubble left think">1회차의 나는, 이 돈을 빚으로 만들었다.</p>
+          <p class="bubble left">이번엔, 판을 여는 열쇠로 쓴다.</p>
+        </div>
+      </figure>
+
+      <!-- CUT 19 -->
+      <figure class="panel">
+        <div class="art">
+          <img src="ep4-cut19.jpg" width="1086" height="1448" loading="lazy"
+               alt="다음 날, 봄 볕이 드는 강의실. 청년이 문가에 서서 교실 안을 본다. 뒷자리 창가에 둥근 안경을 쓴 동기가 낡은 후드를 입고 서류 뭉치를 끌어안은 채 고개를 숙이고 있다.">
+          <figcaption class="narration">다음 날, 강의실. 5월의 공지가 벌써 붙어 있었다.</figcaption>
+        </div>
+        <div class="say">
+          <p class="bubble left think">1회차에, 저 자리에서 아무도 손을 들지 않았다.</p>
+          <p class="bubble left think">조별과제. 그리고, 저 동기.</p>
+        </div>
+      </figure>
+
+      <!-- CUT 20 -->
+      <figure class="panel">
+        <div class="art">
+          <img src="ep4-cut20.jpg" width="1086" height="1448" loading="lazy"
+               alt="창가 빛 속의 안경 쓴 동기 클로즈업. 낡은 남색 후드, 테가 굵은 둥근 안경, 굳은 표정, 품에 안은 서류 더미. 화면 한쪽에 청년의 어깨가 흐릿하게 걸려 있다.">
+          <figcaption class="narration">안경 쓴 동기와, 눈이 마주쳤다.</figcaption>
+        </div>
+        <div class="say">
+          <p class="bubble left">이번엔, 내가 먼저 말을 걸 거다.</p>
+          <p class="bubble left hit">이제 <b>사람을 바꿀 차례다.</b></p>
+        </div>
+      </figure>
+
+    </div>
+
+    <section class="end">
+      <span class="end-mark">4화 끝 · 20컷</span>
+      <p class="end-line">이번엔, 내가 먼저<br>말을 건다.</p>
+
+      <nav class="ep-nav" aria-label="회차 이동">
+        <a href="#ep3">‹ 3화 다시 보기</a>
+        <span class="is-off">현재 화 · 4화</span>
+        <a href="#ep5">5화 보기 ›</a>
+      </nav>
+
+      <a class="next" href="#ep5" aria-label="5화 보기">
+        <div class="next-in">
+          <img class="next-thumb" src="ep5-cut01.jpg" alt="" width="48" height="62">
+          <div class="next-t">
+            <span class="next-k">5화 · 20컷</span>
+            <h3>이번 생엔, 내 편부터 지킨다</h3>
+            <p>2014년 5월.봄이 끝나가던 캠퍼스에, 또 조별과제가 붙었다.</p>
+          </div>
+          <span class="next-go" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg>
+          </span>
+        </div>
+      </a>
+
+      <a class="cta" href="#ep5">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h13M12 5l7 7-7 7"/></svg>
+        5화 바로 읽기
+      </a>
+      <p class="cta-sub">4화 20컷 · 5화 20컷 공개 · 8화부터 50화까지 순차 연재</p>
+    </section>
+
+  </div>
+
+  <!-- ═══════════ 5화 (20컷) ═══════════ -->
+  <div class="ep-view" id="view-5" hidden>
+
+    <div class="reader" id="reader-5">
+
+      <!-- CUT 1 -->
+      <figure class="panel">
+        <div class="art">
+          <img src="ep5-cut01.jpg" width="1086" height="1448" fetchpriority="high"
+               alt="5월의 밝은 세미나실. 게시판에 조별과제 공지가 붙어 있고 학생들이 몰려 있다. 창밖은 짙은 초록.">
+          <figcaption class="narration"><b>2014년 5월.</b><br>봄이 끝나가던 캠퍼스에, 또 조별과제가 붙었다.</figcaption>
+        </div>
+        <div class="say">
+          <p class="bubble left think">조별과제. 다섯 명이 모이면, 늘 한 명이 사라진다.</p>
+          <p class="bubble left think">1회차의 나는, 그 한 명이었다.</p>
+        </div>
+      </figure>
+
+      <!-- CUT 2 -->
+      <figure class="panel">
+        <div class="art">
+          <img src="ep5-cut02.jpg" width="1086" height="1448" loading="lazy"
+               alt="세미나실 책상 사이. 검은 머리를 뒤로 넘긴 선배가 청년의 어깨에 팔을 두르고 웃는다. 뒤에서 두 남학생이 킥킥댄다.">
+          <figcaption class="narration">조는 '알아서' 짜졌다. 늘 그렇듯.</figcaption>
+          <span class="sfx small" aria-hidden="true">툭—</span>
+        </div>
+        <div class="say">
+          <p class="bubble right">이번 조, 우리가 좀 잘하자고? ㅋㅋ</p>
+          <p class="bubble right">자료는 네가, 발표는 내가. 어때, 공평하지?</p>
+        </div>
+      </figure>
+
+      <!-- CUT 3 -->
+      <figure class="panel">
+        <div class="art">
+          <img src="ep5-cut03.jpg" width="1086" height="1448" loading="lazy"
+               alt="늦은 오후 빈 강의실. 긴 탁자에 흩어진 노트북과 종이컵. 안경 쓴 여학생이 혼자 자료를 정리하고, 나머지 셋은 의자에 기대어 휴대폰만 본다.">
+          <figcaption class="narration">다섯 중 셋은 얼굴만 냈고, 하나는 이름도 잘 몰랐다.</figcaption>
+        </div>
+        <div class="say">
+          <p class="bubble left think">안경 쓴 저 애는, 매번 혼자 다 했다.</p>
+          <p class="bubble left think">1회차에도, 끝까지 이름을 몰랐다.</p>
+        </div>
+      </figure>
+
+      <!-- CUT 4 -->
+      <figure class="panel">
+        <div class="art">
+          <img src="ep5-cut04.jpg" width="1086" height="1448" loading="lazy"
+               alt="밤 11시 강의실. 세 남자가 가방을 메고 웃으며 나가고, 안경 쓴 여학생만 탁자에 남아 종이 더미에 파묻혀 있다. 형광등 아래.">
+          <figcaption class="narration">“우린 야구 보러 간다~”<br>그 말이, 이 과제의 유일한 발표였다.</figcaption>
+        </div>
+        <div class="say">
+          <p class="bubble left">…자료는 제가 정리할게요.</p>
+          <p class="bubble left think">그 목소리가, 너무 작았다.</p>
+        </div>
+      </figure>
+
+      <!-- CUT 5 -->
+      <figure class="panel">
+        <div class="art">
+          <img src="ep5-cut05.jpg" width="1086" height="1448" loading="lazy"
+               alt="복도. 선배가 여학생 손에서 프린트 묶음을 가볍게 빼앗아 든다. 여학생이 손끝만 붙잡은 채 굳어 있다. 창밖은 흐린 오후.">
+          <figcaption class="narration">제출 하루 전, 이름표가 바뀌었다.</figcaption>
+        </div>
+        <div class="say">
+          <p class="bubble right">이거 내가 낼 거니까, 이름은 빼줘.</p>
+          <p class="bubble left think">여기서, 1회차의 나는—</p>
+        </div>
+      </figure>
+
+      <!-- CUT 6 -->
+      <figure class="panel">
+        <div class="art">
+          <img src="ep5-cut06.jpg" width="1086" height="1448" loading="lazy"
+               alt="같은 복도, 색이 바랜 듯 차분한 회화. 고개 숙인 채 지나가는 통통한 청년의 뒷모습, 앞에서 웃는 소리만 들린다.">
+          <figcaption class="narration">—고개를 숙였다.<br>그리고 12년을, 그 숙인 목으로 살았다.</figcaption>
+        </div>
+        <div class="say">
+          <p class="bubble left think">이번엔, 아니다.</p>
+          <p class="bubble left think">숙인 목을, 들 시간이다.</p>
+        </div>
+      </figure>
+
+      <!-- CUT 7 -->
+      <figure class="panel">
+        <div class="art">
+          <img src="ep5-cut07.jpg" width="1086" height="1448" loading="lazy"
+               alt="새벽 2시 자취방. 책상 위 노트북 불빛, 벽에 붙은 시간표와 메모(판독 불가), 옆에 식은 커피. 청년이 무표정하게 타이핑한다.">
+          <figcaption class="narration">열두 해 치 실무가, 손끝에서 먼저 움직였다.</figcaption>
+          <span class="sfx small" aria-hidden="true">타닥, 타닥.</span>
+        </div>
+        <div class="say">
+          <p class="bubble left think">기획서는 순서다. 문제, 근거, 실행, 비용.</p>
+          <p class="bubble left">그리고— 증거.</p>
+        </div>
+      </figure>
+
+      <!-- CUT 8 -->
+      <figure class="panel">
+        <div class="art">
+          <img src="ep5-cut08.jpg" width="1086" height="1448" loading="lazy"
+               alt="책상 위 클로즈업. 프린트된 학교 규정집 페이지가 펼쳐져 있고 글자는 흐릿하게 뭉개져 있다. 스마트폰 녹음 화면이 켜져 있고 손가락이 버튼 위에 있다.">
+          <figcaption class="narration">대리 제출은, 결석 처리.<br>학칙 제38조 2항.</figcaption>
+          <span class="sfx small" aria-hidden="true">딸깍.</span>
+        </div>
+        <div class="say">
+          <p class="bubble left think">1회차엔, 이 조항을 몰랐다.</p>
+          <p class="bubble left think">몰랐던 게 아니라, 찾을 생각을 안 했다.</p>
+        </div>
+      </figure>
+
+      <!-- CUT 9 -->
+      <figure class="panel">
+        <div class="art">
+          <img src="ep5-cut09.jpg" width="1086" height="1448" loading="lazy"
+               alt="오전 강의실. 중년 교수가 안경 너머로 서류를 넘기고, 다섯 학생이 일렬로 앉아 있다. 선배가 앞으로 나서 웃는다.">
+          <figcaption class="narration">발표 당일. 선배는 이미 발표자 자리에 서 있었다.</figcaption>
+        </div>
+        <div class="say">
+          <p class="bubble right">교수님, 이번 기획안은 저희가—</p>
+          <p class="bubble left">잠깐만요.</p>
+        </div>
+      </figure>
+
+      <!-- CUT 10 -->
+      <figure class="panel">
+        <div class="art">
+          <img src="ep5-cut10.jpg" width="1086" height="1448" loading="lazy"
+               alt="청년이 조용히 손을 든다. 강의실 공기가 멈춘 듯 정적이고, 옆자리 안경 쓴 여학생이 고개를 든다. 창으로 들어오는 오전 빛.">
+          <figcaption class="narration">손을 들었다.<br>1회차엔, 끝내 들지 못했던 손.</figcaption>
+          <span class="sfx small" aria-hidden="true">조용—</span>
+        </div>
+        <div class="say">
+          <p class="bubble left">제출 명단부터, 확인하는 게 좋을 것 같습니다.</p>
+          <p class="bubble left think">목소리는, 떨리지 않았다.</p>
+        </div>
+      </figure>
+
+      <!-- CUT 11 -->
+      <figure class="panel">
+        <div class="art">
+          <img src="ep5-cut11.jpg" width="1086" height="1448" loading="lazy"
+               alt="청년이 서류 한 장을 탁자 위로 밀어 놓는다. 교수가 그 종이를 집어 든다. 선배의 미소가 굳는다.">
+          <figcaption class="narration">규정집 한 장, 그리고 3주 치 기록.</figcaption>
+        </div>
+        <div class="say">
+          <p class="bubble left">대리 제출은 무효입니다. 그리고—</p>
+          <p class="bubble left">이 기획안을 누가 썼는지도, 다 남아 있습니다.</p>
+        </div>
+      </figure>
+
+      <!-- CUT 12 -->
+      <figure class="panel">
+        <div class="art">
+          <img src="ep5-cut12.jpg" width="1086" height="1448" loading="lazy"
+               alt="탁자 위 스마트폰 클로즈업. 이어폰 한쪽이 꽂혀 있고 화면에는 음성 파형만 보인다. 주변은 초점이 흐리다.">
+          <figcaption class="narration">“이거 내가 낼 거니까, 이름은 빼줘.”</figcaption>
+          <span class="sfx small" aria-hidden="true">지지직—</span>
+        </div>
+        <div class="say">
+          <p class="bubble left think">그 목소리, 그대로 담겨 있었다.</p>
+          <p class="bubble left">본인 목소리 맞으시죠?</p>
+        </div>
+      </figure>
+
+      <!-- CUT 13 -->
+      <figure class="panel">
+        <div class="art">
+          <img src="ep5-cut13.jpg" width="1086" height="1448" loading="lazy"
+               alt="안경 쓴 여학생이 처음으로 자리에서 일어난다. 손에 든 파일 뭉치, 떨리지만 곧은 눈. 크림색 가디건 소매가 손등을 덮는다.">
+          <figcaption class="narration">그때, 작았던 목소리가 처음으로 커졌다.</figcaption>
+        </div>
+        <div class="say">
+          <p class="bubble left">이 자료… 제가 밤새 만든 겁니다.</p>
+          <p class="bubble left">파일 만든 시간, 전부 남아 있어요.</p>
+        </div>
+      </figure>
+
+      <!-- CUT 14 -->
+      <figure class="panel">
+        <div class="art">
+          <img src="ep5-cut14.jpg" width="1086" height="1448" loading="lazy"
+               alt="선배의 얼굴 클로즈업. 미소가 완전히 사라지고 입술이 떨린다. 이마에 땀. 배경의 강의실은 흐릿하다.">
+          <figcaption class="narration">12년 치를 아는 사람에게, 거짓말은 오래가지 못한다.</figcaption>
+        </div>
+        <div class="say">
+          <p class="bubble right">…그, 그건—</p>
+          <p class="bubble left think">말문이 막힌 얼굴. 1회차엔, 내 얼굴이었다.</p>
+        </div>
+      </figure>
+
+      <!-- CUT 15 -->
+      <figure class="panel">
+        <div class="art">
+          <img src="ep5-cut15.jpg" width="1086" height="1448" loading="lazy"
+               alt="교수가 서류를 내려놓고 청년과 여학생을 번갈아 본다. 나머지 조원들은 눈을 피한다. 교실 뒤편으로 오후 햇살.">
+          <figcaption class="narration">판정은 짧았다. “제출 명단, 다시 쓰세요.”</figcaption>
+        </div>
+        <div class="say">
+          <p class="bubble left think">그리고 1회차에 묻혔던 이름 하나가, 다시 쓰였다.</p>
+          <p class="bubble left think">그 자리에서, 처음으로 숨을 쉬었다.</p>
+        </div>
+      </figure>
+
+      <!-- CUT 16 -->
+      <figure class="panel">
+        <div class="art">
+          <img src="ep5-cut16.jpg" width="1086" height="1448" loading="lazy"
+               alt="오후의 캠퍼스 복도, 큰 창으로 5월 햇살. 청년이 걸어가고, 뒤에서 크림색 가디건의 여학생이 서류를 안고 뛰어온다.">
+          <figcaption class="narration">수업이 끝나고, 복도 끝에서 발소리가 따라왔다.</figcaption>
+          <span class="sfx small" aria-hidden="true">타다닥.</span>
+        </div>
+        <div class="say">
+          <p class="bubble right">저기… 잠깐만요.</p>
+          <p class="bubble left think">안경 쓴 애가, 뛰어온다.</p>
+        </div>
+      </figure>
+
+      <!-- CUT 17 -->
+      <figure class="panel">
+        <div class="art">
+          <img src="ep5-cut17.jpg" width="1086" height="1448" loading="lazy"
+               alt="복도 창가. 두 사람이 마주 서 있다. 여학생이 서류를 가슴에 안고, 청년이 반쯤 돌아본다. 창밖은 초록 잎.">
+          <figcaption class="narration">한도윤. 스물한 살, 컴퓨터공학 2학년.</figcaption>
+        </div>
+        <div class="say">
+          <p class="bubble right">방금… 그거, 어떻게 아셨어요? 규정이랑, 파일 시간까지.</p>
+          <p class="bubble left">그냥, 순서대로 본 것뿐이에요.</p>
+        </div>
+      </figure>
+
+      <!-- CUT 18 -->
+      <figure class="panel">
+        <div class="art">
+          <img src="ep5-cut18.jpg" width="1086" height="1448" loading="lazy"
+               alt="캠퍼스 앞 작은 카페 창가 자리. 여학생이 노트북을 돌려 보여주고, 청년이 화면을 들여다본다. 커피 두 잔, 오후 빛.">
+          <figcaption class="narration">그녀가 노트북을 열었다. “이거… 제가 만든 건데요.”</figcaption>
+        </div>
+        <div class="say">
+          <p class="bubble right">학교 앞 중고거래요. 정산이 자꾸 틀어져서—</p>
+          <p class="bubble right">그걸 자동으로 맞추는 걸, 만들어 봤어요.</p>
+        </div>
+      </figure>
+
+      <!-- CUT 19 -->
+      <figure class="panel">
+        <div class="art">
+          <img src="ep5-cut19.jpg" width="1086" height="1448" loading="lazy"
+               alt="청년의 얼굴 클로즈업. 노트북 화면 불빛이 눈동자에 비친다. 놀람과 확신이 함께 있는 표정, 입꼬리가 살짝 올라간다.">
+          <figcaption class="narration">2014년엔 아무도 몰랐던 이름.<br>2017년에 세상을 바꾼 코드.</figcaption>
+        </div>
+        <div class="say">
+          <p class="bubble left think">이 사람을, 1회차의 나는 몰랐다.</p>
+          <p class="bubble left">이거, 혼자 만든 거예요?</p>
+        </div>
+      </figure>
+
+      <!-- CUT 20 -->
+      <figure class="panel">
+        <div class="art">
+          <img src="ep5-cut20.jpg" width="1086" height="1448" loading="lazy"
+               alt="카페 테이블 위, 여학생의 손이 작은 USB를 밀어 놓는다. 청년의 손이 그것을 집어 든다. 창밖 5월의 초록과 햇살이 두 손 위로 쏟아진다.">
+          <figcaption class="narration">2014년 5월.<br>내 첫 번째 조력자가, 먼저 손을 내밀었다.</figcaption>
+        </div>
+        <div class="say">
+          <p class="bubble right">이거… 제가 만든 건데, 봐 주실래요?</p>
+          <p class="bubble left">봐요. 대신— 같이 만들어요.</p>
+        </div>
+      </figure>
+
+    </div>
+
+    <section class="end">
+      <span class="end-mark">5화 끝 · 20컷</span>
+      <p class="end-line">혼자서는 못 여는 판,<br>같이 연다.</p>
+
+      <nav class="ep-nav" aria-label="회차 이동">
+        <a href="#ep4">‹ 4화 다시 보기</a>
+        <span class="is-off">현재 화 · 5화</span>
+        <a href="#ep6">6화 보기 ›</a>
+      </nav>
+
+      <a class="next" href="#ep6" aria-label="6화 보기">
+        <div class="next-in">
+          <img class="next-thumb" src="ep6-cut01.jpg" alt="" width="48" height="62">
+          <div class="next-t">
+            <span class="next-k">6화 · 20컷</span>
+            <h3>강의실 전체가 얼어붙은 발표 시간</h3>
+            <p>2014년 6월.기말 발표. 스무 조 중, 일곱 번째.</p>
+          </div>
+          <span class="next-go" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg>
+          </span>
+        </div>
+      </a>
+
+      <a class="cta" href="#ep6">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h13M12 5l7 7-7 7"/></svg>
+        6화 바로 읽기
+      </a>
+      <p class="cta-sub">5화 20컷 · 6화 20컷 공개 · 8화부터 50화까지 순차 연재</p>
+    </section>
+
+  </div>
+
+  <!-- ═══════════ 6화 (20컷) ═══════════ -->
+  <div class="ep-view" id="view-6" hidden>
+
+    <div class="reader" id="reader-6">
+
+      <!-- CUT 1 -->
+      <figure class="panel">
+        <div class="art">
+          <img src="ep6-cut01.jpg" width="1086" height="1448" fetchpriority="high"
+               alt="2014년 6월 아침, 짙은 초록 잎이 우거진 대학 강의동 계단을 노트북 가방과 수첩을 든 스무 살 청년이 올라간다. 3개월의 운동으로 볼살이 빠지고 어깨가 펴졌지만 눈빛은 여전히 날카롭다.">
+          <figcaption class="narration"><b>2014년 6월.</b><br>기말 발표. 스무 조 중, 일곱 번째.</figcaption>
+          <span class="sfx small" aria-hidden="true">타, 타—</span>
+        </div>
+        <div class="say">
+          <p class="bubble left think">1회차엔, 이 발표를 남의 자료로 넘겼다.</p>
+          <p class="bubble left think">읽는 척만 하고, 아무것도 모른 채 고개를 끄덕였다.</p>
+        </div>
+      </figure>
+
+      <!-- CUT 2 -->
+      <figure class="panel">
+        <div class="art">
+          <img src="ep6-cut02.jpg" width="1086" height="1448" loading="lazy"
+               alt="강의실 안, 발표 직전. 짧은 머리에 셔츠를 걸친 남학생 팀장이 프린트 뭉치를 탁자에 던지듯 내려놓고 웃는다. 청년은 수첩을 펼친 채 조용히 앉아 있고, 옆자리에 안경 쓴 여학생 한도윤이 노트북을 안고 있다.">
+          <figcaption class="narration">우리 조 자료는, 발표 전날 밤에 완성됐다.</figcaption>
+        </div>
+        <div class="say">
+          <p class="bubble right">이거 그냥 읽기만 하면 돼. 어차피 아무도 안 물어봐.</p>
+          <p class="bubble right">질문 나오면, 알아서 넘겨.</p>
+        </div>
+      </figure>
+
+      <!-- CUT 3 -->
+      <figure class="panel">
+        <div class="art">
+          <img src="ep6-cut03.jpg" width="1086" height="1448" loading="lazy"
+               alt="강의실 앞 단상. 팀장이 프로젝터 앞에 서서 자신만만하게 말하고, 뒤편에 중년 교수가 안경 너머로 서류를 넘긴다. 긴 창으로 여름 볕이 들어오고 학생들이 줄지어 앉아 있다.">
+          <figcaption class="narration">그렇게 일곱 번째 순서에, 우리 조가 단상에 섰다.</figcaption>
+        </div>
+        <div class="say">
+          <p class="bubble right">7조 발표, 시작하겠습니다.</p>
+          <p class="bubble left think">자료는, 2011년 것이었다.</p>
+        </div>
+      </figure>
+
+      <!-- CUT 4 -->
+      <figure class="panel">
+        <div class="art">
+          <img src="ep6-cut04.jpg" width="1086" height="1448" loading="lazy"
+               alt="프로젝터 스크린을 등지고 선 팀장의 어깨 너머, 화면에는 막대와 꺾은선 그래프만 크게 그려져 있고 글자는 전혀 없다. 푸른 빛이 강의실 벽에 번진다.">
+          <figcaption class="narration">첫 장부터 숫자가 쏟아졌다. 연 30% 성장, 3년 뒤 두 배.</figcaption>
+        </div>
+        <div class="say">
+          <p class="bubble right">이 시장, 지금이 가장 싸게 들어가는 타이밍입니다.</p>
+          <p class="bubble right">저희 조는 이 데이터로 결론을 냈습니다.</p>
+        </div>
+      </figure>
+
+      <!-- CUT 5 -->
+      <figure class="panel">
+        <div class="art">
+          <img src="ep6-cut05.jpg" width="1086" height="1448" loading="lazy"
+               alt="강의실 학생들 클로즈업. 몇 명이 고개를 끄덕이며 감탄하고, 한 명은 휴대폰을 내려다보다 고개를 든다. 오후 빛과 형광등이 섞인 교실.">
+          <figcaption class="narration">강의실이, 고개를 끄덕였다.</figcaption>
+          <span class="sfx small" aria-hidden="true">끄덕, 끄덕</span>
+        </div>
+        <div class="say">
+          <p class="bubble right">오, 조사 꽤 했네.</p>
+          <p class="bubble right">숫자가 딱 떨어지니까 듣기 좋다.</p>
+        </div>
+      </figure>
+
+      <!-- CUT 6 -->
+      <figure class="panel">
+        <div class="art">
+          <img src="ep6-cut06.jpg" width="1086" height="1448" loading="lazy"
+               alt="청년의 손끝이 프린트된 자료 위 흐릿한 회색 막대 그래프를 짚는 클로즈업. 옆에 검은 펜이 놓여 있고, 배경엔 초점이 나간 강의실과 스크린 불빛.">
+          <figcaption class="narration">나만, 그 숫자를 다른 데서 봤다.</figcaption>
+        </div>
+        <div class="say">
+          <p class="bubble left think">2011년 시장 보고서. 1회차에 내가 읽었던 바로 그 자료다.</p>
+          <p class="bubble left think">그리고 그 시장은—</p>
+        </div>
+      </figure>
+
+      <!-- CUT 7 -->
+      <figure class="panel">
+        <div class="art">
+          <img src="ep6-cut07.jpg" width="1086" height="1448" loading="lazy"
+               alt="옆자리 여학생 한도윤이 노트북을 청년 쪽으로 돌려 보여준다. 갈색 단발머리, 얇은 둥근 안경, 크림색 가디건. 화면에는 흐릿한 블록만 보이고 글자는 없다. 두 사람의 눈이 마주친다.">
+          <figcaption class="narration">옆자리의 한도윤이, 화면을 돌려 보여 줬다.</figcaption>
+        </div>
+        <div class="say">
+          <p class="bubble right">선배… 이거, 출처 연도가 2011년이에요.</p>
+          <p class="bubble right">지금은 2014년인데요.</p>
+        </div>
+      </figure>
+
+      <!-- CUT 8 -->
+      <figure class="panel">
+        <div class="art">
+          <img src="ep6-cut08.jpg" width="1086" height="1448" loading="lazy"
+               alt="강의실 한가운데에서 청년이 조용히 손을 든다. 등받이에 기대 있던 학생들이 일제히 고개를 돌리고, 단상의 팀장이 말을 멈춘다. 공기가 멈춘 듯한 정적, 창밖은 초록.">
+          <figcaption class="narration">손을 들었다.</figcaption>
+          <span class="sfx small" aria-hidden="true">조용—</span>
+        </div>
+        <div class="say">
+          <p class="bubble left">팀장님. 계산 근거부터 확인해도 될까요.</p>
+          <p class="bubble left">그 자료, 2011년 12월 기준입니다. 그 시장은 2012년 12월에 폐지됐고요.</p>
+        </div>
+      </figure>
+
+      <!-- CUT 9 -->
+      <figure class="panel">
+        <div class="art">
+          <img src="ep6-cut09.jpg" width="1086" height="1448" loading="lazy"
+               alt="단상의 팀장이 어깨를 으쓱하며 손을 젓는다. 얼굴에는 여유 있는 비웃음이 걸려 있고, 뒤편 학생 몇이 웃음을 참는다.">
+          <figcaption class="narration">팀장은, 웃으면서 손을 저었다.</figcaption>
+        </div>
+        <div class="say">
+          <p class="bubble right">그게 왜요? 데이터는 데이터죠.</p>
+          <p class="bubble right">폐지됐어도, 그때는 있었잖아요.</p>
+        </div>
+      </figure>
+
+      <!-- CUT 10 -->
+      <figure class="panel">
+        <div class="art">
+          <img src="ep6-cut10.jpg" width="1086" height="1448" loading="lazy"
+               alt="강의실 와이드 컷. 학생들이 서로 눈치를 보며 굳어 있고, 한 학생은 입을 살짝 벌린 채 단상을 본다. 단상의 팀장은 아직 웃고 있지만 표정이 조금 굳었다.">
+          <figcaption class="narration">폐지된 시장의 성장률로, 지금의 매출을 계산한 것이다.</figcaption>
+          <span class="sfx small" aria-hidden="true">웅성—</span>
+        </div>
+        <div class="say">
+          <p class="bubble right">폐지…?</p>
+          <p class="bubble right">그럼 방금 그 성장률은 뭐야.</p>
+        </div>
+      </figure>
+
+      <!-- CUT 11 -->
+      <figure class="panel">
+        <div class="art">
+          <img src="ep6-cut11.jpg" width="1086" height="1448" loading="lazy"
+               alt="청년이 자리에서 일어나 노트북을 펼쳐 든다. 한도윤이 옆에서 화면을 함께 보며 고개를 끄덕인다. 강의실의 시선이 모두 그쪽으로 몰린다.">
+          <figcaption class="narration">나는 노트북을 열고, 자리에서 일어섰다.</figcaption>
+        </div>
+        <div class="say">
+          <p class="bubble left">폐지된 시장의 숫자는 빼겠습니다.</p>
+          <p class="bubble left">실제 거래 데이터로, 처음부터 다시 계산하겠습니다.</p>
+        </div>
+      </figure>
+
+      <!-- CUT 12 -->
+      <figure class="panel">
+        <div class="art">
+          <img src="ep6-cut12.jpg" width="1086" height="1448" loading="lazy"
+               alt="노트북 키보드 위를 빠르게 오가는 두 손 클로즈업. 화면 불빛이 손등에 닿아 있고, 배경의 얼굴들은 초점이 흐리다. 팽팽한 정적.">
+          <figcaption class="narration">3분. 12년 치 실무에서, 가장 짧은 발표 준비였다.</figcaption>
+          <span class="sfx small" aria-hidden="true">타닥, 타닥.</span>
+        </div>
+        <div class="say">
+          <p class="bubble right">…뭐 하는 거야, 지금.</p>
+          <p class="bubble left think">2011년의 숫자를, 2014년의 자리로 옮기는 중이다.</p>
+        </div>
+      </figure>
+
+      <!-- CUT 13 -->
+      <figure class="panel">
+        <div class="art">
+          <img src="ep6-cut13.jpg" width="1086" height="1448" loading="lazy"
+               alt="프로젝터 스크린에 새로 그려진 차트. 이전보다 훨씬 낮게 누운 꺾은선과 작은 막대들이 그려져 있고, 글자나 숫자는 전혀 없다. 푸른 빛이 화면 가득하다.">
+          <figcaption class="narration">숫자가 바뀌었다. 시장 규모는 3분의 1, 성장률은 4분의 1.</figcaption>
+        </div>
+        <div class="say">
+          <p class="bubble left">이게 2014년 6월 현재 수치입니다.</p>
+          <p class="bubble left">2011년 자료로 계산하면, 매출이 세 배 부풀려집니다.</p>
+        </div>
+      </figure>
+
+      <!-- CUT 14 -->
+      <figure class="panel">
+        <div class="art">
+          <img src="ep6-cut14.jpg" width="1086" height="1448" loading="lazy"
+               alt="청년이 스크린 옆에 서서 교수 쪽을 똑바로 바라본다. 한 손은 주머니에, 표정은 담담하다. 강의실 전체가 숨을 죽이고 그를 본다.">
+          <figcaption class="narration">그리고, 한 문장을 더했다.</figcaption>
+        </div>
+        <div class="say">
+          <p class="bubble left">없는 데이터로 발표하면—</p>
+          <p class="bubble left hit">그건 발표가 아니라 <b>도박</b>이죠.</p>
+        </div>
+      </figure>
+
+      <!-- CUT 15 -->
+      <figure class="panel">
+        <div class="art">
+          <img src="ep6-cut15.jpg" width="1086" height="1448" loading="lazy"
+               alt="팀장의 얼굴과 손 클로즈업. 이마에 식은땀이 맺히고 입이 굳게 다물려 있으며, 들고 있던 프린트 뭉치가 힘없이 축 처져 있다. 배경의 학생들은 흐릿하다.">
+          <figcaption class="narration">팀장의 프린트가, 손에서 축 처졌다.</figcaption>
+          <span class="sfx small" aria-hidden="true">후우—</span>
+        </div>
+        <div class="say">
+          <p class="bubble right">그, 그건… 조사 범위가 달랐을 뿐이고—</p>
+          <p class="bubble right">교수님, 저희는 그 자료를 받은 거라…</p>
+        </div>
+      </figure>
+
+      <!-- CUT 16 -->
+      <figure class="panel">
+        <div class="art">
+          <img src="ep6-cut16.jpg" width="1086" height="1448" loading="lazy"
+               alt="중년 교수가 안경을 고쳐 쓰고 단상 앞으로 걸어 나와 스크린과 청년을 번갈아 본다. 회색 재킷, 손에 든 서류. 여름 볕이 교탁 위에 내려앉는다.">
+          <figcaption class="narration">교수님이 단상 앞으로 걸어 나왔다.</figcaption>
+        </div>
+        <div class="say">
+          <p class="bubble left">학생, 방금 계산 직접 한 거예요?</p>
+          <p class="bubble left">네. 거래 데이터 원본으로요.</p>
+        </div>
+      </figure>
+
+      <!-- CUT 17 -->
+      <figure class="panel">
+        <div class="art">
+          <img src="ep6-cut17.jpg" width="1086" height="1448" loading="lazy"
+               alt="교수가 청년을 향해 천천히 고개를 끄덕이며 손을 들어 학생들 쪽을 가리킨다. 무표정하던 얼굴에 옅은 인정이 번진다. 청년은 조용히 서 있다.">
+          <figcaption class="narration">판정은, 짧았다.</figcaption>
+        </div>
+        <div class="say">
+          <p class="bubble left">이게 데이터를 다루는 방식입니다.</p>
+          <p class="bubble left">여러분이 오늘 배운 건 공식이 아니라, 태도예요.</p>
+        </div>
+      </figure>
+
+      <!-- CUT 18 -->
+      <figure class="panel">
+        <div class="art">
+          <img src="ep6-cut18.jpg" width="1086" height="1448" loading="lazy"
+               alt="학생들이 서로 수군거리며 청년을 힐끗거린다. 그 사이에서 안경 쓴 한도윤이 조용히 미소 짓고, 청년은 옅게 고개를 끄덕인다. 오후 빛이 교실 바닥에 길게 누워 있다.">
+          <figcaption class="narration">강의실이, 처음으로 나를 봤다.</figcaption>
+          <span class="sfx small" aria-hidden="true">술렁—</span>
+        </div>
+        <div class="say">
+          <p class="bubble right">저 사람 누구야? 7조였어?</p>
+          <p class="bubble right">발표는 저 사람이 한 거 아냐?</p>
+        </div>
+      </figure>
+
+      <!-- CUT 19 -->
+      <figure class="panel">
+        <div class="art">
+          <img src="ep6-cut19.jpg" width="1086" height="1448" loading="lazy"
+               alt="수업이 끝난 뒤 빈 강의실. 교탁 앞에 청년과 교수가 마주 서 있고, 교수가 서류 한 장을 건넨다. 창밖은 짙은 초록, 책상 위엔 노트북과 식은 커피.">
+          <figcaption class="narration">수업이 끝나고, 교수님이 나를 불렀다.</figcaption>
+        </div>
+        <div class="say">
+          <p class="bubble left">2학기 조교, 생각 있어요?</p>
+          <p class="bubble left">추천서는 내가 쓰지. 이런 학생은, 내가 찾고 있었어요.</p>
+        </div>
+      </figure>
+
+      <!-- CUT 20 -->
+      <figure class="panel">
+        <div class="art">
+          <img src="ep6-cut20.jpg" width="1086" height="1448" loading="lazy"
+               alt="청년의 얼굴 클로즈업. 노트북 화면의 푸른 불빛이 눈동자에 비치고, 눈이 가늘게 좁혀진다. 화면에는 파일 정보 창 같은 흐릿한 블록만 보이고 글자는 없다. 유리창에 비친 흐릿한 복학생 선배의 웃는 얼굴.">
+          <figcaption class="narration">그런데 그 자료 파일에는, 지워지지 않은 이름이 하나 있었다.</figcaption>
+        </div>
+        <div class="say">
+          <p class="bubble left think">작성자 — 박준혁.</p>
+          <p class="bubble left think">이 자료를 조에 뿌린 사람도, 결국 선배였다.</p>
+        </div>
+      </figure>
+
+    </div>
+
+    <section class="end">
+      <span class="end-mark">6화 끝 · 20컷</span>
+      <p class="end-line">지워지지 않은 이름,<br>이제는 내가 쓴다.</p>
+
+      <nav class="ep-nav" aria-label="회차 이동">
+        <a href="#ep5">‹ 5화 다시 보기</a>
+        <span class="is-off">현재 화 · 6화</span>
+        <a href="#ep7">7화 보기 ›</a>
+      </nav>
+
+      <a class="next" href="#ep7" aria-label="7화 보기">
+        <div class="next-in">
+          <img class="next-thumb" src="ep7-cut01.jpg" alt="" width="48" height="62">
+          <div class="next-t">
+            <span class="next-k">7화 · 20컷</span>
+            <h3>누구세요? 캠퍼스가 뒤집힌 날</h3>
+            <p>2014년 6월 9일.월요일, 아침 7시 12분.</p>
+          </div>
+          <span class="next-go" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg>
+          </span>
+        </div>
+      </a>
+
+      <a class="cta" href="#ep7">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h13M12 5l7 7-7 7"/></svg>
+        7화 바로 읽기
+      </a>
+      <p class="cta-sub">6화 20컷 · 7화 20컷 공개 · 8화부터 50화까지 순차 연재</p>
+    </section>
+
+  </div>
+
+  <!-- ═══════════ 7화 (20컷) ═══════════ -->
+  <div class="ep-view" id="view-7" hidden>
+
+    <div class="reader" id="reader-7">
+
+      <!-- CUT 1 -->
+      <figure class="panel">
+        <div class="art">
+          <img src="ep7-cut01.jpg" width="1086" height="1448" fetchpriority="high"
+               alt="6월 아침의 작은 자취방. 창으로 들어온 여름 볕 아래, 청년이 흰 티셔츠 위에 옅은 회색 셔츠를 걸치고 단추를 잠그고 있다. 허리선이 들어가 셔츠가 헐렁하다.">
+          <figcaption class="narration"><b>2014년 6월 9일.</b><br>월요일, 아침 7시 12분.</figcaption>
+        </div>
+        <div class="say">
+          <p class="bubble left think">석 달 전에 산 셔츠다.</p>
+          <p class="bubble left">그때는, 두 번째 단추가 잠기지 않았다.</p>
+        </div>
+      </figure>
+
+      <!-- CUT 2 -->
+      <figure class="panel">
+        <div class="art">
+          <img src="ep7-cut02.jpg" width="1086" height="1448" loading="lazy"
+               alt="6월 새벽, 파란 여명의 좁은 골목을 달리는 청년. 발걸음이 가볍고 어깨가 펴져 있다. 닫힌 셔터와 벽돌담, 희미한 가로등.">
+          <figcaption class="narration">석 달. 12킬로. 숫자는, 정직했다.</figcaption>
+          <span class="sfx small" aria-hidden="true">턱, 턱—</span>
+        </div>
+        <div class="say">
+          <p class="bubble left think">숨이, 끝까지 차지 않는다.</p>
+          <p class="bubble left think">1회차엔 평생 몰랐던 감각이다.</p>
+        </div>
+      </figure>
+
+      <!-- CUT 3 -->
+      <figure class="panel">
+        <div class="art">
+          <img src="ep7-cut03.jpg" width="1086" height="1448" loading="lazy"
+               alt="아침 여름 캠퍼스, 긴 돌계단 아래에 선 청년. 검은 백팩 끈을 한 손으로 잡고 계단 위를 올려다본다. 위쪽엔 등교하는 학생들, 짙은 초록 나무.">
+          <figcaption class="narration">3월엔, 이 계단이 벌처럼 보였다.</figcaption>
+        </div>
+        <div class="say">
+          <p class="bubble left think">지금은, 그냥 계단이다.</p>
+          <p class="bubble left">한 칸씩. 오늘도.</p>
+        </div>
+      </figure>
+
+      <!-- CUT 4 -->
+      <figure class="panel">
+        <div class="art">
+          <img src="ep7-cut04.jpg" width="1086" height="1448" loading="lazy"
+               alt="계단을 오르는 청년의 뒷모습. 어깨가 넓고 허리가 들어간 옅은 회색 셔츠, 검은 백팩. 양옆으로 학생들이 비켜서며 올려다본다. 계단 위로 아침 햇살.">
+          <figcaption class="narration">여름이 된 캠퍼스는, 냄새부터 달랐다.</figcaption>
+          <span class="sfx small" aria-hidden="true">술렁—</span>
+        </div>
+        <div class="say">
+          <p class="bubble right">야, 저기.</p>
+          <p class="bubble right">저 사람 누구야?</p>
+        </div>
+      </figure>
+
+      <!-- CUT 5 -->
+      <figure class="panel">
+        <div class="art">
+          <img src="ep7-cut05.jpg" width="1086" height="1448" loading="lazy"
+               alt="계단 참에 선 여학생 셋이 아래를 내려다보며 서로 팔을 잡고 수군거린다. 눈이 동그랗고, 한 명은 입을 가린다. 뒤로 초록 나뭇잎이 흐릿하다.">
+          <figcaption class="narration">석 달 전의 나였다면, 이 소리를 못 들었을 것이다.</figcaption>
+        </div>
+        <div class="say">
+          <p class="bubble right">신입생인가? 과잠도 없는데.</p>
+          <p class="bubble right">아니, 저 뒷모습… 어디서 봤는데.</p>
+        </div>
+      </figure>
+
+      <!-- CUT 6 -->
+      <figure class="panel">
+        <div class="art">
+          <img src="ep7-cut06.jpg" width="1086" height="1448" loading="lazy"
+               alt="햇살이 쏟아지는 캠퍼스 광장. 청년이 카메라 쪽으로 걸어오고, 중간 거리에서 여학생 둘이 고개를 돌려 그를 본다. 한 명이 친구의 팔을 툭 친다.">
+          <figcaption class="narration">돌아보는 얼굴들 중에, 나를 아는 얼굴은 없었다.</figcaption>
+        </div>
+        <div class="say">
+          <p class="bubble right">얼굴은 처음 보는데?</p>
+          <p class="bubble left think">그때는, 그게 당연했다.</p>
+        </div>
+      </figure>
+
+      <!-- CUT 7 -->
+      <figure class="panel">
+        <div class="art">
+          <img src="ep7-cut07.jpg" width="1086" height="1448" loading="lazy"
+               alt="여름 볕 아래 청년의 얼굴 클로즈업. 짧은 흑발 앞머리, 두꺼운 눈썹, 날카로운 눈. 볼은 아직 말랑하지만 턱선이 또렷하게 살아났다. 입꼬리에 옅은 미소.">
+          <figcaption class="narration">거울 속 얼굴이, 이제 낯설지 않다.</figcaption>
+        </div>
+        <div class="say">
+          <p class="bubble left think">턱선이 생겼다. 눈은, 그대로다.</p>
+          <p class="bubble left">이 정도면, 충분하다.</p>
+        </div>
+      </figure>
+
+      <!-- CUT 8 -->
+      <figure class="panel">
+        <div class="art">
+          <img src="ep7-cut08.jpg" width="1086" height="1448" loading="lazy"
+               alt="여름 햇살이 긴 복도. 청년이 정면으로 걸어오고, 뒤편에 모인 학생들이 고개를 돌려 그를 보며 수군거린다. 한 명은 휴대폰을 든 채다.">
+          <figcaption class="narration">복도가, 한 박자 늦게 갈라졌다.</figcaption>
+          <span class="sfx small" aria-hidden="true">웅성—</span>
+        </div>
+        <div class="say">
+          <p class="bubble right">쟤 누구지? 우리 과 아니지?</p>
+          <p class="bubble right">옷은 또 왜 저렇게 단정해.</p>
+        </div>
+      </figure>
+
+      <!-- CUT 9 -->
+      <figure class="panel">
+        <div class="art">
+          <img src="ep7-cut09.jpg" width="1086" height="1448" loading="lazy"
+               alt="복도에서 자료 뭉치를 안은 남학생이 청년과 어깨가 스칠 뻔하며 비켜 간다. 남학생은 고개를 숙여 사과하고, 청년은 반쯤 돌아본다.">
+          <figcaption class="narration">자료 뭉치를 안은 손이, 어깨를 스쳤다.</figcaption>
+        </div>
+        <div class="say">
+          <p class="bubble right">아, 죄송합니다.</p>
+          <p class="bubble left">괜찮아요.</p>
+        </div>
+      </figure>
+
+      <!-- CUT 10 -->
+      <figure class="panel">
+        <div class="art">
+          <img src="ep7-cut10.jpg" width="1086" height="1448" loading="lazy"
+               alt="청년의 목소리를 듣고 고개를 든 남학생의 얼굴. 눈이 커지고 입이 반쯤 벌어진다. 손에 든 자료가 조금 흘러내린다. 복도 배경.">
+          <figcaption class="narration">그 목소리에, 발이 멈췄다.</figcaption>
+        </div>
+        <div class="say">
+          <p class="bubble right">…어? 목소리…</p>
+          <p class="bubble right">잠깐, 너… 설마.</p>
+        </div>
+      </figure>
+
+      <!-- CUT 11 -->
+      <figure class="panel">
+        <div class="art">
+          <img src="ep7-cut11.jpg" width="1086" height="1448" loading="lazy"
+               alt="남학생의 얼굴 클로즈업. 이마에 주름이 잡히고 눈을 크게 뜨고 있다. 배경 복도는 흐릿하다.">
+          <figcaption class="narration">같은 조였던 얼굴이다. 5월, 발표 자리에서 봤던.</figcaption>
+        </div>
+        <div class="say">
+          <p class="bubble right">조별과제… 그때 그 사람… 맞아?</p>
+          <p class="bubble left think">이름도 기억나지 않던 얼굴이, 이제는 나를 알아본다.</p>
+        </div>
+      </figure>
+
+      <!-- CUT 12 -->
+      <figure class="panel">
+        <div class="art">
+          <img src="ep7-cut12.jpg" width="1086" height="1448" loading="lazy"
+               alt="복도 창가, 안경 쓴 여학생이 자료를 가슴에 안은 채 멀리서 청년을 바라본다. 눈이 크게 떠지고, 크림색 가디건 소매가 손등을 덮는다. 창밖은 초록.">
+          <figcaption class="narration">그리고, 창가에 서 있던 사람.</figcaption>
+        </div>
+        <div class="say">
+          <p class="bubble left think">한도윤.</p>
+          <p class="bubble right">…어? 잠깐.</p>
+        </div>
+      </figure>
+
+      <!-- CUT 13 -->
+      <figure class="panel">
+        <div class="art">
+          <img src="ep7-cut13.jpg" width="1086" height="1448" loading="lazy"
+               alt="여학생이 청년 앞으로 두어 걸음 다가와 그를 올려다본다. 안경 너머 눈이 젖어 있고, 입술이 살짝 떨린다. 두 사람 사이로 여름 볕.">
+          <figcaption class="narration">그녀는, 세 달 전의 나를 기억한다.</figcaption>
+        </div>
+        <div class="say">
+          <p class="bubble right">…진짜, 맞죠? 저예요. 5월에, 카페에서—</p>
+          <p class="bubble right">세 달 만에, 이게 사람이에요?</p>
+        </div>
+      </figure>
+
+      <!-- CUT 14 -->
+      <figure class="panel">
+        <div class="art">
+          <img src="ep7-cut14.jpg" width="1086" height="1448" loading="lazy"
+               alt="청년이 한 손을 주머니에 넣은 채 담담하게 웃는다. 옆에서 여학생이 자료를 안은 채 그를 올려다본다. 복도 창으로 여름 빛이 길게 들어온다.">
+          <figcaption class="narration">대답은, 3월에 했던 그 말이었다.</figcaption>
+        </div>
+        <div class="say">
+          <p class="bubble left">말했잖아. 이번 생은, 다를 거라고.</p>
+          <p class="bubble left think">1회차엔, 아무에게도 하지 못한 말이다.</p>
+        </div>
+      </figure>
+
+      <!-- CUT 15 -->
+      <figure class="panel">
+        <div class="art">
+          <img src="ep7-cut15.jpg" width="1086" height="1448" loading="lazy"
+               alt="복도에 모인 학생들이 서로 눈을 마주치며 술렁인다. 한 명은 휴대폰 화면을 보며 입을 가리고, 다른 한 명은 고개를 젓는다.">
+          <figcaption class="narration">소문은, 내가 걷는 속도보다 빨랐다.</figcaption>
+          <span class="sfx small" aria-hidden="true">웅성웅성</span>
+        </div>
+        <div class="say">
+          <p class="bubble right">야, 진짜 그 사람이래.</p>
+          <p class="bubble right">석 달에 저렇게 된다고?</p>
+        </div>
+      </figure>
+
+      <!-- CUT 16 -->
+      <figure class="panel">
+        <div class="art">
+          <img src="ep7-cut16.jpg" width="1086" height="1448" loading="lazy"
+               alt="중년의 남자 교수가 복도에서 청년의 어깨를 두드리며 무언가 말한다. 회색 블레이저에 안경. 뒤편 학생들이 놀란 얼굴로 지켜본다. 여학생이 한 걸음 옆에 서 있다.">
+          <figcaption class="narration">교수님은, 지난주 발표를 아직 기억하고 있었다.</figcaption>
+        </div>
+        <div class="say">
+          <p class="bubble right">이번 학기 조교 자리, 아직 비어 있네.</p>
+          <p class="bubble right">다음 주에, 연구실로 한 번 와.</p>
+        </div>
+      </figure>
+
+      <!-- CUT 17 -->
+      <figure class="panel">
+        <div class="art">
+          <img src="ep7-cut17.jpg" width="1086" height="1448" loading="lazy"
+               alt="복도 멀리, 흰 셔츠 차림의 선배가 굳은 얼굴로 이쪽을 바라본다. 손은 주먹 쥔 채 옆에 붙어 있다. 앞쪽에 청년의 어깨와 뒷머리가 흐릿하게 걸린다.">
+          <figcaption class="narration">그 장면을, 복도 끝에서 보고 있는 얼굴이 있었다.</figcaption>
+        </div>
+        <div class="say">
+          <p class="bubble left think">박준혁.</p>
+          <p class="bubble left think">2화 이후, 처음 보는 얼굴이다.</p>
+        </div>
+      </figure>
+
+      <!-- CUT 18 -->
+      <figure class="panel">
+        <div class="art">
+          <img src="ep7-cut18.jpg" width="1086" height="1448" loading="lazy"
+               alt="선배의 얼굴 클로즈업. 턱에 힘이 들어가고 눈이 가늘게 뜨였다. 이마에 핏줄이 서고 입술이 굳게 다물려 있다. 뒤 배경은 흐릿한 복도.">
+          <figcaption class="narration">저 얼굴을, 1회차에도 봤다. 다만 그때는 내 쪽이 아니었다.</figcaption>
+        </div>
+        <div class="say">
+          <p class="bubble right">…저게, 같은 놈이라고?</p>
+          <p class="bubble left think">웃음이, 완전히 사라졌다.</p>
+        </div>
+      </figure>
+
+      <!-- CUT 19 -->
+      <figure class="panel">
+        <div class="art">
+          <img src="ep7-cut19.jpg" width="1086" height="1448" loading="lazy"
+               alt="캠퍼스 건물 앞. 회색 정장의 중년 남자가 선배의 어깨에 손을 얹고 귀에 대고 낮게 말한다. 선배는 고개를 숙인 채 듣는다. 뒤로 검은 세단 한 대.">
+          <figcaption class="narration">그 옆에, 처음 보는 중년 남자가 서 있었다.</figcaption>
+        </div>
+        <div class="say">
+          <p class="bubble right">저 학생이, 그 학생인가.</p>
+          <p class="bubble right">…재미있군.</p>
+        </div>
+      </figure>
+
+      <!-- CUT 20 -->
+      <figure class="panel">
+        <div class="art">
+          <img src="ep7-cut20.jpg" width="1086" height="1448" loading="lazy"
+               alt="청년이 걸음을 멈추고 뒤를 돌아본다. 복도 끝과 건물 앞은 이미 비어 있고, 여름 햇살만 남아 있다. 그의 눈빛이 차갑게 가라앉는다. 유리창에 두 남자의 흐릿한 잔상.">
+          <figcaption class="narration">얼굴은 낯설었지만, 나는 그를 알고 있었다.<br>2018년, 내 가게를 문 닫게 만든 사람.</figcaption>
+        </div>
+        <div class="say">
+          <p class="bubble left think">아직은, 아니다.</p>
+          <p class="bubble left hit">이번엔, <b>내가 먼저</b> 순서를 정한다.</p>
+        </div>
+      </figure>
+
+    </div>
+
+    <section class="end">
+      <span class="end-mark">7화 끝 · 20컷</span>
+      <p class="end-line">이번엔, 내가 먼저<br>순서를 정한다.</p>
+
+      <nav class="ep-nav" aria-label="회차 이동">
+        <a href="#ep6">‹ 6화 다시 보기</a>
+        <span class="is-off">현재 화 · 7화</span>
+        <span class="is-off">8화 준비 중</span>
       </nav>
 
       <div class="next">
-        <div class="next-bg ep2" aria-hidden="true"></div>
         <div class="next-in">
           <span class="lock" aria-hidden="true">🔒</span>
           <div class="next-t">
-            <span class="next-k">3화 ~ 50화 · 연재 예정</span>
-            <h3>3화 · 3평 방에 붙은 첫 번째 전략</h3>
-            <p>4월 15일, 1,200만 원. 그날, 선배의 카톡이 온다</p>
+            <span class="next-k">8화 ~ 50화 · 연재 예정</span>
+            <h3>8화부터 50화까지, 계속 이어집니다</h3>
+            <p>7화 20컷 공개 · 8화부터 순차 연재</p>
           </div>
         </div>
       </div>
 
-      <a class="cta" href="prompt:인생 2회차 3화도 이어서 만들어 줘!">
+      <a class="cta" href="prompt:인생 2회차 8화도 이어서 만들어 줘!">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v4M12 17v4M3 12h4M17 12h4M5.6 5.6l2.8 2.8M15.6 15.6l2.8 2.8M18.4 5.6l-2.8 2.8M8.4 15.6l-2.8 2.8"/></svg>
-        3화도 만들어 줘
+        8화도 만들어 줘
       </a>
-      <p class="cta-sub">2화 20컷 공개 · 3화부터 50화까지 순차 연재</p>
+      <p class="cta-sub">1~7화 140컷 공개 · 8화부터 50화까지 순차 연재</p>
     </section>
 
   </div>
@@ -1276,9 +2822,9 @@
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v4M12 17v4M3 12h4M17 12h4"/><circle cx="12" cy="12" r="3.2"/></svg>
       <span id="bbNextT">2화 보기</span>
     </a>
-    <a class="bb-cta" id="bbAsk" href="prompt:인생 2회차 3화도 이어서 만들어 줘!" hidden aria-label="3화 제작 요청">
+    <a class="bb-cta" id="bbAsk" href="prompt:인생 2회차 8화도 이어서 만들어 줘!" hidden aria-label="8화 제작 요청">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v4M12 17v4M3 12h4M17 12h4"/><circle cx="12" cy="12" r="3.2"/></svg>
-      3화 요청
+      8화 요청
     </a>
   </div>
 </div>
@@ -1305,9 +2851,9 @@
       commentsBase: 1204,
       placeholder: "이 화, 어떠셨나요? 스무 살로 돌아간다면 뭐부터 바꿀래요?",
       keys: {
-        liked: "wt_life2_liked",
-        likeCount: "wt_life2_like_count",
-        comments: "wt_life2_comments"
+        liked: "wt_life2_ep1_liked",
+        likeCount: "wt_life2_ep1_like_count",
+        comments: "wt_life2_ep1_comments"
       }
     },
     "2": {
@@ -1325,6 +2871,91 @@
         liked: "wt_life2_ep2_liked",
         likeCount: "wt_life2_ep2_like_count",
         comments: "wt_life2_ep2_comments"
+      }
+    },
+    "3": {
+      badge: "EP.03",
+      titleHtml: "3평 방에 붙은<br>첫 번째 전략",
+      pickK: "3화",
+      pickTitle: "3평 방에 붙은 첫 번째 전략",
+      date: "2026.12.07",
+      star: "★ 9.6",
+      views: "87,205",
+      likes: 936,
+      commentsBase: 742,
+      placeholder: "3평 방의 첫 전략, 어떻게 보셨나요?",
+      keys: {
+        liked: "wt_life2_ep3_liked",
+        likeCount: "wt_life2_ep3_like_count",
+        comments: "wt_life2_ep3_comments"
+      }
+    },
+    "4": {
+      badge: "EP.04",
+      titleHtml: "첫 번째 시드머니,<br>판을 여는 열쇠",
+      pickK: "4화",
+      pickTitle: "첫 번째 시드머니, 판을 여는 열쇠",
+      date: "2026.12.07",
+      star: "★ 9.6",
+      views: "81,330",
+      likes: 902,
+      commentsBase: 688,
+      placeholder: "첫 시드머니, 여러분이라면 어디에 썼을까요?",
+      keys: {
+        liked: "wt_life2_ep4_liked",
+        likeCount: "wt_life2_ep4_like_count",
+        comments: "wt_life2_ep4_comments"
+      }
+    },
+    "5": {
+      badge: "EP.05",
+      titleHtml: "이번 생엔,<br>내 편부터 지킨다",
+      pickK: "5화",
+      pickTitle: "이번 생엔, 내 편부터 지킨다",
+      date: "2026.12.07",
+      star: "★ 9.7",
+      views: "78,914",
+      likes: 875,
+      commentsBase: 641,
+      placeholder: "이번 생에 지키고 싶은 '내 편'은 누구인가요?",
+      keys: {
+        liked: "wt_life2_ep5_liked",
+        likeCount: "wt_life2_ep5_like_count",
+        comments: "wt_life2_ep5_comments"
+      }
+    },
+    "6": {
+      badge: "EP.06",
+      titleHtml: "강의실 전체가 얼어붙은<br>발표 시간",
+      pickK: "6화",
+      pickTitle: "강의실 전체가 얼어붙은 발표 시간",
+      date: "2026.12.07",
+      star: "★ 9.5",
+      views: "74,006",
+      likes: 831,
+      commentsBase: 597,
+      placeholder: "그 발표 시간, 여러분이라면 어땠을까요?",
+      keys: {
+        liked: "wt_life2_ep6_liked",
+        likeCount: "wt_life2_ep6_like_count",
+        comments: "wt_life2_ep6_comments"
+      }
+    },
+    "7": {
+      badge: "EP.07",
+      titleHtml: "누구세요?<br>캠퍼스가 뒤집힌 날",
+      pickK: "7화",
+      pickTitle: "누구세요? 캠퍼스가 뒤집힌 날",
+      date: "2026.12.07",
+      star: "★ 9.6",
+      views: "71,588",
+      likes: 809,
+      commentsBase: 563,
+      placeholder: "캠퍼스가 뒤집힌 날, 다음 수는 무엇일까요?",
+      keys: {
+        liked: "wt_life2_ep7_liked",
+        likeCount: "wt_life2_ep7_like_count",
+        comments: "wt_life2_ep7_comments"
       }
     }
   };
@@ -1442,8 +3073,8 @@
       pkK = el("pkK"), pkT = el("pkT");
   var bbPrev = el("bbPrev"), bbNext = el("bbNext"), bbAsk = el("bbAsk"),
       bbNextT = el("bbNextT"), bbPrevT = document.querySelector("#bbPrev .bb-ep-t");
-  var NEXT_EP = { "1": "2" };
-  var EP_NAME = { "1": "1화", "2": "2화" };
+  var NEXT_EP = { "1": "2", "2": "3", "3": "4", "4": "5", "5": "6", "6": "7" };
+  var EP_NAME = { "1": "1화", "2": "2화", "3": "3화", "4": "4화", "5": "5화", "6": "6화", "7": "7화" };
 
   var likeState = {};
   (function initLikes() {
@@ -1658,7 +3289,7 @@
         if (bbNextT) bbNextT.textContent = EP_NAME[nextEp] + " 보기";
       }
     }
-    if (bbAsk) bbAsk.hidden = ep !== "2";
+    if (bbAsk) bbAsk.hidden = ep !== "7";
 
     if (cmInput) cmInput.placeholder = d.placeholder;
     if (cmChars) cmChars.textContent = (cmInput ? cmInput.value.length : 0) + " / 300";
