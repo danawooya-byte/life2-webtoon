@@ -1,0 +1,2269 @@
+<!DOCTYPE html>
+<html lang="ko" data-wide data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#f3efe6">
+<script>
+  (function () {
+    try {
+      var t = localStorage.getItem("wt_life2_theme");
+      if (t !== "light" && t !== "dark") {
+        t = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+      }
+      document.documentElement.setAttribute("data-theme", t);
+    } catch (e) {}
+  })();
+</script>
+<meta name="description" content="인생 2회차: 루저의 역습 — 1화부터 10화까지, 시즌 1 완결. 다시 돌아온 스무 살, 미래를 아는 자의 순서.">
+<title>인생 2회차: 루저의 역습</title>
+<style>
+  /* ── tokens ───────────────────────────────────────────── */
+  :root{
+    --paper:#f3efe6;
+    --paper-2:#ece7db;
+    --card:#fffdf8;
+    --card-2:#f8f4ea;
+    --ink:#17181c;
+    --ink-2:#5f626c;
+    --ink-3:#8b8e98;
+    --line:#dfd8c8;
+    --line-strong:#c9c0ac;
+    --accent:#d99a1c;
+    --accent-2:#f5c451;
+    --accent-ink:#5c3d00;
+    --heart:#ff3d5e;
+    --cap-bg:rgba(13,15,23,.78);
+    --think-bg:#f3eee1;
+    --shadow:0 18px 50px -24px rgba(40,32,12,.45);
+    --font-read:"Pretendard","Pretendard Variable",-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Noto Sans KR",system-ui,sans-serif;
+    --font-display:"Black Han Sans","Jua",var(--font-read);
+    --font-bubble:"Jua","Pretendard",-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Noto Sans KR",system-ui,sans-serif;
+  }
+  :root[data-theme="dark"]{
+    --paper:#0b0c10;
+    --paper-2:#11131a;
+    --card:#161a22;
+    --card-2:#1b202a;
+    --ink:#eceef4;
+    --ink-2:#a2a8b6;
+    --ink-3:#767d8b;
+    --line:#262b36;
+    --line-strong:#3a4250;
+    --accent:#f0b23c;
+    --accent-2:#ffd166;
+    --accent-ink:#20160a;
+    --cap-bg:rgba(8,9,14,.8);
+    --think-bg:#1e232d;
+    --shadow:0 18px 50px -24px rgba(0,0,0,.8);
+  }
+
+  *,*::before,*::after{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+  body{
+    margin:0;
+    background:var(--paper);
+    color:var(--ink);
+    font-family:var(--font-read);
+    font-size:16px;
+    line-height:1.6;
+    letter-spacing:-.01em;
+    -webkit-font-smoothing:antialiased;
+    padding-bottom:calc(84px + env(safe-area-inset-bottom));
+  }
+  img{max-width:100%;display:block}
+  a{color:inherit;text-decoration:none}
+  button{font:inherit;color:inherit;cursor:pointer}
+  [hidden]{display:none !important}
+  :focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:6px}
+
+  /* ── reading progress ─────────────────────────────────── */
+  .progress{
+    position:fixed;inset:0 0 auto 0;height:2px;z-index:60;
+    background:color-mix(in srgb,var(--line) 60%,transparent);
+  }
+  .progress > i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--accent),var(--accent-2))}
+
+  /* ── top bar ──────────────────────────────────────────── */
+  .topbar{
+    position:sticky;top:0;z-index:50;
+    background:var(--paper);
+    background:color-mix(in srgb,var(--paper) 92%,transparent);
+    -webkit-backdrop-filter:saturate(1.4) blur(14px);
+    backdrop-filter:saturate(1.4) blur(14px);
+    border-bottom:1px solid var(--line);
+  }
+  .topbar-in{
+    max-width:1080px;margin:0 auto;
+    display:flex;align-items:center;gap:10px;
+    padding:9px clamp(10px,3vw,22px);
+    padding-top:calc(9px + env(safe-area-inset-top));
+  }
+  .icon-btn{
+    flex:0 0 auto;display:grid;place-items:center;
+    width:38px;height:38px;min-width:0;
+    border:0;border-radius:50%;background:transparent;color:var(--ink-2);
+    transition:background .18s ease,color .18s ease;
+  }
+  .icon-btn:hover{background:var(--paper-2);color:var(--ink)}
+  .icon-btn svg{width:20px;height:20px}
+  .thumb{
+    flex:0 0 auto;width:36px;height:48px;border-radius:6px;
+    object-fit:cover;object-position:50% 30%;
+    border:1px solid var(--line-strong);
+    box-shadow:0 3px 10px -4px rgba(0,0,0,.4);
+  }
+  .tb-text{min-width:0;display:flex;flex-direction:column;line-height:1.25}
+  .tb-series{
+    font-family:var(--font-display);font-size:16px;letter-spacing:-.02em;
+    white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
+  }
+  .tb-sub{
+    font-size:11.5px;color:var(--ink-3);font-weight:600;letter-spacing:.02em;
+    white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
+  }
+  .tb-actions{margin-left:auto;display:flex;gap:2px;min-width:0}
+  .btn-save{
+    display:none;align-items:center;gap:6px;height:34px;padding:0 14px;
+    border-radius:999px;border:1.5px solid var(--line-strong);background:var(--card);
+    font-size:13px;font-weight:700;color:var(--ink-2);
+    transition:color .18s ease,border-color .18s ease,background .18s ease;
+  }
+  .btn-save.is-on{color:var(--accent);border-color:var(--accent)}
+  .btn-save.is-on svg{fill:currentColor}
+
+  /* ── shell / episode head ─────────────────────────────── */
+  main{display:block}
+  .wrap{max-width:760px;margin:0 auto;padding:0}
+  .ep-head{padding:22px clamp(16px,4.5vw,26px) 20px}
+  .ep-grid{display:flex;gap:20px;align-items:flex-start}
+  .ep-cover{display:none}
+  .ep-cover img{
+    width:132px;height:176px;object-fit:cover;object-position:50% 35%;
+    border-radius:10px;border:1px solid var(--line-strong);
+    box-shadow:var(--shadow);
+  }
+  .ep-main{min-width:0;flex:1 1 auto}
+  .badges{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-bottom:10px}
+  .badge{
+    display:inline-flex;align-items:center;gap:4px;
+    font-size:11px;font-weight:800;letter-spacing:.04em;
+    padding:4px 8px;border-radius:5px;
+    background:var(--paper-2);color:var(--ink-2);border:1px solid var(--line);
+  }
+  .badge.ep{background:var(--ink);color:var(--paper);border-color:transparent;letter-spacing:.08em}
+  .badge.free{background:color-mix(in srgb,var(--accent) 22%,transparent);color:var(--accent-ink);border-color:color-mix(in srgb,var(--accent) 40%,transparent)}
+  :root[data-theme="dark"] .badge.free{color:var(--accent-2)}
+  .badge.ongoing{color:#2f7a52;background:color-mix(in srgb,#3fa06a 16%,transparent);border-color:color-mix(in srgb,#3fa06a 30%,transparent)}
+  :root[data-theme="dark"] .badge.ongoing{color:#7fd6a6}
+  h1{
+    margin:0 0 8px;
+    font-family:var(--font-display);font-weight:400;
+    font-size:clamp(23px,6vw,32px);line-height:1.28;letter-spacing:-.025em;
+    word-break:keep-all;
+  }
+  .byline{margin:0;font-size:12.5px;color:var(--ink-3);font-weight:600}
+  .byline b{color:var(--ink-2);font-weight:700}
+  .stats{
+    display:flex;flex-wrap:wrap;gap:6px 12px;align-items:center;
+    margin-top:12px;font-size:12.5px;color:var(--ink-2);font-weight:600;
+  }
+  .stats .star{color:var(--accent);font-weight:800}
+  .stats .dot{width:2px;height:2px;border-radius:50%;background:var(--line-strong)}
+
+  /* episode selector */
+  .ep-pick{position:relative;margin-top:18px}
+  .ep-pick-btn{
+    width:100%;display:flex;align-items:center;gap:10px;
+    padding:12px 14px;border-radius:12px;
+    border:1.5px solid var(--line);background:var(--card);
+    text-align:left;box-shadow:0 1px 0 rgba(0,0,0,.03);
+    transition:border-color .18s ease,background .18s ease;
+  }
+  .ep-pick-btn:hover{border-color:var(--line-strong)}
+  .ep-pick-btn .pk-k{font-size:10.5px;font-weight:800;letter-spacing:.1em;color:var(--ink-3);display:block;line-height:1.4}
+  .ep-pick-btn .pk-t{
+    display:block;min-width:0;font-size:14px;font-weight:700;
+    white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
+  }
+  .ep-pick-btn .pk-txt{min-width:0;flex:1 1 auto}
+  .ep-pick-btn svg{width:18px;height:18px;flex:0 0 auto;color:var(--ink-3);transition:transform .2s ease}
+  .ep-pick-btn[aria-expanded="true"] svg{transform:rotate(180deg)}
+  .ep-menu{
+    margin-top:8px;padding:6px;border-radius:14px;
+    max-height:min(58vh,480px);overflow-y:auto;overscroll-behavior:contain;
+    border:1.5px solid var(--line);background:var(--card);
+    box-shadow:var(--shadow);
+    animation:drop .18s ease-out;
+  }
+  @keyframes drop{from{opacity:0;transform:translateY(-4px)}to{opacity:1;transform:none}}
+  .ep-item{
+    display:flex;align-items:center;gap:10px;width:100%;
+    padding:11px 10px;border:0;border-radius:10px;background:transparent;text-align:left;
+  }
+  .ep-item + .ep-item{margin-top:2px}
+  .ep-item .n{
+    flex:0 0 auto;width:26px;height:26px;border-radius:8px;display:grid;place-items:center;
+    font-size:12px;font-weight:800;background:var(--paper-2);color:var(--ink-2);
+  }
+  .ep-item .t{min-width:0;flex:1 1 auto;font-size:13.5px;font-weight:600;line-height:1.45}
+  .ep-item .t small{display:block;font-size:11px;color:var(--ink-3);font-weight:600}
+  .ep-item[aria-current="true"]{background:color-mix(in srgb,var(--accent) 12%,transparent)}
+  .ep-item[aria-current="true"] .n{background:var(--ink);color:var(--paper)}
+  .ep-item[disabled]{cursor:not-allowed;opacity:.62}
+  .ep-item[disabled] .n{background:transparent;border:1.5px dashed var(--line-strong)}
+  .ep-item .now{
+    display:none;flex:0 0 auto;font-size:10.5px;font-weight:800;color:var(--accent-ink);
+    background:color-mix(in srgb,var(--accent) 26%,transparent);
+    padding:3px 7px;border-radius:5px;
+  }
+  .ep-item[aria-current="true"] .now{display:inline-flex}
+  :root[data-theme="dark"] .ep-item .now{color:var(--accent-2)}
+  .ep-menu .note{margin:6px 8px 4px;font-size:11.5px;color:var(--ink-3);line-height:1.5}
+
+  /* ── reader ───────────────────────────────────────────── */
+  .reader{background:var(--paper-2)}
+  .panel{margin:0;position:relative}
+  .art{position:relative;overflow:hidden;background:var(--paper-2)}
+  .art img{width:100%;height:auto;aspect-ratio:1086/1448;object-fit:cover}
+  .narration{
+    position:absolute;left:clamp(12px,3vw,20px);top:clamp(12px,3vw,20px);
+    max-width:min(80%,330px);margin:0;
+    padding:10px 13px 10px 15px;border-radius:6px;
+    border-left:3px solid var(--accent);
+    background:var(--cap-bg);color:#fff;
+    font-size:clamp(12.5px,3.3vw,14.5px);font-weight:600;line-height:1.6;
+    letter-spacing:-.005em;word-break:keep-all;
+    text-shadow:0 1px 2px rgba(0,0,0,.35);
+  }
+  .narration b{color:var(--accent-2);font-weight:800}
+  .sfx{
+    position:absolute;right:8%;top:14%;
+    font-family:var(--font-display);font-size:clamp(30px,10vw,58px);
+    line-height:1;color:#fff;letter-spacing:.02em;
+    text-shadow:0 2px 0 rgba(0,0,0,.35),0 10px 30px rgba(0,0,0,.45);
+    transform:rotate(-9deg);opacity:.95;pointer-events:none;
+  }
+  .sfx.small{font-size:clamp(22px,7vw,42px);right:12%;top:auto;bottom:16%}
+  .sfx.mid{right:5%;top:47%;bottom:auto;transform:rotate(-8deg)}
+  .phone-chip{
+    position:absolute;right:clamp(12px,3vw,22px);bottom:clamp(14px,3.2vw,24px);
+    width:min(58%,230px);padding:10px 12px;border-radius:14px;
+    background:rgba(255,255,255,.94);color:#111;
+    box-shadow:0 10px 26px -8px rgba(0,0,0,.55),0 0 0 1px rgba(0,0,0,.06);
+    font-weight:700;line-height:1.35;
+    animation:chipin .5s .15s ease-out both;
+  }
+  @keyframes chipin{from{opacity:0;transform:translateY(8px) scale(.97)}to{opacity:1;transform:none}}
+  .phone-chip .pc-k{display:flex;align-items:center;gap:5px;font-size:10px;letter-spacing:.08em;color:#8a8f99;font-weight:800}
+  .phone-chip .pc-k::before{content:"";width:6px;height:6px;border-radius:50%;background:#ff8a3d}
+  .phone-chip strong{display:block;font-size:15.5px;letter-spacing:-.01em;margin-top:2px}
+  .phone-chip .pc-s{display:block;font-size:11px;color:#7a7f89;font-weight:600}
+
+  .say{
+    display:flex;flex-direction:column;gap:11px;
+    padding:18px clamp(16px,4.5vw,28px) 26px;
+    background:var(--paper);
+  }
+  .panel + .panel .art{border-top:1px solid var(--line)}
+  .bubble{
+    position:relative;margin:0;max-width:84%;
+    padding:11px 16px;border-radius:16px;
+    border:1.5px solid var(--line-strong);
+    background:var(--card);color:var(--ink);
+    font-family:var(--font-bubble);font-size:clamp(15px,4.2vw,18px);
+    line-height:1.5;letter-spacing:-.01em;word-break:keep-all;
+    box-shadow:0 2px 0 color-mix(in srgb,var(--line-strong) 40%,transparent);
+  }
+  .bubble::before,.bubble::after{
+    content:"";position:absolute;width:0;height:0;border-style:solid;border-color:transparent;
+  }
+  .bubble::before{top:-9px;border-width:0 8px 10px;border-bottom-color:var(--line-strong)}
+  .bubble::after{top:-7px;border-width:0 7px 12px;border-bottom-color:var(--card)}
+  .bubble.left{align-self:flex-start;border-top-left-radius:5px}
+  .bubble.left::before{left:17px}
+  .bubble.left::after{left:18px}
+  .bubble.right{align-self:flex-end;border-top-right-radius:5px}
+  .bubble.right::before{right:26px}
+  .bubble.right::after{right:27px}
+  .bubble.think{
+    border-style:dashed;background:var(--think-bg);color:var(--ink-2);
+    font-size:clamp(14px,3.9vw,16.5px);
+  }
+  .bubble.think::after{border-bottom-color:var(--think-bg)}
+  .bubble.hit{
+    font-size:clamp(18px,5.4vw,24px);max-width:92%;
+    background:linear-gradient(180deg,color-mix(in srgb,var(--accent) 24%,var(--card)),var(--card));
+    border-color:var(--accent);
+    box-shadow:0 3px 0 color-mix(in srgb,var(--accent) 45%,transparent);
+  }
+  .bubble.hit::before{border-bottom-color:var(--accent)}
+  .bubble.hit::after{border-bottom-color:color-mix(in srgb,var(--accent) 24%,var(--card))}
+  .bubble.hit b{background:linear-gradient(180deg,transparent 58%,var(--accent-2) 58%);color:inherit;font-weight:400}
+
+  /* ── end of episode ───────────────────────────────────── */
+  .end{padding:36px clamp(16px,4.5vw,26px) 8px;text-align:center;background:var(--paper)}
+  .end-mark{
+    display:inline-flex;align-items:center;gap:10px;
+    font-family:var(--font-display);font-size:15px;letter-spacing:.16em;color:var(--ink-3);
+  }
+  .end-mark::before,.end-mark::after{content:"";width:34px;height:1px;background:var(--line-strong)}
+  .end-line{
+    margin:16px auto 24px;max-width:26em;
+    font-family:var(--font-display);font-size:clamp(19px,5.2vw,24px);line-height:1.5;
+    letter-spacing:-.02em;word-break:keep-all;
+  }
+  .ep-nav{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:0 0 22px}
+  .ep-nav a,.ep-nav span{
+    display:inline-flex;align-items:center;gap:6px;
+    padding:9px 14px;border-radius:999px;
+    border:1.5px solid var(--line-strong);background:var(--card);
+    font-size:12.5px;font-weight:800;color:var(--ink-2);
+    transition:border-color .18s ease,color .18s ease;
+  }
+  .ep-nav a:hover{border-color:var(--accent);color:var(--ink)}
+  .ep-nav .is-off{opacity:.55;border-style:dashed;background:transparent;cursor:default}
+  .next{
+    display:block;position:relative;overflow:hidden;text-align:left;
+    border-radius:16px;border:1.5px solid var(--line);
+    background:var(--card);box-shadow:var(--shadow);
+    transition:border-color .18s ease,transform .16s ease;
+  }
+  a.next:hover{border-color:var(--accent)}
+  a.next:active{transform:translateY(1px)}
+  .next-bg{
+    position:absolute;inset:0;
+    background-image:url("cover.jpg");background-size:cover;background-position:50% 28%;
+    filter:blur(10px) saturate(.9);opacity:.34;transform:scale(1.12);
+  }
+  .next-bg.ep2{background-image:url("ep2-cut4.jpg");background-position:50% 45%}
+  .next-bg.ep3{background-image:url("ep3-cut2.jpg");background-position:50% 26%}
+  .next-bg.ep4{background-image:url("ep3-cut4.jpg");background-position:50% 30%}
+  .next-in{position:relative;display:flex;gap:14px;align-items:center;padding:18px}
+  .lock{
+    flex:0 0 auto;width:46px;height:46px;border-radius:12px;display:grid;place-items:center;
+    background:color-mix(in srgb,var(--paper) 70%,transparent);
+    border:1.5px solid var(--line-strong);font-size:19px;
+    -webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px);
+  }
+  .next-thumb{
+    flex:0 0 auto;width:48px;height:62px;border-radius:8px;
+    object-fit:cover;object-position:50% 42%;
+    border:1px solid var(--line-strong);
+    box-shadow:0 4px 12px -6px rgba(0,0,0,.5);
+  }
+  .next-t{min-width:0;flex:1 1 auto}
+  .next-k{display:block;font-size:10.5px;font-weight:800;letter-spacing:.12em;color:var(--ink-2);margin-bottom:3px}
+  .next-t h3{margin:0 0 4px;font-size:15px;font-weight:800;line-height:1.45;letter-spacing:-.02em;word-break:keep-all}
+  .next-t p{margin:0;font-size:12px;color:var(--ink-2);font-weight:600}
+  .next-go{
+    flex:0 0 auto;width:30px;height:30px;border-radius:50%;
+    display:grid;place-items:center;color:var(--ink-3);
+    background:color-mix(in srgb,var(--paper) 60%,transparent);
+  }
+  .next-go svg{width:16px;height:16px}
+  .cta{
+    display:flex;align-items:center;justify-content:center;gap:9px;
+    margin:16px 0 0;padding:16px 20px;border-radius:14px;
+    background:linear-gradient(135deg,var(--accent),var(--accent-2));
+    color:#231703;font-weight:800;font-size:15px;letter-spacing:-.01em;
+    box-shadow:0 10px 24px -12px color-mix(in srgb,var(--accent) 80%,transparent);
+    transition:transform .16s ease,filter .16s ease;
+  }
+  .cta:hover{filter:brightness(1.05)}
+  .cta:active{transform:translateY(1px)}
+  .cta svg{width:18px;height:18px}
+  .cta-sub{margin:10px 0 0;font-size:11.5px;color:var(--ink-3);font-weight:600}
+
+  /* ── comments ─────────────────────────────────────────── */
+  .comments{padding:30px clamp(16px,4.5vw,26px) 10px;background:var(--paper)}
+  .cm-head{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap;margin-bottom:14px}
+  .cm-head h2{margin:0;font-size:16px;font-weight:800;letter-spacing:-.02em}
+  .cm-head h2 span{color:var(--accent);font-weight:800}
+  .cm-hint{margin-left:auto;font-size:11px;color:var(--ink-3);font-weight:600}
+  .cm-form{
+    display:flex;flex-direction:column;gap:8px;
+    padding:12px;border-radius:14px;border:1.5px solid var(--line);background:var(--card);
+  }
+  .cm-form textarea{
+    width:100%;min-height:64px;resize:vertical;
+    border:0;background:transparent;color:var(--ink);
+    font:inherit;font-size:14px;line-height:1.55;letter-spacing:-.01em;
+    padding:4px 2px;
+  }
+  .cm-form textarea::placeholder{color:var(--ink-3)}
+  .cm-form textarea:focus{outline:none}
+  .cm-foot{display:flex;align-items:center;gap:10px}
+  .cm-count{margin-right:auto;font-size:11px;color:var(--ink-3);font-variant-numeric:tabular-nums}
+  .cm-submit{
+    display:inline-flex;align-items:center;gap:6px;
+    padding:9px 16px;border-radius:999px;border:0;
+    background:var(--ink);color:var(--paper);
+    font-size:13px;font-weight:800;
+  }
+  .cm-submit:disabled{opacity:.4;cursor:default}
+  .cm-list{list-style:none;margin:16px 0 0;padding:0;display:flex;flex-direction:column;gap:4px}
+  .cm-item{
+    display:flex;gap:10px;padding:12px 2px;
+    border-bottom:1px solid var(--line);
+  }
+  .cm-item:last-child{border-bottom:0}
+  .cm-av{
+    flex:0 0 auto;width:30px;height:30px;border-radius:50%;display:grid;place-items:center;
+    font-size:12px;font-weight:800;background:var(--paper-2);color:var(--ink-2);
+    border:1px solid var(--line);
+  }
+  .cm-body{min-width:0;flex:1 1 auto}
+  .cm-meta{display:flex;align-items:center;gap:6px;font-size:11.5px;color:var(--ink-3);font-weight:600}
+  .cm-meta b{color:var(--ink);font-weight:800;font-size:12px}
+  .cm-me{font-size:9.5px;font-weight:800;letter-spacing:.06em;color:var(--accent-ink);background:color-mix(in srgb,var(--accent) 24%,transparent);padding:2px 5px;border-radius:4px}
+  :root[data-theme="dark"] .cm-me{color:var(--accent-2)}
+  .cm-text{margin:4px 0 0;font-size:14px;line-height:1.6;white-space:pre-wrap;word-break:break-word;color:var(--ink)}
+  .cm-del{
+    border:0;background:transparent;color:var(--ink-3);font-size:11px;font-weight:700;
+    padding:2px 4px;border-radius:4px;align-self:flex-start;
+  }
+  .cm-del:hover{color:var(--heart)}
+  .cm-empty{margin:18px 0 0;padding:26px 10px;text-align:center;font-size:13px;color:var(--ink-3);font-weight:600}
+
+  /* ── bottom bar ───────────────────────────────────────── */
+  .bottombar{
+    position:fixed;left:0;right:0;bottom:0;z-index:55;
+    padding:8px clamp(12px,4vw,20px) calc(8px + env(safe-area-inset-bottom));
+    background:var(--paper);
+    background:color-mix(in srgb,var(--paper) 95%,transparent);
+    -webkit-backdrop-filter:saturate(1.4) blur(16px);
+    backdrop-filter:saturate(1.4) blur(16px);
+    border-top:1px solid var(--line);
+  }
+  .bb-in{
+    max-width:760px;margin:0 auto;display:flex;align-items:center;gap:8px;min-width:0;
+  }
+  .like{
+    display:inline-flex;align-items:center;gap:7px;white-space:nowrap;
+    padding:9px 14px;border-radius:999px;
+    border:1.5px solid var(--line-strong);background:var(--card);
+    font-size:13.5px;font-weight:800;font-variant-numeric:tabular-nums;
+    transition:border-color .18s ease,background .18s ease,color .18s ease;
+  }
+  .like svg{width:19px;height:19px;transition:transform .22s cubic-bezier(.3,1.6,.5,1)}
+  .like[aria-pressed="true"]{
+    color:var(--heart);border-color:color-mix(in srgb,var(--heart) 45%,transparent);
+    background:color-mix(in srgb,var(--heart) 10%,var(--card));
+  }
+  .like[aria-pressed="true"] svg{transform:scale(1.12);fill:currentColor}
+  .like.pop svg{animation:pop .4s ease}
+  @keyframes pop{0%{transform:scale(1)}40%{transform:scale(1.35)}100%{transform:scale(1.12)}}
+  .bb-ghost{
+    display:inline-flex;align-items:center;gap:7px;white-space:nowrap;
+    padding:9px 13px;border-radius:999px;border:1.5px solid transparent;background:transparent;
+    font-size:13.5px;font-weight:700;color:var(--ink-2);
+  }
+  .bb-ghost:hover{background:var(--paper-2)}
+  .bb-ghost svg{width:19px;height:19px}
+  .bb-ep{
+    display:inline-flex;align-items:center;gap:4px;white-space:nowrap;
+    padding:9px 12px;border-radius:999px;
+    border:1.5px solid var(--line);background:var(--card);
+    font-size:13px;font-weight:800;color:var(--ink-2);white-space:nowrap;
+    transition:border-color .18s ease,color .18s ease;
+  }
+  .bb-ep:hover{border-color:var(--accent);color:var(--ink)}
+  .bb-ep svg{width:15px;height:15px;flex:0 0 auto}
+  .bb-cta{
+    margin-left:auto;min-width:0;
+    display:inline-flex;align-items:center;justify-content:center;gap:6px;
+    padding:11px 18px;border-radius:999px;
+    background:linear-gradient(135deg,var(--accent),var(--accent-2));
+    color:#231703;font-size:13.5px;font-weight:800;white-space:nowrap;
+    box-shadow:0 8px 20px -12px color-mix(in srgb,var(--accent) 90%,transparent);
+  }
+  .bb-cta svg{width:16px;height:16px;flex:0 0 auto}
+
+  .scroll-hint{
+    position:fixed;left:50%;transform:translateX(-50%);
+    bottom:calc(90px + env(safe-area-inset-bottom));z-index:54;
+    padding:7px 13px;border-radius:999px;
+    background:var(--cap-bg);color:#fff;font-size:11.5px;font-weight:700;letter-spacing:.02em;
+    display:flex;align-items:center;gap:6px;pointer-events:none;
+    opacity:1;transition:opacity .4s ease,transform .4s ease;
+  }
+  .scroll-hint.gone{opacity:0;transform:translate(-50%,6px)}
+  .scroll-hint svg{width:13px;height:13px;animation:bob 1.6s ease-in-out infinite}
+  @keyframes bob{0%,100%{transform:translateY(-1px)}50%{transform:translateY(2px)}}
+
+  /* ── wide layout ──────────────────────────────────────── */
+  @media (max-width:420px){
+    .bb-in{gap:6px}
+    .like{padding:9px 11px;font-size:13px;gap:6px}
+    .bb-ghost{padding:9px 9px;font-size:13px;gap:6px}
+    .bb-ghost .bb-ghost-t{display:none}
+    .bb-ep{padding:9px 10px;font-size:12.5px;gap:3px}
+    .bb-cta{padding:11px 13px;font-size:13px}
+  }
+  @media (min-width:761px){
+    .reader,.ep-head,.end,.comments{max-width:760px;margin-inline:auto}
+    .reader{
+      border-radius:20px;overflow:hidden;
+      border:1px solid var(--line);box-shadow:var(--shadow);
+    }
+    .ep-head,.end,.comments{padding-inline:0}
+    .bottombar{border-top:0;background:transparent;-webkit-backdrop-filter:none;backdrop-filter:none;pointer-events:none}
+    .bb-in{
+      pointer-events:auto;
+      padding:8px;border-radius:999px;
+      background:color-mix(in srgb,var(--paper) 90%,transparent);
+      border:1px solid var(--line);
+      box-shadow:0 18px 40px -20px rgba(0,0,0,.5);
+      -webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px);
+    }
+  }
+  @media (min-width:900px){
+    .ep-cover{display:block}
+    .ep-head{padding-top:34px;padding-bottom:26px}
+    .btn-save{display:inline-flex}
+    body{padding-bottom:calc(96px + env(safe-area-inset-bottom))}
+  }
+  @media (prefers-reduced-motion:reduce){
+    html{scroll-behavior:auto}
+    *{animation-duration:.001ms !important;animation-iteration-count:1 !important;transition-duration:.001ms !important}
+  }
+  .next-bg.ep5{background-image:url("ep5-cut2.jpg");background-position:50% 30%}
+  .next-bg.ep6{background-image:url("ep6-cut2.jpg");background-position:50% 30%}
+  .next-bg.ep7{background-image:url("ep7-cut2.jpg");background-position:50% 30%}
+  .next-bg.ep8{background-image:url("ep8-cut2.jpg");background-position:50% 30%}
+  .next-bg.ep9{background-image:url("ep9-cut2.jpg");background-position:50% 30%}
+  .next-bg.ep10{background-image:url("ep10-cut2.jpg");background-position:50% 30%}
+</style>
+</head>
+<body>
+
+<div class="progress" aria-hidden="true"><i id="progressBar"></i></div>
+
+<header class="topbar">
+  <div class="topbar-in">
+    <button class="icon-btn" id="toTop" aria-label="맨 위로">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 15l6-6 6 6"/></svg>
+    </button>
+    <img class="thumb" src="cover.jpg" alt="인생 2회차: 루저의 역습 표지" width="36" height="48">
+    <div class="tb-text">
+      <span class="tb-series">인생 2회차: 루저의 역습</span>
+      <span class="tb-sub">타임슬립 · 회귀 · 사이다</span>
+    </div>
+    <div class="tb-actions">
+      <button class="btn-save" id="saveBtn" type="button">
+        <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h12a1 1 0 0 1 1 1v17l-7-4.5L5 21V4a1 1 0 0 1 1-1z"/></svg>
+        <span>관심</span>
+      </button>
+      <button class="icon-btn" id="themeBtn" type="button" aria-label="라이트/다크 모드 바꾸기" aria-pressed="false">
+        <svg id="iconMoon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A8.5 8.5 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+        <svg id="iconSun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="display:none"><circle cx="12" cy="12" r="4.2"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M19.1 4.9l-1.4 1.4M6.3 17.7l-1.4 1.4"/></svg>
+      </button>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <section class="ep-head">
+    <div class="ep-grid">
+      <div class="ep-cover">
+        <img src="cover.jpg" alt="인생 2회차: 루저의 역습 표지 이미지" width="132" height="176">
+      </div>
+      <div class="ep-main">
+        <div class="badges">
+          <span class="badge ep" id="epBadge">EP.01</span>
+          <span class="badge free">무료</span>
+          <span class="badge ongoing">시즌 1 완결</span>
+        </div>
+        <h1 id="epTitle">다시 돌아온 스무 살,<br>이번엔 다르다</h1>
+        <p class="byline">글·그림 <b>홀리쉣</b> · <span id="epDate">2026.12.07</span> 연재</p>
+        <div class="stats">
+          <span class="star" id="epStar">★ 9.8</span>
+          <span class="dot" aria-hidden="true"></span>
+          <span id="epViews">조회 124,038</span>
+          <span class="dot" aria-hidden="true"></span>
+          <span>댓글 <span id="statComments">1,204</span></span>
+          <span class="dot" aria-hidden="true"></span>
+          <span>전 10화 · 시즌 1 완결</span>
+        </div>
+
+        <div class="ep-pick">
+          <button class="ep-pick-btn" id="epBtn" type="button" aria-expanded="false" aria-controls="epMenu">
+            <span class="pk-txt">
+              <span class="pk-k" id="pkK">1화</span>
+              <span class="pk-t" id="pkT">다시 돌아온 스무 살, 이번엔 다르다</span>
+            </span>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
+          </button>
+          <div class="ep-menu" id="epMenu" hidden>
+            <button class="ep-item" type="button" data-ep="1" aria-current="true">
+              <span class="n">1</span>
+              <span class="t">다시 돌아온 스무 살, 이번엔 다르다<small>2026.12.07 · 12분</small></span>
+              <span class="now">읽는 중</span>
+            </button>
+            <button class="ep-item" type="button" data-ep="2">
+              <span class="n">2</span>
+              <span class="t">첫 번째 반전, 그놈들 앞에서의 등장<small>2026.12.07 · 9분</small></span>
+              <span class="now">읽는 중</span>
+            </button>
+            <button class="ep-item" type="button" data-ep="3">
+              <span class="n">3</span>
+              <span class="t">두 번째 반전, 아직 오지 않은 소문<small>2026.12.07 · 10분</small></span>
+              <span class="now">읽는 중</span>
+            </button>
+            <button class="ep-item" type="button" data-ep="4">
+              <span class="n">4</span>
+              <span class="t">첫 번째 시드머니, 그리고 달라진 거울<small>2026.12.07 · 10분</small></span>
+              <span class="now">읽는 중</span>
+            </button>
+            <button class="ep-item" type="button" data-ep="5">
+              <span class="n">5</span>
+              <span class="t">이번 생엔, 내 편부터 지킨다<small>2026.12.07 · 10분</small></span>
+              <span class="now">읽는 중</span>
+            </button>
+            <button class="ep-item" type="button" data-ep="6">
+              <span class="n">6</span>
+              <span class="t">강의실 전체가 얼어붙은 발표 시간<small>2026.12.07 · 11분</small></span>
+              <span class="now">읽는 중</span>
+            </button>
+            <button class="ep-item" type="button" data-ep="7">
+              <span class="n">7</span>
+              <span class="t">누구세요? 캠퍼스가 뒤집힌 날<small>2026.12.07 · 9분</small></span>
+              <span class="now">읽는 중</span>
+            </button>
+            <button class="ep-item" type="button" data-ep="8">
+              <span class="n">8</span>
+              <span class="t">1회차의 실패, 이번엔 내 발판이다<small>2026.12.07 · 10분</small></span>
+              <span class="now">읽는 중</span>
+            </button>
+            <button class="ep-item" type="button" data-ep="9">
+              <span class="n">9</span>
+              <span class="t">마지막 함정, 1회차의 악연을 끝내다<small>2026.12.07 · 10분</small></span>
+              <span class="now">읽는 중</span>
+            </button>
+            <button class="ep-item" type="button" data-ep="10">
+              <span class="n">10</span>
+              <span class="t">시즌 1 피날레: 내가 정한 순서대로<small>2026.12.07 · 12분</small></span>
+              <span class="now">읽는 중</span>
+            </button>
+            <p class="note">1화부터 10화까지, 시즌 1 완결. 회차를 고르면 바로 이동해요.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════ 1화 ═══════════ -->
+  <div class="ep-view" id="view-1">
+
+    <div class="reader" id="reader-1">
+
+      <!-- CUT 1 -->
+      <figure class="panel">
+        <div class="art">
+          <img src="cut1.jpg" width="1086" height="1448" fetchpriority="high"
+               alt="2026년, 어둡고 어질러진 원룸. 뚱뚱하고 수척한 남자가 라면 용기와 휴지 더미에 둘러싸여 휴대폰 불빛만 켜 둔 채 홀로 앉아 있다.">
+          <figcaption class="narration"><b>2026년 3월.</b><br>서른둘. 인생은 이미 반쯤 접힌 채였다.</figcaption>
+        </div>
+        <div class="say">
+          <p class="bubble left think">내 인생은 왜 이 모양이지…</p>
+          <p class="bubble left think">딱 한 번만. 한 번만 다시 시작할 수 있다면.</p>
+        </div>
+      </figure>
+
+      <!-- CUT 2 -->
+      <figure class="panel">
+        <div class="art">
+          <img src="cut2.jpg" width="1086" height="1448" loading="lazy"
+               alt="황금빛과 푸른 빛이 방 안에서 폭발하고, 거대한 시계바늘이 뒤로 돌며 남자를 감싼다.">
+          <figcaption class="narration">그때, 방이 하얗게 지워졌다.</figcaption>
+          <span class="sfx" aria-hidden="true">째깍—</span>
+        </div>
+        <div class="say">
+          <p class="bubble left">…어?</p>
+          <p class="bubble right">뭐, 뭐야 이거—</p>
+        </div>
+      </figure>
+
+      <!-- CUT 3 -->
+      <figure class="panel">
+        <div class="art">
+          <img src="cut3.jpg" width="1086" height="1448" loading="lazy"
+               alt="2014년의 좁은 원룸. 스무 살의 통통한 남자가 이불에서 벌떡 일어나 휴대폰을 보며 눈을 크게 뜨고 있다. 창밖으로 아침 햇살이 들어온다.">
+          <figcaption class="narration">눈을 뜨니 낯익은 천장.<br><b>2014년 3월</b>, 스무 살의 자취방이었다.</figcaption>
+          <div class="phone-chip" aria-hidden="true">
+            <span class="pc-k">오늘</span>
+            <strong>2014. 03. 02</strong>
+            <span class="pc-s">일요일 오전 7:12</span>
+          </div>
+        </div>
+        <div class="say">
+          <p class="bubble left">폰 날짜가… 2014년…?</p>
+          <p class="bubble right">설마, 진짜로 돌아온 거야?</p>
+        </div>
+      </figure>
+
+      <!-- CUT 4 -->
+      <figure class="panel">
+        <div class="art">
+          <img src="cut4.jpg" width="1086" height="1448" loading="lazy"
+               alt="깨진 거울 앞. 통통한 스무 살의 남자가 싱크대를 짚고 날카롭게 결심한 눈빛으로 자신을 바라본다.">
+          <figcaption class="narration">거울 속엔, 아직 아무것도 시작하지 않은 얼굴.</figcaption>
+        </div>
+        <div class="say">
+          <p class="bubble left">좋아.</p>
+          <p class="bubble right hit">이번 생은… <b>내가 전부 뒤집는다.</b></p>
+        </div>
+      </figure>
+
+    </div>
+
+    <section class="end">
+      <span class="end-mark">1화 끝</span>
+      <p class="end-line">스무 살의 나에게,<br>두 번째 기회가 생겼다.</p>
+
+      <nav class="ep-nav" aria-label="회차 이동">
+        <span class="is-off">‹ 이전 화</span>
+        <a href="#ep2">2화 보기 ›</a>
+      </nav>
+
+      <a class="next" href="#ep2">
+        <div class="next-bg ep2" aria-hidden="true"></div>
+        <div class="next-in">
+          <img class="next-thumb" src="ep2-cut4.jpg" alt="" width="48" height="62" loading="lazy">
+          <div class="next-t">
+            <span class="next-k">다음 화 · 2화 · 공개</span>
+            <h3>첫 번째 반전, 그놈들 앞에서의 등장</h3>
+            <p>2014년 3월, 복도에서 처음 뒤집힌다</p>
+          </div>
+          <span class="next-go" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg>
+          </span>
+        </div>
+      </a>
+
+      <a class="cta" href="#ep2">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h13M12 5l7 7-7 7"/></svg>
+        2화 바로 읽기
+      </a>
+      <p class="cta-sub">첫 번째 반전, 그놈들 앞에서의 등장</p>
+    </section>
+
+  </div>
+
+  <!-- ═══════════ 2화 ═══════════ -->
+  <div class="ep-view" id="view-2" hidden>
+
+    <div class="reader" id="reader-2">
+
+      <!-- CUT 1 -->
+      <figure class="panel">
+        <div class="art">
+          <img src="ep2-cut1.jpg" width="1086" height="1448" loading="lazy"
+               alt="2014년 3월의 캠퍼스. 깔끔하게 차려입고 머리를 정돈한 스무 살의 통통한 주인공이 작은 수첩을 손에 쥔 채 강의동 앞에 서 있다. 눈빛이 예전과 완전히 다르다.">
+          <figcaption class="narration"><b>2014년 3월.</b><br>두 번째 스무 살의 첫날.</figcaption>
+        </div>
+        <div class="say">
+          <p class="bubble left think">아직 아무 일도 일어나지 않은 시간.</p>
+          <p class="bubble right hit">이번엔, <b>순서를 내가 정한다.</b></p>
+        </div>
+      </figure>
+
+      <!-- CUT 2 -->
+      <figure class="panel">
+        <div class="art">
+          <img src="ep2-cut2.jpg" width="1086" height="1448" loading="lazy"
+               alt="강의실 입구. 값비싼 정장을 입은 잘나가는 선배가 두 친구와 함께 비웃으며 주인공을 내려다본다. 주인공은 등을 보인 채 서 있다.">
+          <figcaption class="narration">강의실 앞. 익숙한 웃음소리가 먼저 들려왔다.</figcaption>
+        </div>
+        <div class="say">
+          <p class="bubble right">어? 이번 학기도 혼자 왔네?</p>
+          <p class="bubble right">야, 형은 지난달 비트코인으로 300 벌었어. 너는 평생 월급이나 모아라.</p>
+          <p class="bubble left think">…3월 4일. 이 아저씨, 아직 안 팔았구나.</p>
+        </div>
+      </figure>
+
+      <!-- CUT 3 -->
+      <figure class="panel">
+        <div class="art">
+          <img src="ep2-cut3.jpg" width="1086" height="1448" loading="lazy"
+               alt="강의실 문가에서 주인공이 수첩을 들어 한 마디를 던지고, 정장 차림의 선배가 땀을 흘리며 얼굴이 굳은 채 굳어 버렸다. 주변 학생들이 놀라 쳐다본다.">
+          <figcaption class="narration">나는 한 걸음도 물러서지 않았다.</figcaption>
+          <span class="sfx mid" aria-hidden="true">철렁</span>
+        </div>
+        <div class="say">
+          <p class="bubble left hit">형, 그 비트코인. <b>이번 주까지 반 토막 납니다.</b></p>
+          <p class="bubble right">…뭐?</p>
+          <p class="bubble left">지난달 마운트곡스 터진 거, 뉴스 안 보셨어요? 형, 아직 안 팔았죠.</p>
+        </div>
+      </figure>
+
+      <!-- CUT 4 -->
+      <figure class="panel">
+        <div class="art">
+          <img src="ep2-cut4.jpg" width="1086" height="1448" loading="lazy"
+               alt="햇살이 쏟아지는 대학 복도. 주인공이 두 손을 주머니에 넣은 채 여유롭게 걸어 나가고, 멀찍이 선배 무리가 굳은 채 뒤에서 바라본다.">
+          <figcaption class="narration">복도의 웃음이, 통째로 멈췄다.</figcaption>
+        </div>
+        <div class="say">
+          <p class="bubble left think">겨우 시작이지.</p>
+          <p class="bubble left hit">이번 생은, <b>내가 말하는 순서대로</b> 흘러간다.</p>
+        </div>
+      </figure>
+
+    </div>
+
+    <section class="end">
+      <span class="end-mark">2화 끝</span>
+      <p class="end-line">미래를 아는 건 무기가 아니라,<br>순서다.</p>
+
+      <nav class="ep-nav" aria-label="회차 이동">
+        <a href="#ep1">‹ 1화 다시 보기</a>
+        <span class="is-off">현재 화 · 2화</span>
+      </nav>
+
+      <a class="next" href="#ep3">
+        <div class="next-bg ep3" aria-hidden="true"></div>
+        <div class="next-in">
+          <img class="next-thumb" src="ep3-cut2.jpg" alt="" width="48" height="62" loading="lazy">
+          <div class="next-t">
+            <span class="next-k">다음 화 · 3화 · 공개</span>
+            <h3>두 번째 반전, 아직 오지 않은 소문</h3>
+            <p>비트코인이 반 토막 난 날, 복도에서 두 번째 선이 그어진다</p>
+          </div>
+          <span class="next-go" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg>
+          </span>
+        </div>
+      </a>
+
+      <a class="cta" href="#ep3">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h13M12 5l7 7-7 7"/></svg>
+        3화 바로 읽기
+      </a>
+      <p class="cta-sub">두 번째 반전, 아직 오지 않은 소문</p>
+    </section>
+
+  </div>
+
+  <!-- ═══════════ 3화 ═══════════ -->
+  <div class="ep-view" id="view-3" hidden>
+
+    <div class="reader" id="reader-3">
+
+      <!-- CUT 1 -->
+      <figure class="panel">
+        <div class="art">
+          <img src="ep3-cut1.jpg" width="1086" height="1448" loading="lazy"
+               alt="2014년 3월의 캠퍼스 카페. 통통한 스무 살의 주인공이 노트북과 수첩을 펼쳐 둔 채 여유롭게 앉아 있고, 화면에는 오른쪽 아래로 곤두박질치는 붉은 그래프가 떠 있다. 창밖 햇살이 길게 들어온다.">
+          <figcaption class="narration"><b>2014년 3월.</b><br>세상이 비명을 지르는 날, 나만 조용했다.</figcaption>
+          <div class="phone-chip" aria-hidden="true">
+            <span class="pc-k">비트코인</span>
+            <strong>-48.2%</strong>
+            <span class="pc-s">3월 6일 · 예고한 그대로</span>
+          </div>
+        </div>
+        <div class="say">
+          <p class="bubble left think">하루 만에 반 토막. 내가 말한 그날 그대로야.</p>
+          <p class="bubble left">선배는 아직 안 팔았겠지. 뭐, 그건 내 알 바 아니고.</p>
+          <p class="bubble right hit">좋아. 이제 <b>다음 카드</b>를 정리하자.</p>
+        </div>
+      </figure>
+
+      <!-- CUT 2 -->
+      <figure class="panel">
+        <div class="art">
+          <img src="ep3-cut2.jpg" width="1086" height="1448" loading="lazy"
+               alt="강의동 복도. 회색 정장의 잘나가는 선배가 땀을 흘리며 손을 내밀어 주인공을 막아서고, 주인공은 수첩을 든 채 무표정하게 그를 바라본다. 뒤편 학생들이 손을 입에 대고 수군거린다.">
+          <figcaption class="narration">그날 오후, 강의동 복도.<br>며칠 만에, 얼굴이 완전히 달라진 사람이 앞을 막았다.</figcaption>
+          <span class="sfx small" aria-hidden="true">웅성</span>
+        </div>
+        <div class="say">
+          <p class="bubble right">야… 너 대체 어떻게 안 거야?</p>
+          <p class="bubble right">그날 왜 그런 말을 했냐고. 아직 안 판 거, 어떻게 알았어?</p>
+          <p class="bubble left think">그 잘나가던 얼굴이… 이제는 비굴해졌다.</p>
+        </div>
+      </figure>
+
+      <!-- CUT 3 -->
+      <figure class="panel">
+        <div class="art">
+          <img src="ep3-cut3.jpg" width="1086" height="1448" loading="lazy"
+               alt="복도에서 주인공이 두 손을 주머니에 넣은 채 턱을 들고 지나가고, 회색 정장의 선배가 충격으로 눈을 크게 뜬 채 굳어 서 있다. 주변 학생들이 놀란 얼굴로 바라본다.">
+          <figcaption class="narration">나는 한 번도 돌아보지 않았다.</figcaption>
+          <span class="sfx mid" aria-hidden="true">싸늘</span>
+        </div>
+        <div class="say">
+          <p class="bubble right">한 번만. 다음 카드 하나만. 형이 진짜 잘할게.</p>
+          <p class="bubble left hit">형, <b>공짜 정보는 2회차에 없어요.</b></p>
+          <p class="bubble left">정보는 값이 있어요. 형은… 그거, 모르잖아요.</p>
+          <p class="bubble right">…뭐?</p>
+        </div>
+      </figure>
+
+      <!-- CUT 4 -->
+      <figure class="panel">
+        <div class="art">
+          <img src="ep3-cut4.jpg" width="1086" height="1448" loading="lazy"
+               alt="3월의 밤, 한강변 야간 트랙. 회색 운동복 차림의 주인공이 땀을 흘리며 결연한 표정으로 달리고 있고, 뒤로 다리 위 도시의 불빛이 물에 비친다.">
+          <figcaption class="narration"><b>그날 저녁.</b><br>자취방 대신, 운동화를 신었다.</figcaption>
+          <span class="sfx small" aria-hidden="true">하아—</span>
+        </div>
+        <div class="say">
+          <p class="bubble left think">미래를 아는 건, 시간을 아껴 쓰는 일.</p>
+          <p class="bubble left">그 시간에 몸을 만들면, 두 번 이득이지.</p>
+          <p class="bubble right hit">몸도, 얼굴도, <b>이번엔 내가 만든다.</b></p>
+        </div>
+      </figure>
+
+    </div>
+
+    <section class="end">
+      <span class="end-mark">3화 끝</span>
+      <p class="end-line">아직 묻지도 않은 소문이,<br>나를 먼저 바꾸기 시작했다.</p>
+
+      <nav class="ep-nav" aria-label="회차 이동">
+        <a href="#ep2">‹ 2화 다시 보기</a>
+        <span class="is-off">현재 화 · 3화</span>
+        <a href="#ep4">4화 보기 ›</a>
+      </nav>
+
+      <a class="next" href="#ep4">
+        <div class="next-bg ep4" aria-hidden="true"></div>
+        <div class="next-in">
+          <img class="next-thumb" src="ep4-cut1.jpg" alt="" width="48" height="62" loading="lazy">
+          <div class="next-t">
+            <span class="next-k">다음 화 · 4화 · 공개</span>
+            <h3>첫 번째 시드머니, 그리고 달라진 거울</h3>
+            <p>4월, 한 달의 땀과 첫 시드머니</p>
+          </div>
+          <span class="next-go" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg>
+          </span>
+        </div>
+      </a>
+
+      <a class="cta" href="#ep4">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h13M12 5l7 7-7 7"/></svg>
+        4화 바로 읽기
+      </a>
+      <p class="cta-sub">첫 번째 시드머니, 그리고 달라진 거울</p>
+    </section>
+
+  </div>
+
+  <!-- ═══════════ 4화 ═══════════ -->
+  <div class="ep-view" id="view-4" hidden>
+
+    <div class="reader" id="reader-4">
+
+      <!-- CUT 1 -->
+      <figure class="panel">
+        <div class="art">
+          <img src="ep4-cut1.jpg" width="1086" height="1448" fetchpriority="high"
+               alt="2014년 4월 밤, 좁은 자취방 욕실. 땀에 젖은 민소매 운동복 차림의 주인공이 수건을 두르고 흐릿한 거울 속 자기 얼굴을 뚫어지게 본다. 볼살이 조금 빠지고 눈매가 또렷해졌다.">
+          <figcaption class="narration"><b>2014년 4월.</b><br>한 달. 땀은 거짓말을 하지 않았다.</figcaption>
+          <span class="sfx" aria-hidden="true">뚝</span>
+        </div>
+        <div class="say">
+          <p class="bubble think">…볼살이, 조금 빠졌네.</p>
+          <p class="bubble left">거울아, 이번엔 제대로 보자.</p>
+        </div>
+      </figure>
+
+      <!-- CUT 2 -->
+      <figure class="panel">
+        <div class="art">
+          <img src="ep4-cut2.jpg" width="1086" height="1448" loading="lazy"
+               alt="늦은 밤 책상. 노트북 화면에 초록·빨강 상승 캔들 차트가 떠 있고, 주인공이 수첩에 손을 얹은 채 만족스럽게 미소 짓는다. 옆에는 커피잔과 구겨진 휴지, 벽엔 글씨 없는 달력.">
+          <figcaption class="narration">새벽. 화면의 선이, 내가 기억한 그대로 움직였다.</figcaption>
+        </div>
+        <div class="say">
+          <p class="bubble think">12년 치 기억. 그중 하나만 써도 이 정도야.</p>
+          <p class="bubble left hit">첫 시드머니, <b>1,200만 원.</b></p>
+          <p class="bubble left">이건 시작이고. 진짜는, 이제부터.</p>
+        </div>
+      </figure>
+
+      <!-- CUT 3 -->
+      <figure class="panel">
+        <div class="art">
+          <img src="ep4-cut3.jpg" width="1086" height="1448" loading="lazy"
+               alt="벚꽃이 흩날리는 캠퍼스 길. 흰 셔츠에 네이비 블레이저를 걸친 주인공이 자신 있게 걸어오고, 뒤편에서 갈색 웨이브 머리의 선배와 그 무리가 굳은 얼굴로 그를 쳐다본다.">
+          <figcaption class="narration">다음 날, 캠퍼스.</figcaption>
+        </div>
+        <div class="say">
+          <p class="bubble right">어… 저거, 걔 맞아?</p>
+          <p class="bubble right">저 자세 봐. 저게 우리가 알던 그 뚱뚱이야?</p>
+          <p class="bubble think">시선이 바뀌는 데는, 한 달이면 충분했다.</p>
+        </div>
+      </figure>
+
+      <!-- CUT 4 -->
+      <figure class="panel">
+        <div class="art">
+          <img src="ep4-cut4.jpg" width="1086" height="1448" loading="lazy"
+               alt="노을 지는 카페 앞. 아이스커피를 든 주인공이 수첩을 펼쳐 볼펜으로 다음 날짜에 동그라미를 그린다. 여유롭고 조용한 미소.">
+          <figcaption class="narration">그리고, 다음 표시. <b>2014년 5월.</b></figcaption>
+        </div>
+        <div class="say">
+          <p class="bubble think">돈은 벌었다. 이제 사람을 바꿀 차례다.</p>
+          <p class="bubble left">1회차에 못 지킨 것부터.</p>
+          <p class="bubble left hit">이번엔, <b>내 편</b>부터.</p>
+        </div>
+      </figure>
+
+    </div>
+
+    <section class="end">
+      <span class="end-mark">4화 끝</span>
+      <p class="end-line">바뀐 건 몸만이 아니었다.<br>세상을 보는 순서가 바뀌었다.</p>
+
+      <nav class="ep-nav" aria-label="회차 이동">
+        <a href="#ep3">‹ 3화 다시 보기</a>
+        <span class="is-off">현재 화 · 4화</span>
+        <a href="#ep5">5화 보기 ›</a>
+      </nav>
+
+      <a class="next" href="#ep5">
+        <div class="next-bg ep5" aria-hidden="true"></div>
+        <div class="next-in">
+          <img class="next-thumb" src="ep5-cut1.jpg" alt="" width="48" height="62" loading="lazy">
+          <div class="next-t">
+            <span class="next-k">다음 화 · 5화 · 공개</span>
+            <h3>이번 생엔, 내 편부터 지킨다</h3>
+            <p>5월, 1회차에 고개 숙였던 그 자리</p>
+          </div>
+          <span class="next-go" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg>
+          </span>
+        </div>
+      </a>
+
+      <a class="cta" href="#ep5">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h13M12 5l7 7-7 7"/></svg>
+        5화 바로 읽기
+      </a>
+      <p class="cta-sub">이번 생엔, 내 편부터 지킨다</p>
+    </section>
+
+  </div>
+
+  <!-- ═══════════ 5화 ═══════════ -->
+  <div class="ep-view" id="view-5" hidden>
+
+    <div class="reader" id="reader-5">
+
+      <!-- CUT 1 -->
+      <figure class="panel">
+        <div class="art">
+          <img src="ep5-cut1.jpg" width="1086" height="1448" fetchpriority="high"
+               alt="낮의 대학 복도, 사물함 앞. 안경을 쓴 단정한 여학생이 노트를 끌어안은 채 몸을 움츠리고, 다크 블레이저 차림의 선배가 서류 더미를 그녀 앞으로 밀어낸다. 뒤에서 두 남학생이 웃고 있다.">
+          <figcaption class="narration"><b>2014년 5월.</b><br>1회차에도, 똑같은 일이 있었다.</figcaption>
+        </div>
+        <div class="say">
+          <p class="bubble right">이거 이번 주까지 정리해서 내 방에 놔.</p>
+          <p class="bubble right">너, 조별 과제 하는 거 맞지?</p>
+          <p class="bubble think">…이 장면, 기억한다. 그리고 그 끝도.</p>
+        </div>
+      </figure>
+
+      <!-- CUT 2 -->
+      <figure class="panel">
+        <div class="art">
+          <img src="ep5-cut2.jpg" width="1086" height="1448" loading="lazy"
+               alt="복도 한복판. 주인공이 옆에서 성큼 들어와 서류 더미를 한 손으로 낚아채며 선배와 동기 사이를 가로막는다. 선배는 손을 뻗은 채 굳고, 동기는 놀라 올려다본다.">
+          <figcaption class="narration">1회차의 나는, 이 앞에서 고개를 숙였다.</figcaption>
+          <span class="sfx mid" aria-hidden="true">철렁</span>
+        </div>
+        <div class="say">
+          <p class="bubble left">선배.</p>
+          <p class="bubble left hit">이 서류, <b>본인 과제 아니죠?</b></p>
+          <p class="bubble right">…뭐야, 너.</p>
+        </div>
+      </figure>
+
+      <!-- CUT 3 -->
+      <figure class="panel">
+        <div class="art">
+          <img src="ep5-cut3.jpg" width="1086" height="1448" loading="lazy"
+               alt="낮은 앵글. 주인공이 휴대폰을 들어 화면을 보여주며 차분하게 말하고, 선배는 땀을 흘리며 얼굴이 창백해진 채 뒷걸음친다. 주변 학생들이 놀라 쳐다본다.">
+          <figcaption class="narration">이번 생의 나는, 증거를 먼저 준비해 왔다.</figcaption>
+          <span class="sfx small" aria-hidden="true">칙</span>
+        </div>
+        <div class="say">
+          <p class="bubble left">이 과목 조교님, 지난주에 규칙 바꾸셨어요. 대리 제출은 결석 처리.</p>
+          <p class="bubble left">그리고 방금 그 말, 다 녹음됐습니다.</p>
+          <p class="bubble right">…!</p>
+          <p class="bubble right">너, 이거 진짜…</p>
+          <p class="bubble left hit">선배. 이번엔, <b>제 순서대로</b> 갑니다.</p>
+        </div>
+      </figure>
+
+      <!-- CUT 4 -->
+      <figure class="panel">
+        <div class="art">
+          <img src="ep5-cut4.jpg" width="1086" height="1448" loading="lazy"
+               alt="노을빛 건물 입구. 크림색 가디건을 입은 동기가 노트를 안고 고개 숙여 감사해 하고, 셔츠 차림의 주인공이 블레이저를 어깨에 걸친 채 따뜻하게 웃으며 손을 든다.">
+          <figcaption class="narration">복도를 나서자, 봄바람이 먼저 말을 걸었다.</figcaption>
+        </div>
+        <div class="say">
+          <p class="bubble right">저… 정말 고마워요. 근데, 어떻게 아셨어요?</p>
+          <p class="bubble left">그냥. 알았어요.</p>
+          <p class="bubble left hit">앞으론 나랑 같이 조 하자.</p>
+          <p class="bubble right">…네!</p>
+        </div>
+      </figure>
+
+    </div>
+
+    <section class="end">
+      <span class="end-mark">5화 끝</span>
+      <p class="end-line">이번 생엔,<br>내 편부터 지킨다.</p>
+
+      <nav class="ep-nav" aria-label="회차 이동">
+        <a href="#ep4">‹ 4화 다시 보기</a>
+        <span class="is-off">현재 화 · 5화</span>
+        <a href="#ep6">6화 보기 ›</a>
+      </nav>
+
+      <a class="next" href="#ep6">
+        <div class="next-bg ep6" aria-hidden="true"></div>
+        <div class="next-in">
+          <img class="next-thumb" src="ep6-cut1.jpg" alt="" width="48" height="62" loading="lazy">
+          <div class="next-t">
+            <span class="next-k">다음 화 · 6화 · 공개</span>
+            <h3>강의실 전체가 얼어붙은 발표 시간</h3>
+            <p>6월, 강의실 전체가 얼어붙는 발표 시간</p>
+          </div>
+          <span class="next-go" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg>
+          </span>
+        </div>
+      </a>
+
+      <a class="cta" href="#ep6">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h13M12 5l7 7-7 7"/></svg>
+        6화 바로 읽기
+      </a>
+      <p class="cta-sub">강의실 전체가 얼어붙은 발표 시간</p>
+    </section>
+
+  </div>
+
+  <!-- ═══════════ 6화 ═══════════ -->
+  <div class="ep-view" id="view-6" hidden>
+
+    <div class="reader" id="reader-6">
+
+      <!-- CUT 1 -->
+      <figure class="panel">
+        <div class="art">
+          <img src="ep6-cut1.jpg" width="1086" height="1448" fetchpriority="high"
+               alt="계단식 대형 강의실. 앞에 선 선배 무리가 구겨진 서류와 엉망인 발표 자료를 펼쳐 두고 뻔뻔하게 서 있다. 뒤편 좌석에서 주인공이 두꺼운 파일을 앞에 두고 무표정하게 지켜본다.">
+          <figcaption class="narration"><b>2014년 6월, 전공 발표.</b><br>무임승차는, 이번에도 명당에 앉아 있었다.</figcaption>
+        </div>
+        <div class="say">
+          <p class="bubble right">자, 저희 조 발표 시작하겠습니다. 질문은 나중에.</p>
+          <p class="bubble think">자료는 저 모양인데, 태도만 저렇게 당당하네.</p>
+        </div>
+      </figure>
+
+      <!-- CUT 2 -->
+      <figure class="panel">
+        <div class="art">
+          <img src="ep6-cut2.jpg" width="1086" height="1448" loading="lazy"
+               alt="주인공이 스크린 앞에 서서 손을 들어 설명하고, 스크린에는 파란 선 그래프와 막대·원형 차트만 깔끔하게 떠 있다. 앞줄의 교수가 몸을 앞으로 숙이고, 학생들이 고개를 돌린다.">
+          <figcaption class="narration">내 차례는, 세 번째였다.</figcaption>
+        </div>
+        <div class="say">
+          <p class="bubble left">같은 주제인데, 숫자가 다릅니다.</p>
+          <p class="bubble left">제 자료는 실제 거래 데이터로 처음부터 다시 계산했습니다.</p>
+          <p class="bubble right">…어? 저거 언제 준비한 거야?</p>
+        </div>
+      </figure>
+
+      <!-- CUT 3 -->
+      <figure class="panel">
+        <div class="art">
+          <img src="ep6-cut3.jpg" width="1086" height="1448" loading="lazy"
+               alt="발표가 뒤집힌 순간. 주인공이 선배를 손끝으로 가리키며 조목조목 짚고, 선배는 얼굴이 파랗게 질린 채 식은땀을 흘린다. 주변 학생들이 수군거린다.">
+          <figcaption class="narration">강의실이, 통째로 뒤집혔다.</figcaption>
+          <span class="sfx small" aria-hidden="true">술렁</span>
+        </div>
+        <div class="say">
+          <p class="bubble left">선배 자료 3페이지, 출처가 2011년입니다.</p>
+          <p class="bubble left">그 시장은 2012년에 폐지됐어요. 없는 데이터로 발표하면, 그건 발표가 아니라 도박이죠.</p>
+          <p class="bubble right">그, 그건…!</p>
+          <p class="bubble right">야, 저거 맞는 말인데…</p>
+          <p class="bubble left hit">질문은, 나중에 하시죠.</p>
+        </div>
+      </figure>
+
+      <!-- CUT 4 -->
+      <figure class="panel">
+        <div class="art">
+          <img src="ep6-cut4.jpg" width="1086" height="1448" loading="lazy"
+               alt="수업이 끝난 강의실 앞. 교수가 주인공의 어깨를 두드리며 웃고, 옆에서 크림색 가디건을 입은 동기와 남학생들이 박수와 엄지를 보낸다. 주인공은 수줍고 여유롭게 웃는다.">
+          <figcaption class="narration">수업이 끝난 뒤, 교수님이 나를 불렀다.</figcaption>
+        </div>
+        <div class="say">
+          <p class="bubble right">이번 학기 최고의 발표였네. 조교한테도 전해 두겠네.</p>
+          <p class="bubble left">감사합니다.</p>
+          <p class="bubble right">역시…! 우리 조 대표님!</p>
+          <p class="bubble think hit">이제, <b>판이 바뀐다.</b></p>
+        </div>
+      </figure>
+
+    </div>
+
+    <section class="end">
+      <span class="end-mark">6화 끝</span>
+      <p class="end-line">얼어붙은 강의실에서,<br>처음으로 내 이름이 불렸다.</p>
+
+      <nav class="ep-nav" aria-label="회차 이동">
+        <a href="#ep5">‹ 5화 다시 보기</a>
+        <span class="is-off">현재 화 · 6화</span>
+        <a href="#ep7">7화 보기 ›</a>
+      </nav>
+
+      <a class="next" href="#ep7">
+        <div class="next-bg ep7" aria-hidden="true"></div>
+        <div class="next-in">
+          <img class="next-thumb" src="ep7-cut1.jpg" alt="" width="48" height="62" loading="lazy">
+          <div class="next-t">
+            <span class="next-k">다음 화 · 7화 · 공개</span>
+            <h3>누구세요? 캠퍼스가 뒤집힌 날</h3>
+            <p>3개월 뒤, 캠퍼스가 그를 다시 본다</p>
+          </div>
+          <span class="next-go" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg>
+          </span>
+        </div>
+      </a>
+
+      <a class="cta" href="#ep7">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h13M12 5l7 7-7 7"/></svg>
+        7화 바로 읽기
+      </a>
+      <p class="cta-sub">누구세요? 캠퍼스가 뒤집힌 날</p>
+    </section>
+
+  </div>
+
+  <!-- ═══════════ 7화 ═══════════ -->
+  <div class="ep-view" id="view-7" hidden>
+
+    <div class="reader" id="reader-7">
+
+      <!-- CUT 1 -->
+      <figure class="panel">
+        <div class="art">
+          <img src="ep7-cut1.jpg" width="1086" height="1448" fetchpriority="high"
+               alt="2014년 여름 초입, 헬스장 거울 앞. 슬림하고 탄탄해진 주인공이 목에 수건을 두르고 거울을 보며 땀을 닦고 있다.">
+          <figcaption class="narration"><b>2014년 6월.</b><br>3개월의 운동과 식단이 남긴 결과.</figcaption>
+        </div>
+        <div class="say">
+          <p class="bubble think">거울 속 얼굴이… 아직은 낯설다.</p>
+          <p class="bubble left">그래도, 나쁘지 않아.</p>
+        </div>
+      </figure>
+
+      <!-- CUT 2 -->
+      <figure class="panel">
+        <div class="art">
+          <img src="ep7-cut2.jpg" width="1086" height="1448" loading="lazy"
+               alt="셔츠와 슬랙스 차림의 주인공이 캠퍼스 계단을 오르고, 지나가던 여학생과 남학생들이 돌아본다.">
+          <figcaption class="narration">여름의 캠퍼스. 계단을 오르는 등 뒤로 웅성거림이 따라붙었다.</figcaption>
+        </div>
+        <div class="say">
+          <p class="bubble right">와… 신입생 중에 저런 애 있었어?</p>
+          <p class="bubble right">어느 과 사람이야? 우리 학교 맞아?</p>
+          <p class="bubble think">…이런 시선은, 처음이라.</p>
+        </div>
+      </figure>
+
+      <!-- CUT 3 -->
+      <figure class="panel">
+        <div class="art">
+          <img src="ep7-cut3.jpg" width="1086" height="1448" loading="lazy"
+               alt="5화에서 도왔던 동기가 안경을 쓴 채 눈을 동그랗게 뜨고 주인공을 손가락으로 가리키며 경악한다. 옆에서 주인공이 능글맞게 웃고 있다.">
+          <figcaption class="narration">복도 한복판에서, 동기가 나를 알아보지 못했다.</figcaption>
+          <span class="sfx small" aria-hidden="true">철컥</span>
+        </div>
+        <div class="say">
+          <p class="bubble right">잠깐…</p>
+          <p class="bubble right hit">진짜 <b>너</b> 맞아?!</p>
+          <p class="bubble left">뭐야, 그 눈은.</p>
+          <p class="bubble right">살이 반이 됐잖아! 사람이 그렇게 돼?!</p>
+        </div>
+      </figure>
+
+      <!-- CUT 4 -->
+      <figure class="panel">
+        <div class="art">
+          <img src="ep7-cut4.jpg" width="1086" height="1448" loading="lazy"
+               alt="햇살 드는 캠퍼스 복도. 주인공이 두 손을 주머니에 넣고 기대어 장난스럽게 웃고 있다.">
+          <figcaption class="narration">웃음이, 처음으로 여유로웠다.</figcaption>
+        </div>
+        <div class="say">
+          <p class="bubble left">말했잖아.</p>
+          <p class="bubble left hit">이번 생은, <b>다를 거라고.</b></p>
+        </div>
+      </figure>
+
+    </div>
+
+    <section class="end">
+      <span class="end-mark">7화 끝</span>
+      <p class="end-line">거울은 거짓말을 하지 않는다.<br>바뀐 건, 몸만이 아니다.</p>
+
+      <nav class="ep-nav" aria-label="회차 이동">
+        <a href="#ep6">‹ 6화 다시 보기</a>
+        <span class="is-off">현재 화 · 7화</span>
+        <a href="#ep8">8화 보기 ›</a>
+      </nav>
+
+      <a class="next" href="#ep8">
+        <div class="next-bg ep8" aria-hidden="true"></div>
+        <div class="next-in">
+          <img class="next-thumb" src="ep8-cut1.jpg" alt="" width="48" height="62" loading="lazy">
+          <div class="next-t">
+            <span class="next-k">다음 화 · 8화 · 공개</span>
+            <h3>1회차의 실패, 이번엔 내 발판이다</h3>
+            <p>여름, 작은 자취방에서 시작한 첫 사업</p>
+          </div>
+          <span class="next-go" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg>
+          </span>
+        </div>
+      </a>
+
+      <a class="cta" href="#ep8">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h13M12 5l7 7-7 7"/></svg>
+        8화 바로 읽기
+      </a>
+      <p class="cta-sub">1회차의 실패, 이번엔 내 발판이다</p>
+    </section>
+
+  </div>
+
+  <!-- ═══════════ 8화 ═══════════ -->
+  <div class="ep-view" id="view-8" hidden>
+
+    <div class="reader" id="reader-8">
+
+      <!-- CUT 1 -->
+      <figure class="panel">
+        <div class="art">
+          <img src="ep8-cut1.jpg" width="1086" height="1448" fetchpriority="high"
+               alt="밤, 작은 자취방 책상. 주인공과 동기가 서류와 노트북을 펼쳐 놓고 다음 사업을 기획하며 회의 중이다.">
+          <figcaption class="narration"><b>2014년 여름.</b><br>작은 자취방이, 우리 회사가 됐다.</figcaption>
+        </div>
+        <div class="say">
+          <p class="bubble right">이거… 진짜 될까?</p>
+          <p class="bubble left">될 거야.</p>
+          <p class="bubble left">안 되는 이유는, 내가 다 겪어 봤으니까.</p>
+          <p class="bubble right">…그 말, 진짜 무섭다.</p>
+        </div>
+      </figure>
+
+      <!-- CUT 2 -->
+      <figure class="panel">
+        <div class="art">
+          <img src="ep8-cut2.jpg" width="1086" height="1448" loading="lazy"
+               alt="노트북 화면에 주문 그래프가 수직으로 치솟고, 두 사람이 웃으며 하이파이브를 나누고 있다.">
+          <figcaption class="narration">첫 달. 주문이 터졌다.</figcaption>
+          <span class="sfx mid" aria-hidden="true">짠—</span>
+        </div>
+        <div class="say">
+          <p class="bubble right">주문이… 안 멈춰!</p>
+          <p class="bubble left">좋아.</p>
+          <p class="bubble left hit">이제, <b>진짜 시작</b>이다.</p>
+        </div>
+      </figure>
+
+      <!-- CUT 3 -->
+      <figure class="panel">
+        <div class="art">
+          <img src="ep8-cut3.jpg" width="1086" height="1448" loading="lazy"
+               alt="값비싼 정장을 입은 선배가 책상 너머로 몸을 숙이고 명함을 내밀며 비굴하게 웃고 있다. 땀이 맺힌 얼굴.">
+          <figcaption class="narration">그리고, 냄새를 맡은 쥐가 찾아왔다.</figcaption>
+        </div>
+        <div class="say">
+          <p class="bubble right">야, 나 요즘 인맥이 좀 넓어졌어.</p>
+          <p class="bubble right">끼워만 줘. 형이 진짜 잘해 줄게.</p>
+          <p class="bubble right">3년 전엔 내가 너 도와줬잖아? 응?</p>
+        </div>
+      </figure>
+
+      <!-- CUT 4 -->
+      <figure class="panel">
+        <div class="art">
+          <img src="ep8-cut4.jpg" width="1086" height="1448" loading="lazy"
+               alt="주인공이 손가락으로 명함을 조용히 되밀고, 선배가 굳은 얼굴로 그 명함을 내려다본다.">
+          <figcaption class="narration">1회차에 배운 게 있다. 한 번 물린 손은, 두 번 내밀지 않는 법.</figcaption>
+        </div>
+        <div class="say">
+          <p class="bubble left">형.</p>
+          <p class="bubble left">죄송하지만, 저희 팀은</p>
+          <p class="bubble left hit"><b>실력만</b> 봅니다.</p>
+        </div>
+      </figure>
+
+    </div>
+
+    <section class="end">
+      <span class="end-mark">8화 끝</span>
+      <p class="end-line">실패는 자산이다.<br>단, 같은 사람에게 두 번 당기지 않는다면.</p>
+
+      <nav class="ep-nav" aria-label="회차 이동">
+        <a href="#ep7">‹ 7화 다시 보기</a>
+        <span class="is-off">현재 화 · 8화</span>
+        <a href="#ep9">9화 보기 ›</a>
+      </nav>
+
+      <a class="next" href="#ep9">
+        <div class="next-bg ep9" aria-hidden="true"></div>
+        <div class="next-in">
+          <img class="next-thumb" src="ep9-cut1.jpg" alt="" width="48" height="62" loading="lazy">
+          <div class="next-t">
+            <span class="next-k">다음 화 · 9화 · 공개</span>
+            <h3>마지막 함정, 1회차의 악연을 끝내다</h3>
+            <p>1회차의 악연이 마지막 함정을 놓는다</p>
+          </div>
+          <span class="next-go" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg>
+          </span>
+        </div>
+      </a>
+
+      <a class="cta" href="#ep9">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h13M12 5l7 7-7 7"/></svg>
+        9화 바로 읽기
+      </a>
+      <p class="cta-sub">마지막 함정, 1회차의 악연을 끝내다</p>
+    </section>
+
+  </div>
+
+  <!-- ═══════════ 9화 ═══════════ -->
+  <div class="ep-view" id="view-9" hidden>
+
+    <div class="reader" id="reader-9">
+
+      <!-- CUT 1 -->
+      <figure class="panel">
+        <div class="art">
+          <img src="ep9-cut1.jpg" width="1086" height="1448" fetchpriority="high"
+               alt="비 오는 밤의 사무실. 동기가 노트북 앞에서 걱정스러운 얼굴로 머그컵을 감싸고 있고, 어두운 창유리에 전화를 건 선배의 악의적인 미소가 비친다.">
+          <figcaption class="narration">며칠 뒤. 학교와 거래처에, 같은 소문이 돌기 시작했다.</figcaption>
+        </div>
+        <div class="say">
+          <p class="bubble right">선배가… 우리 회사 욕을 돌리고 다닌대.</p>
+          <p class="bubble right">거래처에도 전화했다고 해. 우리가 사기 쳤다는 식으로.</p>
+          <p class="bubble think">1회차에도, 똑같은 소문이 있었다.</p>
+        </div>
+      </figure>
+
+      <!-- CUT 2 -->
+      <figure class="panel">
+        <div class="art">
+          <img src="ep9-cut2.jpg" width="1086" height="1448" loading="lazy"
+               alt="어두운 사무실. 주인공이 책상 위에 녹음기와 두툼한 계약 서류, 낡은 수첩을 가지런히 내려놓으며 미소 짓고 있다.">
+          <figcaption class="narration">하지만 이번엔, 무너지지 않았다.</figcaption>
+        </div>
+        <div class="say">
+          <p class="bubble left">기다리고 있었어.</p>
+          <p class="bubble left hit">이 수가 나올 줄, <b>알았거든.</b></p>
+          <p class="bubble right">이건… 다 뭐야?</p>
+          <p class="bubble left">1회차에 못 했던 숙제. 미리 다 해 뒀어.</p>
+        </div>
+      </figure>
+
+      <!-- CUT 3 -->
+      <figure class="panel">
+        <div class="art">
+          <img src="ep9-cut3.jpg" width="1086" height="1448" loading="lazy"
+               alt="회의실. 주인공이 서류를 제시하고, 거래처 대표와 교수는 굳은 표정으로 앉아 있다. 선배는 고개를 푹 숙인 채 무너져 있다.">
+          <figcaption class="narration">공식 자리에서, 증거는 말보다 짧았다.</figcaption>
+          <span class="sfx small" aria-hidden="true">철렁</span>
+        </div>
+        <div class="say">
+          <p class="bubble right">이 녹음… 본인 목소리가 맞습니까?</p>
+          <p class="bubble right">그, 그건…!</p>
+          <p class="bubble left">계약서 원본도 있습니다. 사기라면, 어느 쪽이죠?</p>
+        </div>
+      </figure>
+
+      <!-- CUT 4 -->
+      <figure class="panel">
+        <div class="art">
+          <img src="ep9-cut4.jpg" width="1086" height="1448" loading="lazy"
+               alt="노을 지는 회의실. 거래처 대표가 주인공과 정식 파트너십 악수를 나누고, 동기와 동료들이 박수를 보낸다.">
+          <figcaption class="narration">소문은 지워졌다. 대신, 이름이 남았다.</figcaption>
+        </div>
+        <div class="say">
+          <p class="bubble right">젊은 사람. 앞으로 정식으로 함께 합시다.</p>
+          <p class="bubble left">감사합니다. 좋은 결과로 답하겠습니다.</p>
+          <p class="bubble think hit">1회차의 악연은, <b>여기서 끝.</b></p>
+        </div>
+      </figure>
+
+    </div>
+
+    <section class="end">
+      <span class="end-mark">9화 끝</span>
+      <p class="end-line">같은 함정에 두 번 빠지지 않는 것.<br>그게 회귀의 진짜 값이다.</p>
+
+      <nav class="ep-nav" aria-label="회차 이동">
+        <a href="#ep8">‹ 8화 다시 보기</a>
+        <span class="is-off">현재 화 · 9화</span>
+        <a href="#ep10">10화 보기 ›</a>
+      </nav>
+
+      <a class="next" href="#ep10">
+        <div class="next-bg ep10" aria-hidden="true"></div>
+        <div class="next-in">
+          <img class="next-thumb" src="ep10-cut1.jpg" alt="" width="48" height="62" loading="lazy">
+          <div class="next-t">
+            <span class="next-k">다음 화 · 10화 · 공개</span>
+            <h3>시즌 1 피날레: 내가 정한 순서대로</h3>
+            <p>가을, 내가 정한 순서대로</p>
+          </div>
+          <span class="next-go" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg>
+          </span>
+        </div>
+      </a>
+
+      <a class="cta" href="#ep10">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h13M12 5l7 7-7 7"/></svg>
+        10화 바로 읽기
+      </a>
+      <p class="cta-sub">시즌 1 피날레: 내가 정한 순서대로</p>
+    </section>
+
+  </div>
+
+  <!-- ═══════════ 10화 ═══════════ -->
+  <div class="ep-view" id="view-10" hidden>
+
+    <div class="reader" id="reader-10">
+
+      <!-- CUT 1 -->
+      <figure class="panel">
+        <div class="art">
+          <img src="ep10-cut1.jpg" width="1086" height="1448" fetchpriority="high"
+               alt="2014년 가을 노을. 루프탑 카페 난간에 기대어 코트 차림의 주인공이 한강과 도시를 바라보고 있다.">
+          <figcaption class="narration"><b>2014년 가을.</b><br>노을이 도시를 통째로 물들였다.</figcaption>
+        </div>
+        <div class="say">
+          <p class="bubble think">1년 전, 나는 이 도시에서 아무것도 아니었다.</p>
+          <p class="bubble think">이제는… 적어도, 내 순서대로 살고 있다.</p>
+        </div>
+      </figure>
+
+      <!-- CUT 2 -->
+      <figure class="panel">
+        <div class="art">
+          <img src="ep10-cut2.jpg" width="1086" height="1448" loading="lazy"
+               alt="햇살 가득한 밝은 작업실. 주인공이 동기와 동료들을 향해 웃으며 다음 프로젝트를 설명하고, 모두가 밝게 웃고 있다.">
+          <figcaption class="narration">그리고 지금, 이 방에는 내가 지킨 사람들이 있다.</figcaption>
+        </div>
+        <div class="say">
+          <p class="bubble right">다음 프로젝트, 뭐부터 할까요?</p>
+          <p class="bubble left">당연히, 제일 큰 것부터.</p>
+          <p class="bubble right">…역시 우리 대표님은 답이 빠르다니까.</p>
+          <p class="bubble left hit">1회차에 못 해 본 거, <b>전부 해야지.</b></p>
+        </div>
+      </figure>
+
+      <!-- CUT 3 -->
+      <figure class="panel">
+        <div class="art">
+          <img src="ep10-cut3.jpg" width="1086" height="1448" loading="lazy"
+               alt="클로즈업. 주인공이 낡은 남색 수첩을 덮으며 창밖 도심을 바라본다. 단단하고 여유로운 눈빛.">
+          <figcaption class="narration">미래를 적어 둔 수첩은, 이제 덮는다.</figcaption>
+        </div>
+        <div class="say">
+          <p class="bubble think">이제는 적을 필요 없어.</p>
+          <p class="bubble think hit">내가 <b>만들</b> 거니까.</p>
+        </div>
+      </figure>
+
+      <!-- CUT 4 -->
+      <figure class="panel">
+        <div class="art">
+          <img src="ep10-cut4.jpg" width="1086" height="1448" loading="lazy"
+               alt="황금빛 노을 아래 펼쳐진 서울 도심과 한강, 난간 앞에 선 주인공의 뒷모습. 코트 자락이 바람에 흔들린다.">
+          <figcaption class="narration">황금빛 도시. 그 앞에 선 스무 살의 뒷모습.</figcaption>
+        </div>
+        <div class="say">
+          <p class="bubble left">1회차는 끝났다.</p>
+          <p class="bubble left hit">이제부터가, <b>진짜 시작</b>이다.</p>
+        </div>
+      </figure>
+
+    </div>
+
+    <section class="end">
+      <span class="end-mark">10화 끝 · 시즌 1 완결</span>
+      <p class="end-line">1회차는 끝났다.<br>이제부터가 진짜 시작이다.</p>
+
+      <nav class="ep-nav" aria-label="회차 이동">
+        <a href="#ep9">‹ 9화 다시 보기</a>
+        <span class="is-off">마지막 화 · 10화</span>
+      </nav>
+
+      <div class="next">
+        <div class="next-bg ep10" aria-hidden="true"></div>
+        <div class="next-in">
+          <span class="lock" aria-hidden="true">🎬</span>
+          <div class="next-t">
+            <span class="next-k">다음 시즌 · 11화~</span>
+            <h3>인생 2회차 시즌 2</h3>
+            <p>준비 중 · 아래 버튼으로 바로 이어서 요청할 수 있어요</p>
+          </div>
+        </div>
+      </div>
+
+      <a class="cta" href="prompt:인생 2회차 시즌 2(11화~)도 만들어 줘!">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v4M12 17v4M3 12h4M17 12h4M5.6 5.6l2.8 2.8M15.6 15.6l2.8 2.8M18.4 5.6l-2.8 2.8M8.4 15.6l-2.8 2.8"/></svg>
+        시즌 2도 만들어 줘
+      </a>
+      <p class="cta-sub">시즌 1 완결 — 11화부터 이어서 제작 요청하기</p>
+    </section>
+
+  </div>
+
+  <section class="comments" id="comments">
+    <div class="cm-head">
+      <h2>댓글 <span id="cmCount">1,204</span></h2>
+      <span class="cm-hint">내 댓글은 이 기기에만 저장돼요</span>
+    </div>
+
+    <form class="cm-form" id="cmForm" autocomplete="off">
+      <label class="sr-only" for="cmInput" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap">댓글 내용</label>
+      <textarea id="cmInput" maxlength="300" rows="2" placeholder="이 화, 어떠셨나요? 스무 살로 돌아간다면 뭐부터 바꿀래요?"></textarea>
+      <div class="cm-foot">
+        <span class="cm-count" id="cmChars">0 / 300</span>
+        <button class="cm-submit" id="cmSubmit" type="submit">
+          <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h13M12 5l7 7-7 7"/></svg>
+          등록
+        </button>
+      </div>
+    </form>
+
+    <ul class="cm-list" id="cmList"></ul>
+    <p class="cm-empty" id="cmEmpty">아직 남긴 댓글이 없어요. 이 화의 첫 감상을 적어 보세요.</p>
+  </section>
+
+</main>
+
+<div class="scroll-hint" id="scrollHint" aria-hidden="true">
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v13M6 12l6 6 6-6"/></svg>
+  스크롤해서 감상하기
+</div>
+
+<div class="bottombar" role="region" aria-label="감상 도구">
+  <div class="bb-in">
+    <button class="like" id="likeBtn" type="button" aria-pressed="false" aria-label="좋아요">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20.3l-1.1-1C6 15.1 3.2 12.6 3.2 9.5A4.6 4.6 0 0 1 7.8 4.9c1.7 0 3.2.9 4.2 2.3 1-1.4 2.5-2.3 4.2-2.3a4.6 4.6 0 0 1 4.6 4.6c0 3.1-2.8 5.6-7.7 9.8z"/></svg>
+      <span id="likeNum">1,284</span>
+    </button>
+    <a class="bb-ghost" href="#comments" id="bbComment">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.4 8.4 0 0 1-9 8.4 9 9 0 0 1-3.3-.6L3 21l1.7-4.6A8.4 8.4 0 0 1 12 3a8.4 8.4 0 0 1 9 8.5z"/></svg>
+      <span class="bb-ghost-t">댓글</span>
+    </a>
+    <a class="bb-ep" id="bbPrev" href="#ep1" hidden aria-label="1화로 이동">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg>
+      <span class="bb-ep-t">1화</span>
+    </a>
+    <a class="bb-cta" id="bbNext" href="#ep2" aria-label="2화 보기">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v4M12 17v4M3 12h4M17 12h4"/><circle cx="12" cy="12" r="3.2"/></svg>
+      <span id="bbNextT">2화 보기</span>
+    </a>
+    <a class="bb-cta" id="bbAsk" href="prompt:인생 2회차 시즌 2(11화~)도 만들어 줘!" hidden aria-label="시즌 2 제작 요청">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v4M12 17v4M3 12h4M17 12h4"/><circle cx="12" cy="12" r="3.2"/></svg>
+      시즌 2
+    </a>
+  </div>
+</div>
+
+<script>
+(function () {
+  "use strict";
+
+  var KEY = {
+    theme: "wt_life2_theme",
+    saved: "wt_life2_saved"
+  };
+
+  var EPS = {
+    "1": {
+      badge: "EP.01",
+      titleHtml: "다시 돌아온 스무 살,<br>이번엔 다르다",
+      pickK: "1화",
+      pickTitle: "다시 돌아온 스무 살, 이번엔 다르다",
+      date: "2026.12.07",
+      star: "★ 9.8",
+      views: "124,038",
+      likes: 1284,
+      commentsBase: 1204,
+      placeholder: "이 화, 어떠셨나요? 스무 살로 돌아간다면 뭐부터 바꿀래요?",
+      keys: {
+        liked: "wt_life2_liked",
+        likeCount: "wt_life2_like_count",
+        comments: "wt_life2_comments"
+      }
+    },
+    "2": {
+      badge: "EP.02",
+      titleHtml: "첫 번째 반전,<br>그놈들 앞에서의 등장",
+      pickK: "2화",
+      pickTitle: "첫 번째 반전, 그놈들 앞에서의 등장",
+      date: "2026.12.07",
+      star: "★ 9.6",
+      views: "38,512",
+      likes: 912,
+      commentsBase: 247,
+      placeholder: "이번 반전, 통쾌했나요? 2014년으로 돌아간다면 뭘 먼저 할래요?",
+      keys: {
+        liked: "wt_life2_ep2_liked",
+        likeCount: "wt_life2_ep2_like_count",
+        comments: "wt_life2_ep2_comments"
+      }
+    },
+    "3": {
+      badge: "EP.03",
+      titleHtml: "두 번째 반전,<br>아직 오지 않은 소문",
+      pickK: "3화",
+      pickTitle: "두 번째 반전, 아직 오지 않은 소문",
+      date: "2026.12.07",
+      star: "★ 9.9",
+      views: "12,406",
+      likes: 418,
+      commentsBase: 86,
+      placeholder: "이번엔 거절까지 통쾌했나요? 나라면 다음 카드로 뭘 고를까요?",
+      keys: {
+        liked: "wt_life2_ep3_liked",
+        likeCount: "wt_life2_ep3_like_count",
+        comments: "wt_life2_ep3_comments"
+      }
+    },
+    "4": {
+      badge: "EP.04",
+      titleHtml: "첫 번째 시드머니,<br>그리고 달라진 거울",
+      pickK: "4화",
+      pickTitle: "첫 번째 시드머니, 그리고 달라진 거울",
+      date: "2026.12.07",
+      star: "★ 9.7",
+      views: "9,842",
+      likes: 361,
+      commentsBase: 64,
+      placeholder: "한 달의 땀, 어떻게 보이세요? 나라면 첫 시드머니를 어디에 쓸까요?",
+      keys: {
+        liked: "wt_life2_ep4_liked",
+        likeCount: "wt_life2_ep4_like_count",
+        comments: "wt_life2_ep4_comments"
+      }
+    },
+    "5": {
+      badge: "EP.05",
+      titleHtml: "이번 생엔,<br>내 편부터 지킨다",
+      pickK: "5화",
+      pickTitle: "이번 생엔, 내 편부터 지킨다",
+      date: "2026.12.07",
+      star: "★ 9.8",
+      views: "8,107",
+      likes: 318,
+      commentsBase: 52,
+      placeholder: "이번 생엔 누구를 먼저 지키고 싶나요?",
+      keys: {
+        liked: "wt_life2_ep5_liked",
+        likeCount: "wt_life2_ep5_like_count",
+        comments: "wt_life2_ep5_comments"
+      }
+    },
+    "6": {
+      badge: "EP.06",
+      titleHtml: "강의실 전체가<br>얼어붙은 발표 시간",
+      pickK: "6화",
+      pickTitle: "강의실 전체가 얼어붙은 발표 시간",
+      date: "2026.12.07",
+      star: "★ 9.9",
+      views: "7,433",
+      likes: 296,
+      commentsBase: 47,
+      placeholder: "발표 시간이 이렇게 뒤집혔다면? 당신의 한 마디는?",
+      keys: {
+        liked: "wt_life2_ep6_liked",
+        likeCount: "wt_life2_ep6_like_count",
+        comments: "wt_life2_ep6_comments"
+      }
+    },
+    "7": {
+      badge: "EP.07",
+      titleHtml: "누구세요?<br>캠퍼스가 뒤집힌 날",
+      pickK: "7화",
+      pickTitle: "누구세요? 캠퍼스가 뒤집힌 날",
+      date: "2026.12.07",
+      star: "★ 9.9",
+      views: "6,918",
+      likes: 275,
+      commentsBase: 41,
+      placeholder: "3개월이면 사람이 바뀔까요? 당신을 바꾼 시간은요?",
+      keys: {
+        liked: "wt_life2_ep7_liked",
+        likeCount: "wt_life2_ep7_like_count",
+        comments: "wt_life2_ep7_comments"
+      }
+    },
+    "8": {
+      badge: "EP.08",
+      titleHtml: "1회차의 실패,<br>이번엔 내 발판이다",
+      pickK: "8화",
+      pickTitle: "1회차의 실패, 이번엔 내 발판이다",
+      date: "2026.12.07",
+      star: "★ 9.8",
+      views: "5,602",
+      likes: 233,
+      commentsBase: 35,
+      placeholder: "1회차의 실패 중, 당신의 발판이 된 건 뭐였나요?",
+      keys: {
+        liked: "wt_life2_ep8_liked",
+        likeCount: "wt_life2_ep8_like_count",
+        comments: "wt_life2_ep8_comments"
+      }
+    },
+    "9": {
+      badge: "EP.09",
+      titleHtml: "마지막 함정,<br>1회차의 악연을 끝내다",
+      pickK: "9화",
+      pickTitle: "마지막 함정, 1회차의 악연을 끝내다",
+      date: "2026.12.07",
+      star: "★ 9.9",
+      views: "4,987",
+      likes: 204,
+      commentsBase: 28,
+      placeholder: "같은 함정에 두 번 빠지지 않으려면 뭐가 필요할까요?",
+      keys: {
+        liked: "wt_life2_ep9_liked",
+        likeCount: "wt_life2_ep9_like_count",
+        comments: "wt_life2_ep9_comments"
+      }
+    },
+    "10": {
+      badge: "EP.10",
+      titleHtml: "시즌 1 피날레:<br>내가 정한 순서대로",
+      pickK: "10화",
+      pickTitle: "시즌 1 피날레: 내가 정한 순서대로",
+      date: "2026.12.07",
+      star: "★ 9.9",
+      views: "4,120",
+      likes: 187,
+      commentsBase: 24,
+      placeholder: "시즌 1 완결! 11화에서 꼭 보고 싶은 장면은?",
+      keys: {
+        liked: "wt_life2_ep10_liked",
+        likeCount: "wt_life2_ep10_like_count",
+        comments: "wt_life2_ep10_comments"
+      }
+    }
+  };
+
+  function read(key, fallback) {
+    try {
+      var v = localStorage.getItem(key);
+      return v === null ? fallback : v;
+    } catch (e) { return fallback; }
+  }
+  function write(key, value) {
+    try { localStorage.setItem(key, value); } catch (e) {}
+  }
+  function el(id) { return document.getElementById(id); }
+  function fmt(n) { return Number(n).toLocaleString("ko-KR"); }
+
+  /* ── theme ─────────────────────────────────────────── */
+  var root = document.documentElement;
+  var mq = window.matchMedia ? window.matchMedia("(prefers-color-scheme: dark)") : null;
+  var theme = read(KEY.theme, "");
+  if (theme !== "light" && theme !== "dark") {
+    theme = mq && mq.matches ? "dark" : "light";
+  }
+  function applyTheme(t) {
+    root.setAttribute("data-theme", t);
+    var dark = t === "dark";
+    var moon = el("iconMoon"), sun = el("iconSun"), btn = el("themeBtn");
+    if (moon) moon.style.display = dark ? "none" : "block";
+    if (sun) sun.style.display = dark ? "block" : "none";
+    if (btn) btn.setAttribute("aria-pressed", dark ? "true" : "false");
+    var meta = document.querySelector('meta[name="theme-color"]');
+    if (meta) meta.setAttribute("content", dark ? "#0b0c10" : "#f3efe6");
+  }
+  applyTheme(theme);
+  var themeBtn = el("themeBtn");
+  if (themeBtn) {
+    themeBtn.addEventListener("click", function () {
+      theme = theme === "dark" ? "light" : "dark";
+      write(KEY.theme, theme);
+      applyTheme(theme);
+    });
+  }
+
+  /* ── progress + scroll hint ────────────────────────── */
+  var bar = el("progressBar");
+  var hint = el("scrollHint");
+  var ticking = false;
+  function updateProgress() {
+    var doc = document.documentElement;
+    var max = doc.scrollHeight - window.innerHeight;
+    var pct = max > 0 ? Math.min(100, Math.max(0, (window.scrollY / max) * 100)) : 0;
+    if (bar) bar.style.width = pct.toFixed(2) + "%";
+    if (hint && window.scrollY > 80) hint.classList.add("gone");
+    ticking = false;
+  }
+  window.addEventListener("scroll", function () {
+    if (!ticking) { ticking = true; window.requestAnimationFrame(updateProgress); }
+  }, { passive: true });
+  window.addEventListener("resize", updateProgress);
+
+  var toTop = el("toTop");
+  if (toTop) {
+    toTop.addEventListener("click", function () {
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    });
+  }
+
+  /* ── series save (관심) ────────────────────────────── */
+  var saveBtn = el("saveBtn");
+  var saved = read(KEY.saved, "0") === "1";
+  function renderSave() {
+    if (!saveBtn) return;
+    saveBtn.classList.toggle("is-on", saved);
+    saveBtn.setAttribute("aria-pressed", saved ? "true" : "false");
+    var label = saveBtn.querySelector("span");
+    if (label) label.textContent = saved ? "관심중" : "관심";
+  }
+  renderSave();
+  if (saveBtn) {
+    saveBtn.addEventListener("click", function () {
+      saved = !saved;
+      write(KEY.saved, saved ? "1" : "0");
+      renderSave();
+    });
+  }
+
+  /* ── episode picker ────────────────────────────────── */
+  var epBtn = el("epBtn"), epMenu = el("epMenu");
+  function closeMenu() {
+    if (!epMenu || !epBtn) return;
+    epMenu.hidden = true;
+    epBtn.setAttribute("aria-expanded", "false");
+  }
+  if (epBtn && epMenu) {
+    epBtn.addEventListener("click", function (e) {
+      e.stopPropagation();
+      var open = epMenu.hidden;
+      epMenu.hidden = !open;
+      epBtn.setAttribute("aria-expanded", open ? "true" : "false");
+      if (open && hint) hint.classList.add("gone");
+    });
+    document.addEventListener("click", function (e) {
+      if (!epMenu.hidden && !epMenu.contains(e.target) && e.target !== epBtn) closeMenu();
+    });
+    document.addEventListener("keydown", function (e) {
+      if (e.key === "Escape") closeMenu();
+    });
+  }
+
+  /* ── episode state ─────────────────────────────────── */
+  var currentEp = "1";
+  var views = document.querySelectorAll(".ep-view");
+  var epBadge = el("epBadge"), epTitle = el("epTitle"), epDate = el("epDate"),
+      epStar = el("epStar"), epViews = el("epViews"),
+      pkK = el("pkK"), pkT = el("pkT");
+  var bbPrev = el("bbPrev"), bbNext = el("bbNext"), bbAsk = el("bbAsk"),
+      bbNextT = el("bbNextT"), bbPrevT = document.querySelector("#bbPrev .bb-ep-t");
+  var NEXT_EP = { "1": "2", "2": "3", "3": "4", "4": "5", "5": "6", "6": "7", "7": "8", "8": "9", "9": "10" };
+  var EP_NAME = { "1": "1화", "2": "2화", "3": "3화", "4": "4화", "5": "5화", "6": "6화", "7": "7화", "8": "8화", "9": "9화", "10": "10화" };
+
+  var likeState = {};
+  (function initLikes() {
+    Object.keys(EPS).forEach(function (ep) {
+      var k = EPS[ep].keys;
+      var liked = read(k.liked, "0") === "1";
+      var n = parseInt(read(k.likeCount, String(EPS[ep].likes)), 10);
+      if (!isFinite(n) || n < 0) n = EPS[ep].likes;
+      likeState[ep] = { liked: liked, count: n };
+    });
+  })();
+
+  function renderLike() {
+    var st = likeState[currentEp] || likeState["1"];
+    var likeBtn = el("likeBtn"), likeNum = el("likeNum");
+    if (likeNum) likeNum.textContent = fmt(st.count);
+    if (likeBtn) {
+      likeBtn.setAttribute("aria-pressed", st.liked ? "true" : "false");
+      likeBtn.setAttribute("aria-label",
+        (st.liked ? "좋아요 취소 (" : "좋아요 (") + fmt(st.count) + "명)");
+    }
+  }
+
+  var likeBtn = el("likeBtn");
+  if (likeBtn) {
+    likeBtn.addEventListener("click", function () {
+      var st = likeState[currentEp];
+      var k = EPS[currentEp].keys;
+      st.liked = !st.liked;
+      st.count = Math.max(0, st.count + (st.liked ? 1 : -1));
+      write(k.liked, st.liked ? "1" : "0");
+      write(k.likeCount, String(st.count));
+      renderLike();
+      if (st.liked) {
+        likeBtn.classList.remove("pop");
+        void likeBtn.offsetWidth;
+        likeBtn.classList.add("pop");
+      }
+    });
+  }
+
+  /* ── comments (per episode) ────────────────────────── */
+  var cmLists = {};
+  function readComments(ep) {
+    try {
+      var parsed = JSON.parse(read(EPS[ep].keys.comments, "[]"));
+      if (Array.isArray(parsed)) {
+        return parsed.filter(function (c) {
+          return c && typeof c.text === "string" && typeof c.t === "number";
+        }).slice(0, 200);
+      }
+    } catch (e) {}
+    return [];
+  }
+  Object.keys(EPS).forEach(function (ep) { cmLists[ep] = readComments(ep); });
+
+  var cmList = el("cmList"), cmEmpty = el("cmEmpty"), cmForm = el("cmForm"),
+      cmInput = el("cmInput"), cmChars = el("cmChars"), cmSubmit = el("cmSubmit"),
+      cmCount = el("cmCount"), statComments = el("statComments");
+
+  function timeText(t) {
+    var diff = Date.now() - t;
+    if (diff < 60000) return "방금 전";
+    if (diff < 3600000) return Math.floor(diff / 60000) + "분 전";
+    if (diff < 86400000) return Math.floor(diff / 3600000) + "시간 전";
+    if (diff < 604800000) return Math.floor(diff / 86400000) + "일 전";
+    var d = new Date(t);
+    return d.getFullYear() + "." + String(d.getMonth() + 1).padStart(2, "0") + "." + String(d.getDate()).padStart(2, "0");
+  }
+
+  function renderComments() {
+    if (!cmList) return;
+    while (cmList.firstChild) cmList.removeChild(cmList.firstChild);
+
+    var list = cmLists[currentEp] || [];
+    var base = EPS[currentEp].commentsBase;
+
+    list.forEach(function (c, i) {
+      var li = document.createElement("li");
+      li.className = "cm-item";
+
+      var av = document.createElement("span");
+      av.className = "cm-av";
+      av.textContent = "나";
+      av.setAttribute("aria-hidden", "true");
+
+      var body = document.createElement("div");
+      body.className = "cm-body";
+
+      var meta = document.createElement("div");
+      meta.className = "cm-meta";
+      var who = document.createElement("b");
+      who.textContent = "나";
+      var me = document.createElement("span");
+      me.className = "cm-me";
+      me.textContent = "MY";
+      var when = document.createElement("span");
+      when.textContent = timeText(c.t);
+      meta.appendChild(who);
+      meta.appendChild(me);
+      meta.appendChild(when);
+
+      var text = document.createElement("p");
+      text.className = "cm-text";
+      text.textContent = c.text;
+
+      var del = document.createElement("button");
+      del.type = "button";
+      del.className = "cm-del";
+      del.textContent = "삭제";
+      del.setAttribute("aria-label", "내 댓글 삭제");
+      del.dataset.index = String(i);
+
+      body.appendChild(meta);
+      body.appendChild(text);
+      li.appendChild(av);
+      li.appendChild(body);
+      li.appendChild(del);
+      cmList.appendChild(li);
+    });
+
+    var total = list.length;
+    if (cmCount) cmCount.textContent = fmt(base + total);
+    if (statComments) statComments.textContent = fmt(base + total);
+    if (cmEmpty) cmEmpty.style.display = total ? "none" : "block";
+  }
+
+  if (cmInput) {
+    cmInput.addEventListener("input", function () {
+      if (cmChars) cmChars.textContent = cmInput.value.length + " / 300";
+      if (cmSubmit) cmSubmit.disabled = cmInput.value.trim().length === 0;
+    });
+    if (cmSubmit) cmSubmit.disabled = true;
+    cmInput.placeholder = EPS["1"].placeholder;
+  }
+
+  if (cmForm) {
+    cmForm.addEventListener("submit", function (e) {
+      e.preventDefault();
+      var value = (cmInput && cmInput.value || "").trim();
+      if (!value) return;
+      var list = cmLists[currentEp] || (cmLists[currentEp] = []);
+      list.unshift({ t: Date.now(), text: value.slice(0, 300) });
+      cmLists[currentEp] = list.slice(0, 200);
+      write(EPS[currentEp].keys.comments, JSON.stringify(cmLists[currentEp]));
+      renderComments();
+      if (cmInput) cmInput.value = "";
+      if (cmChars) cmChars.textContent = "0 / 300";
+      if (cmSubmit) cmSubmit.disabled = true;
+    });
+  }
+
+  if (cmList) {
+    cmList.addEventListener("click", function (e) {
+      var btn = e.target.closest ? e.target.closest(".cm-del") : null;
+      if (!btn) return;
+      var idx = parseInt(btn.dataset.index, 10);
+      var list = cmLists[currentEp] || [];
+      if (!isFinite(idx) || idx < 0 || idx >= list.length) return;
+      list.splice(idx, 1);
+      write(EPS[currentEp].keys.comments, JSON.stringify(list));
+      renderComments();
+    });
+  }
+
+  /* refresh relative times every minute */
+  window.setInterval(renderComments, 60000);
+
+  /* ── episode switching ─────────────────────────────── */
+  function setEpisode(ep) {
+    if (!EPS[ep]) ep = "1";
+    currentEp = ep;
+    var d = EPS[ep];
+
+    document.body.setAttribute("data-ep", ep);
+    try { sessionStorage.setItem("wt_life2_ep", ep); } catch (e) {}
+    if (epBadge) epBadge.textContent = d.badge;
+    if (epTitle) epTitle.innerHTML = d.titleHtml;
+    if (epDate) epDate.textContent = d.date;
+    if (epStar) epStar.textContent = d.star;
+    if (epViews) epViews.textContent = "조회 " + d.views;
+    if (pkK) pkK.textContent = d.pickK;
+    if (pkT) pkT.textContent = d.pickTitle;
+
+    for (var v = 0; v < views.length; v++) {
+      views[v].hidden = views[v].id !== "view-" + ep;
+    }
+
+    var items = document.querySelectorAll(".ep-item[data-ep]");
+    for (var i = 0; i < items.length; i++) {
+      var it = items[i];
+      if (it.getAttribute("data-ep") === ep) it.setAttribute("aria-current", "true");
+      else it.removeAttribute("aria-current");
+    }
+
+    var prevEp = String(Number(ep) - 1);
+    if (bbPrev) {
+      var hasPrev = !!EP_NAME[prevEp];
+      bbPrev.hidden = !hasPrev;
+      if (hasPrev) {
+        bbPrev.setAttribute("href", "#ep" + prevEp);
+        bbPrev.setAttribute("aria-label", EP_NAME[prevEp] + "로 이동");
+        if (bbPrevT) bbPrevT.textContent = EP_NAME[prevEp];
+      }
+    }
+    var nextEp = NEXT_EP[ep];
+    if (bbNext) {
+      bbNext.hidden = !nextEp;
+      if (nextEp) {
+        bbNext.setAttribute("href", "#ep" + nextEp);
+        bbNext.setAttribute("aria-label", EP_NAME[nextEp] + " 보기");
+        if (bbNextT) bbNextT.textContent = EP_NAME[nextEp] + " 보기";
+      }
+    }
+    if (bbAsk) bbAsk.hidden = ep !== "10";
+
+    if (cmInput) cmInput.placeholder = d.placeholder;
+    if (cmChars) cmChars.textContent = (cmInput ? cmInput.value.length : 0) + " / 300";
+    if (cmSubmit) cmSubmit.disabled = !cmInput || cmInput.value.trim().length === 0;
+
+    renderLike();
+    renderComments();
+    updateProgress();
+  }
+
+  function epFromHash() {
+    var h = (location.hash || "").replace(/^#/, "");
+    var m = /^ep(\d{1,2})$/.exec(h);
+    return m ? m[1] : null;
+  }
+
+  function goEp(ep) {
+    var target = "#ep" + ep;
+    closeMenu();
+    if (location.hash === target) {
+      setEpisode(ep);
+      window.scrollTo({ top: 0, behavior: "auto" });
+    } else {
+      location.hash = "ep" + ep;
+    }
+  }
+
+  var epItems = document.querySelectorAll(".ep-item[data-ep]");
+  for (var j = 0; j < epItems.length; j++) {
+    (function (btn) {
+      btn.addEventListener("click", function () { goEp(btn.getAttribute("data-ep")); });
+    })(epItems[j]);
+  }
+
+  window.addEventListener("hashchange", function () {
+    var ep = epFromHash();
+    if (!ep) return;
+    setEpisode(ep);
+    window.scrollTo({ top: 0, behavior: "auto" });
+    if (hint) hint.classList.add("gone");
+  });
+
+  function rememberedEp() {
+    var v = "";
+    try { v = sessionStorage.getItem("wt_life2_ep") || ""; } catch (e) {}
+    return EPS[v] ? v : "1";
+  }
+
+  setEpisode(epFromHash() || rememberedEp());
+  updateProgress();
+
+  /* ── comment shortcut ──────────────────────────────── */
+  var bbComment = el("bbComment");
+  if (bbComment && cmInput) {
+    bbComment.addEventListener("click", function () {
+      window.setTimeout(function () { cmInput.focus({ preventScroll: true }); }, 420);
+    });
+  }
+})();
+</script>
+</body>
+</html>
