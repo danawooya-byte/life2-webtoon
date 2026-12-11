@@ -16,7 +16,7 @@
     } catch (e) {}
   })();
 </script>
-<meta name="description" content="인생 2회차: 루저의 역습 — 1화~42화 각 20컷(총 840컷) 4부 완결. 다시 돌아온 스무 살, 이번엔 다르다. 43화부터 5부 순차 연재 예정.">
+<meta name="description" content="인생 2회차: 루저의 역습 — 1화~50화 각 20컷(총 1,000컷) 완결. 다시 돌아온 스무 살, 이번엔 다르다. 2026년 3월 3일, 오지 않았던 아침.">
 <title>인생 2회차: 루저의 역습</title>
 <style>
   /* ── tokens ───────────────────────────────────────────── */
@@ -368,6 +368,11 @@
   .cta:active{transform:translateY(1px)}
   .cta svg{width:18px;height:18px}
   .cta-sub{margin:10px 0 0;font-size:11.5px;color:var(--ink-3);font-weight:600}
+  .end-mark.final{font-size:16px;letter-spacing:.2em;color:var(--ink-2)}
+  .end-mark.final::before,.end-mark.final::after{display:none}
+  button.cta{width:100%;border:0;font-family:inherit;cursor:pointer}
+  .cta.ghost{background:var(--card);color:var(--ink);border:1.5px solid var(--line-strong);box-shadow:none}
+  .next-final{pointer-events:none}
 
   /* ── comments ─────────────────────────────────────────── */
   .comments{padding:30px clamp(16px,4.5vw,26px) 10px;background:var(--paper)}
@@ -562,7 +567,7 @@
         <div class="badges">
           <span class="badge ep" id="epBadge">EP.01</span>
           <span class="badge free">무료</span>
-          <span class="badge ongoing">1~42화 · 840컷 · 4부 완결</span>
+          <span class="badge ongoing">1~50화 · 1,000컷 · 완결</span>
         </div>
         <h1 id="epTitle">다시 돌아온 스무 살,<br>이번엔 다르다</h1>
         <p class="byline">글·그림 <b>홀리쉣</b> · <span id="epDate">2026.12.07</span> 연재</p>
@@ -573,7 +578,7 @@
           <span class="dot" aria-hidden="true"></span>
           <span>댓글 <span id="statComments">1,204</span></span>
           <span class="dot" aria-hidden="true"></span>
-          <span>43화 ~ 50화 · 5부 연재 예정</span>
+          <span>50화 완결 · 총 1,000컷</span>
         </div>
 
         <div class="ep-pick">
@@ -795,11 +800,47 @@
               <span class="t">4부 피날레: 무너진 왕좌<small>2026.12.10 · 20컷 · 25분</small></span>
               <span class="now">읽는 중</span>
             </button>
-            <button class="ep-item" type="button" disabled aria-disabled="true">
+            <button class="ep-item" type="button" data-ep="43">
               <span class="n">43</span>
-              <span class="t">43화 ~ 50화<small>5부 연재 예정</small></span>
+              <span class="t">2024년, 남은 카드<small>2026.12.11 · 20컷 · 25분</small></span>
+              <span class="now">읽는 중</span>
             </button>
-            <p class="note">1~42화는 각 20컷, 840컷으로 4부 완결. 43화부터 50화까지 5부 순차 연재 예정이에요.</p>
+            <button class="ep-item" type="button" data-ep="44">
+              <span class="n">44</span>
+              <span class="t">가족<small>2026.12.11 · 20컷 · 25분</small></span>
+              <span class="now">읽는 중</span>
+            </button>
+            <button class="ep-item" type="button" data-ep="45">
+              <span class="n">45</span>
+              <span class="t">2025년, 후계 구도<small>2026.12.11 · 20컷 · 25분</small></span>
+              <span class="now">읽는 중</span>
+            </button>
+            <button class="ep-item" type="button" data-ep="46">
+              <span class="n">46</span>
+              <span class="t">그날이 다가온다<small>2026.12.11 · 20컷 · 25분</small></span>
+              <span class="now">읽는 중</span>
+            </button>
+            <button class="ep-item" type="button" data-ep="47">
+              <span class="n">47</span>
+              <span class="t">최민규의 마지막 수<small>2026.12.11 · 20컷 · 25분</small></span>
+              <span class="now">읽는 중</span>
+            </button>
+            <button class="ep-item" type="button" data-ep="48">
+              <span class="n">48</span>
+              <span class="t">2026년 3월 1일<small>2026.12.11 · 20컷 · 25분</small></span>
+              <span class="now">읽는 중</span>
+            </button>
+            <button class="ep-item" type="button" data-ep="49">
+              <span class="n">49</span>
+              <span class="t">3월 2일, 그날<small>2026.12.11 · 20컷 · 25분</small></span>
+              <span class="now">읽는 중</span>
+            </button>
+            <button class="ep-item" type="button" data-ep="50">
+              <span class="n">50</span>
+              <span class="t">정상에서 맞이한 아침<small>2026.12.11 · 20컷 · 25분</small></span>
+              <span class="now">읽는 중</span>
+            </button>
+            <p class="note">1~50화 각 20컷, 총 1,000컷으로 완결됐어요. 50화 마지막에 완결 안내가 있어요.</p>
           </div>
         </div>
       </div>
@@ -1089,7 +1130,6 @@
         <span class="is-off">‹ 이전 화</span>
         <span class="is-off">현재 화 · 1화</span>
         <a href="#ep2">2화 보기 ›</a>
-      </nav>
 
       <a class="next" href="#ep2" aria-label="2화 보기">
         <div class="next-in">
@@ -1109,7 +1149,7 @@
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h13M12 5l7 7-7 7"/></svg>
         2화 바로 읽기
       </a>
-      <p class="cta-sub">1~42화 840컷 공개 · 4부 완결</p>
+      <p class="cta-sub">1~50화 1,000컷 공개 · 완결</p>
     </section>
 
   </div>
@@ -1399,7 +1439,6 @@
         <a href="#ep1">‹ 1화 다시 보기</a>
         <span class="is-off">현재 화 · 2화</span>
         <a href="#ep3">3화 보기 ›</a>
-      </nav>
 
       <a class="next" href="#ep3" aria-label="3화 보기">
         <div class="next-in">
@@ -1419,7 +1458,7 @@
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h13M12 5l7 7-7 7"/></svg>
         3화 바로 읽기
       </a>
-      <p class="cta-sub">1~42화 840컷 공개 · 4부 완결</p>
+      <p class="cta-sub">1~50화 1,000컷 공개 · 완결</p>
     </section>
 
   </div>
@@ -1705,7 +1744,6 @@
         <a href="#ep2">‹ 2화 다시 보기</a>
         <span class="is-off">현재 화 · 3화</span>
         <a href="#ep4">4화 보기 ›</a>
-      </nav>
 
       <a class="next" href="#ep4" aria-label="4화 보기">
         <div class="next-in">
@@ -1725,7 +1763,7 @@
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h13M12 5l7 7-7 7"/></svg>
         4화 바로 읽기
       </a>
-      <p class="cta-sub">1~42화 840컷 공개 · 4부 완결</p>
+      <p class="cta-sub">1~50화 1,000컷 공개 · 완결</p>
     </section>
 
   </div>
@@ -2011,7 +2049,6 @@
         <a href="#ep3">‹ 3화 다시 보기</a>
         <span class="is-off">현재 화 · 4화</span>
         <a href="#ep5">5화 보기 ›</a>
-      </nav>
 
       <a class="next" href="#ep5" aria-label="5화 보기">
         <div class="next-in">
@@ -2031,7 +2068,7 @@
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h13M12 5l7 7-7 7"/></svg>
         5화 바로 읽기
       </a>
-      <p class="cta-sub">1~42화 840컷 공개 · 4부 완결</p>
+      <p class="cta-sub">1~50화 1,000컷 공개 · 완결</p>
     </section>
 
   </div>
@@ -2317,7 +2354,6 @@
         <a href="#ep4">‹ 4화 다시 보기</a>
         <span class="is-off">현재 화 · 5화</span>
         <a href="#ep6">6화 보기 ›</a>
-      </nav>
 
       <a class="next" href="#ep6" aria-label="6화 보기">
         <div class="next-in">
@@ -2337,7 +2373,7 @@
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h13M12 5l7 7-7 7"/></svg>
         6화 바로 읽기
       </a>
-      <p class="cta-sub">1~42화 840컷 공개 · 4부 완결</p>
+      <p class="cta-sub">1~50화 1,000컷 공개 · 완결</p>
     </section>
 
   </div>
@@ -2624,7 +2660,6 @@
         <a href="#ep5">‹ 5화 다시 보기</a>
         <span class="is-off">현재 화 · 6화</span>
         <a href="#ep7">7화 보기 ›</a>
-      </nav>
 
       <a class="next" href="#ep7" aria-label="7화 보기">
         <div class="next-in">
@@ -2644,7 +2679,7 @@
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h13M12 5l7 7-7 7"/></svg>
         7화 바로 읽기
       </a>
-      <p class="cta-sub">1~42화 840컷 공개 · 4부 완결</p>
+      <p class="cta-sub">1~50화 1,000컷 공개 · 완결</p>
     </section>
 
   </div>
@@ -2928,7 +2963,6 @@
         <a href="#ep6">‹ 6화 다시 보기</a>
         <span class="is-off">현재 화 · 7화</span>
         <a href="#ep8">8화 보기 ›</a>
-      </nav>
 
       <a class="next" href="#ep8" aria-label="8화 보기">
         <div class="next-in">
@@ -2948,7 +2982,7 @@
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h13M12 5l7 7-7 7"/></svg>
         8화 바로 읽기
       </a>
-      <p class="cta-sub">1~42화 840컷 공개 · 4부 완결</p>
+      <p class="cta-sub">1~50화 1,000컷 공개 · 완결</p>
     </section>
 
   </div>
@@ -3234,7 +3268,6 @@
         <a href="#ep7">‹ 7화 다시 보기</a>
         <span class="is-off">현재 화 · 8화</span>
         <a href="#ep9">9화 보기 ›</a>
-      </nav>
 
       <a class="next" href="#ep9" aria-label="9화 보기">
         <div class="next-in">
@@ -3254,7 +3287,7 @@
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h13M12 5l7 7-7 7"/></svg>
         9화 바로 읽기
       </a>
-      <p class="cta-sub">1~42화 840컷 공개 · 4부 완결</p>
+      <p class="cta-sub">1~50화 1,000컷 공개 · 완결</p>
     </section>
 
   </div>
@@ -3540,7 +3573,6 @@
         <a href="#ep8">‹ 8화 다시 보기</a>
         <span class="is-off">현재 화 · 9화</span>
         <a href="#ep10">10화 보기 ›</a>
-      </nav>
 
       <a class="next" href="#ep10" aria-label="10화 보기">
         <div class="next-in">
@@ -3560,7 +3592,7 @@
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h13M12 5l7 7-7 7"/></svg>
         10화 바로 읽기
       </a>
-      <p class="cta-sub">1~42화 840컷 공개 · 4부 완결</p>
+      <p class="cta-sub">1~50화 1,000컷 공개 · 완결</p>
     </section>
 
   </div>
@@ -3851,7 +3883,6 @@
         <a href="#ep9">‹ 9화 다시 보기</a>
         <span class="is-off">현재 화 · 10화</span>
         <a href="#ep11">11화 보기 ›</a>
-      </nav>
 
       <a class="next" href="#ep11" aria-label="11화 보기">
         <div class="next-in">
@@ -3871,7 +3902,7 @@
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h13M12 5l7 7-7 7"/></svg>
         11화 바로 읽기
       </a>
-      <p class="cta-sub">1~42화 840컷 공개 · 4부 완결</p>
+      <p class="cta-sub">1~50화 1,000컷 공개 · 완결</p>
     </section>
 
   </div>
@@ -4162,7 +4193,6 @@
         <a href="#ep10">‹ 10화 다시 보기</a>
         <span class="is-off">현재 화 · 11화</span>
         <a href="#ep12">12화 보기 ›</a>
-      </nav>
 
       <a class="next" href="#ep12" aria-label="12화 보기">
         <div class="next-in">
@@ -4182,7 +4212,7 @@
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h13M12 5l7 7-7 7"/></svg>
         12화 바로 읽기
       </a>
-      <p class="cta-sub">1~42화 840컷 공개 · 4부 완결</p>
+      <p class="cta-sub">1~50화 1,000컷 공개 · 완결</p>
     </section>
 
   </div>
@@ -4466,7 +4496,6 @@
         <a href="#ep11">‹ 11화 다시 보기</a>
         <span class="is-off">현재 화 · 12화</span>
         <a href="#ep13">13화 보기 ›</a>
-      </nav>
 
       <a class="next" href="#ep13" aria-label="13화 보기">
         <div class="next-in">
@@ -4486,7 +4515,7 @@
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h13M12 5l7 7-7 7"/></svg>
         13화 바로 읽기
       </a>
-      <p class="cta-sub">1~42화 840컷 공개 · 4부 완결</p>
+      <p class="cta-sub">1~50화 1,000컷 공개 · 완결</p>
     </section>
 
   </div>
@@ -4774,7 +4803,6 @@
         <a href="#ep12">‹ 12화 다시 보기</a>
         <span class="is-off">현재 화 · 13화</span>
         <a href="#ep14">14화 보기 ›</a>
-      </nav>
 
       <a class="next" href="#ep14" aria-label="14화 보기">
         <div class="next-in">
@@ -4794,7 +4822,7 @@
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h13M12 5l7 7-7 7"/></svg>
         14화 바로 읽기
       </a>
-      <p class="cta-sub">1~42화 840컷 공개 · 4부 완결</p>
+      <p class="cta-sub">1~50화 1,000컷 공개 · 완결</p>
     </section>
 
   </div>
@@ -5082,7 +5110,6 @@
         <a href="#ep13">‹ 13화 다시 보기</a>
         <span class="is-off">현재 화 · 14화</span>
         <a href="#ep15">15화 보기 ›</a>
-      </nav>
 
       <a class="next" href="#ep15" aria-label="15화 보기">
         <div class="next-in">
@@ -5102,7 +5129,7 @@
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h13M12 5l7 7-7 7"/></svg>
         15화 바로 읽기
       </a>
-      <p class="cta-sub">1~42화 840컷 공개 · 4부 완결</p>
+      <p class="cta-sub">1~50화 1,000컷 공개 · 완결</p>
     </section>
 
   </div>
@@ -5387,7 +5414,6 @@
         <a href="#ep14">‹ 14화 다시 보기</a>
         <span class="is-off">현재 화 · 15화</span>
         <a href="#ep16">16화 보기 ›</a>
-      </nav>
 
       <a class="next" href="#ep16" aria-label="16화 보기">
         <div class="next-in">
@@ -5407,7 +5433,7 @@
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h13M12 5l7 7-7 7"/></svg>
         16화 바로 읽기
       </a>
-      <p class="cta-sub">1~42화 840컷 공개 · 4부 완결</p>
+      <p class="cta-sub">1~50화 1,000컷 공개 · 완결</p>
     </section>
 
   </div>
@@ -5693,7 +5719,6 @@
         <a href="#ep15">‹ 15화 다시 보기</a>
         <span class="is-off">현재 화 · 16화</span>
         <a href="#ep17">17화 보기 ›</a>
-      </nav>
 
       <a class="next" href="#ep17" aria-label="17화 보기">
         <div class="next-in">
@@ -5713,7 +5738,7 @@
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h13M12 5l7 7-7 7"/></svg>
         17화 바로 읽기
       </a>
-      <p class="cta-sub">1~42화 840컷 공개 · 4부 완결</p>
+      <p class="cta-sub">1~50화 1,000컷 공개 · 완결</p>
     </section>
 
   </div>
@@ -5998,7 +6023,6 @@
         <a href="#ep16">‹ 16화 다시 보기</a>
         <span class="is-off">현재 화 · 17화</span>
         <a href="#ep18">18화 보기 ›</a>
-      </nav>
 
       <a class="next" href="#ep18" aria-label="18화 보기">
         <div class="next-in">
@@ -6018,7 +6042,7 @@
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h13M12 5l7 7-7 7"/></svg>
         18화 바로 읽기
       </a>
-      <p class="cta-sub">1~42화 840컷 공개 · 4부 완결</p>
+      <p class="cta-sub">1~50화 1,000컷 공개 · 완결</p>
     </section>
 
   </div>
@@ -6303,7 +6327,6 @@
         <a href="#ep17">‹ 17화 다시 보기</a>
         <span class="is-off">현재 화 · 18화</span>
         <a href="#ep19">19화 보기 ›</a>
-      </nav>
 
       <a class="next" href="#ep19" aria-label="19화 보기">
         <div class="next-in">
@@ -6323,7 +6346,7 @@
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h13M12 5l7 7-7 7"/></svg>
         19화 바로 읽기
       </a>
-      <p class="cta-sub">1~42화 840컷 공개 · 4부 완결</p>
+      <p class="cta-sub">1~50화 1,000컷 공개 · 완결</p>
     </section>
 
   </div>
@@ -6609,7 +6632,6 @@
         <a href="#ep18">‹ 18화 다시 보기</a>
         <span class="is-off">현재 화 · 19화</span>
         <a href="#ep20">20화 보기 ›</a>
-      </nav>
 
       <a class="next" href="#ep20" aria-label="20화 보기">
         <div class="next-in">
@@ -6629,7 +6651,7 @@
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h13M12 5l7 7-7 7"/></svg>
         20화 바로 읽기
       </a>
-      <p class="cta-sub">1~42화 840컷 공개 · 4부 완결</p>
+      <p class="cta-sub">1~50화 1,000컷 공개 · 완결</p>
     </section>
 
   </div>
@@ -6921,7 +6943,6 @@
         <a href="#ep19">‹ 19화 다시 보기</a>
         <span class="is-off">현재 화 · 20화</span>
         <a href="#ep21">21화 보기 ›</a>
-      </nav>
 
       <a class="next" href="#ep21" aria-label="21화 보기">
         <div class="next-in">
@@ -6941,7 +6962,7 @@
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h13M12 5l7 7-7 7"/></svg>
         21화 바로 읽기
       </a>
-      <p class="cta-sub">1~42화 840컷 공개 · 4부 완결</p>
+      <p class="cta-sub">1~50화 1,000컷 공개 · 완결</p>
     </section>
 
   </div>
@@ -7218,7 +7239,6 @@
         <a href="#ep20">‹ 20화 다시 보기</a>
         <span class="is-off">현재 화 · 21화</span>
         <a href="#ep22">22화 보기 ›</a>
-      </nav>
 
       <a class="next" href="#ep22" aria-label="22화 보기">
         <div class="next-in">
@@ -7238,7 +7258,7 @@
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h13M12 5l7 7-7 7"/></svg>
         22화 바로 읽기
       </a>
-      <p class="cta-sub">1~42화 840컷 공개 · 4부 완결</p>
+      <p class="cta-sub">1~50화 1,000컷 공개 · 완결</p>
     </section>
 
   </div>
@@ -7523,7 +7543,6 @@
         <a href="#ep21">‹ 21화 다시 보기</a>
         <span class="is-off">현재 화 · 22화</span>
         <a href="#ep23">23화 보기 ›</a>
-      </nav>
 
       <a class="next" href="#ep23" aria-label="23화 보기">
         <div class="next-in">
@@ -7543,7 +7562,7 @@
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h13M12 5l7 7-7 7"/></svg>
         23화 바로 읽기
       </a>
-      <p class="cta-sub">1~42화 840컷 공개 · 4부 완결</p>
+      <p class="cta-sub">1~50화 1,000컷 공개 · 완결</p>
     </section>
 
   </div>
@@ -7822,7 +7841,6 @@
         <a href="#ep22">‹ 22화 다시 보기</a>
         <span class="is-off">현재 화 · 23화</span>
         <a href="#ep24">24화 보기 ›</a>
-      </nav>
 
       <a class="next" href="#ep24" aria-label="24화 보기">
         <div class="next-in">
@@ -7842,7 +7860,7 @@
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h13M12 5l7 7-7 7"/></svg>
         24화 바로 읽기
       </a>
-      <p class="cta-sub">1~42화 840컷 공개 · 4부 완결</p>
+      <p class="cta-sub">1~50화 1,000컷 공개 · 완결</p>
     </section>
 
   </div>
@@ -8121,7 +8139,6 @@
         <a href="#ep23">‹ 23화 다시 보기</a>
         <span class="is-off">현재 화 · 24화</span>
         <a href="#ep25">25화 보기 ›</a>
-      </nav>
 
       <a class="next" href="#ep25" aria-label="25화 보기">
         <div class="next-in">
@@ -8141,7 +8158,7 @@
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h13M12 5l7 7-7 7"/></svg>
         25화 바로 읽기
       </a>
-      <p class="cta-sub">1~42화 840컷 공개 · 4부 완결</p>
+      <p class="cta-sub">1~50화 1,000컷 공개 · 완결</p>
     </section>
 
   </div>
@@ -8416,7 +8433,6 @@
         <a href="#ep24">‹ 24화 다시 보기</a>
         <span class="is-off">현재 화 · 25화</span>
         <a href="#ep26">26화 보기 ›</a>
-      </nav>
 
       <a class="next" href="#ep26" aria-label="26화 보기">
         <div class="next-in">
@@ -8436,7 +8452,7 @@
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h13M12 5l7 7-7 7"/></svg>
         26화 바로 읽기
       </a>
-      <p class="cta-sub">1~42화 840컷 공개 · 4부 완결</p>
+      <p class="cta-sub">1~50화 1,000컷 공개 · 완결</p>
     </section>
 
   </div>
@@ -8690,7 +8706,6 @@
         <a href="#ep25">‹ 25화 다시 보기</a>
         <span class="is-off">현재 화 · 26화</span>
         <a href="#ep27">27화 보기 ›</a>
-      </nav>
 
       <a class="next" href="#ep27" aria-label="27화 보기">
         <div class="next-in">
@@ -8710,7 +8725,7 @@
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h13M12 5l7 7-7 7"/></svg>
         27화 바로 읽기
       </a>
-      <p class="cta-sub">1~42화 840컷 공개 · 4부 완결</p>
+      <p class="cta-sub">1~50화 1,000컷 공개 · 완결</p>
     </section>
 
   </div>
@@ -8957,7 +8972,6 @@
         <a href="#ep26">‹ 26화 다시 보기</a>
         <span class="is-off">현재 화 · 27화</span>
         <a href="#ep28">28화 보기 ›</a>
-      </nav>
 
       <a class="next" href="#ep28" aria-label="28화 보기">
         <div class="next-in">
@@ -8977,7 +8991,7 @@
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h13M12 5l7 7-7 7"/></svg>
         28화 바로 읽기
       </a>
-      <p class="cta-sub">1~42화 840컷 공개 · 4부 완결</p>
+      <p class="cta-sub">1~50화 1,000컷 공개 · 완결</p>
     </section>
 
   </div>
@@ -9239,7 +9253,6 @@
         <a href="#ep27">‹ 27화 다시 보기</a>
         <span class="is-off">현재 화 · 28화</span>
         <a href="#ep29">29화 보기 ›</a>
-      </nav>
 
       <a class="next" href="#ep29" aria-label="29화 보기">
         <div class="next-in">
@@ -9259,7 +9272,7 @@
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h13M12 5l7 7-7 7"/></svg>
         29화 바로 읽기
       </a>
-      <p class="cta-sub">1~42화 840컷 공개 · 4부 완결</p>
+      <p class="cta-sub">1~50화 1,000컷 공개 · 완결</p>
     </section>
 
   </div>
@@ -9509,7 +9522,6 @@
         <a href="#ep28">‹ 28화 다시 보기</a>
         <span class="is-off">현재 화 · 29화</span>
         <a href="#ep30">30화 보기 ›</a>
-      </nav>
 
       <a class="next" href="#ep30" aria-label="30화 보기">
         <div class="next-in">
@@ -9529,7 +9541,7 @@
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h13M12 5l7 7-7 7"/></svg>
         30화 바로 읽기
       </a>
-      <p class="cta-sub">1~42화 840컷 공개 · 4부 완결</p>
+      <p class="cta-sub">1~50화 1,000컷 공개 · 완결</p>
     </section>
 
   </div>
@@ -9792,7 +9804,6 @@
         <a href="#ep29">‹ 29화 다시 보기</a>
         <span class="is-off">현재 화 · 30화</span>
         <a href="#ep31">31화 보기 ›</a>
-      </nav>
 
       <a class="next" href="#ep31" aria-label="31화 보기">
         <div class="next-in">
@@ -9812,7 +9823,7 @@
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h13M12 5l7 7-7 7"/></svg>
         31화 바로 읽기
       </a>
-      <p class="cta-sub">1~42화 840컷 공개 · 4부 완결</p>
+      <p class="cta-sub">1~50화 1,000컷 공개 · 완결</p>
     </section>
 
   </div>
@@ -10077,7 +10088,6 @@
         <a href="#ep30">‹ 30화 다시 보기</a>
         <span class="is-off">현재 화 · 31화</span>
         <a href="#ep32">32화 보기 ›</a>
-      </nav>
 
       <a class="next" href="#ep32" aria-label="32화 보기">
         <div class="next-in">
@@ -10097,7 +10107,7 @@
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h13M12 5l7 7-7 7"/></svg>
         32화 바로 읽기
       </a>
-      <p class="cta-sub">1~42화 840컷 공개 · 4부 완결</p>
+      <p class="cta-sub">1~50화 1,000컷 공개 · 완결</p>
     </section>
 
   </div>
@@ -10351,7 +10361,6 @@
         <a href="#ep31">‹ 31화 다시 보기</a>
         <span class="is-off">현재 화 · 32화</span>
         <a href="#ep33">33화 보기 ›</a>
-      </nav>
 
       <a class="next" href="#ep33" aria-label="33화 보기">
         <div class="next-in">
@@ -10371,7 +10380,7 @@
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h13M12 5l7 7-7 7"/></svg>
         33화 바로 읽기
       </a>
-      <p class="cta-sub">1~42화 840컷 공개 · 4부 완결</p>
+      <p class="cta-sub">1~50화 1,000컷 공개 · 완결</p>
     </section>
 
   </div>
@@ -10630,7 +10639,6 @@
         <a href="#ep32">‹ 32화 다시 보기</a>
         <span class="is-off">현재 화 · 33화</span>
         <a href="#ep34">34화 보기 ›</a>
-      </nav>
 
       <a class="next" href="#ep34" aria-label="34화 보기">
         <div class="next-in">
@@ -10650,7 +10658,7 @@
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h13M12 5l7 7-7 7"/></svg>
         34화 바로 읽기
       </a>
-      <p class="cta-sub">1~42화 840컷 공개 · 4부 완결</p>
+      <p class="cta-sub">1~50화 1,000컷 공개 · 완결</p>
     </section>
 
   </div>
@@ -10904,7 +10912,6 @@
         <a href="#ep33">‹ 33화 다시 보기</a>
         <span class="is-off">현재 화 · 34화</span>
         <a href="#ep35">35화 보기 ›</a>
-      </nav>
 
       <a class="next" href="#ep35" aria-label="35화 보기">
         <div class="next-in">
@@ -10924,7 +10931,7 @@
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h13M12 5l7 7-7 7"/></svg>
         35화 바로 읽기
       </a>
-      <p class="cta-sub">1~42화 840컷 공개 · 4부 완결</p>
+      <p class="cta-sub">1~50화 1,000컷 공개 · 완결</p>
     </section>
 
   </div>
@@ -11201,7 +11208,6 @@
         <a href="#ep34">‹ 34화 다시 보기</a>
         <span class="is-off">현재 화 · 35화</span>
         <a href="#ep36">36화 보기 ›</a>
-      </nav>
 
       <a class="next" href="#ep36" aria-label="36화 보기">
         <div class="next-in">
@@ -11221,7 +11227,7 @@
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h13M12 5l7 7-7 7"/></svg>
         36화 바로 읽기
       </a>
-      <p class="cta-sub">1~42화 840컷 공개 · 4부 완결</p>
+      <p class="cta-sub">1~50화 1,000컷 공개 · 완결</p>
     </section>
 
   </div>
@@ -11512,7 +11518,6 @@
         <a href="#ep35">‹ 35화 다시 보기</a>
         <span class="is-off">현재 화 · 36화</span>
         <a href="#ep37">37화 보기 ›</a>
-      </nav>
 
       <a class="next" href="#ep37" aria-label="37화 보기">
         <div class="next-in">
@@ -11532,7 +11537,7 @@
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h13M12 5l7 7-7 7"/></svg>
         37화 바로 읽기
       </a>
-      <p class="cta-sub">1~42화 840컷 공개 · 4부 완결</p>
+      <p class="cta-sub">1~50화 1,000컷 공개 · 완결</p>
     </section>
 
   </div>
@@ -11799,7 +11804,6 @@
         <a href="#ep36">‹ 36화 다시 보기</a>
         <span class="is-off">현재 화 · 37화</span>
         <a href="#ep38">38화 보기 ›</a>
-      </nav>
 
       <a class="next" href="#ep38" aria-label="38화 보기">
         <div class="next-in">
@@ -11819,7 +11823,7 @@
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h13M12 5l7 7-7 7"/></svg>
         38화 바로 읽기
       </a>
-      <p class="cta-sub">1~42화 840컷 공개 · 4부 완결</p>
+      <p class="cta-sub">1~50화 1,000컷 공개 · 완결</p>
     </section>
 
   </div>
@@ -12102,7 +12106,6 @@
         <a href="#ep37">‹ 37화 다시 보기</a>
         <span class="is-off">현재 화 · 38화</span>
         <a href="#ep39">39화 보기 ›</a>
-      </nav>
 
       <a class="next" href="#ep39" aria-label="39화 보기">
         <div class="next-in">
@@ -12122,7 +12125,7 @@
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h13M12 5l7 7-7 7"/></svg>
         39화 바로 읽기
       </a>
-      <p class="cta-sub">1~42화 840컷 공개 · 4부 완결</p>
+      <p class="cta-sub">1~50화 1,000컷 공개 · 완결</p>
     </section>
 
   </div>
@@ -12396,7 +12399,6 @@
         <a href="#ep38">‹ 38화 다시 보기</a>
         <span class="is-off">현재 화 · 39화</span>
         <a href="#ep40">40화 보기 ›</a>
-      </nav>
 
       <a class="next" href="#ep40" aria-label="40화 보기">
         <div class="next-in">
@@ -12416,7 +12418,7 @@
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h13M12 5l7 7-7 7"/></svg>
         40화 바로 읽기
       </a>
-      <p class="cta-sub">1~42화 840컷 공개 · 4부 완결</p>
+      <p class="cta-sub">1~50화 1,000컷 공개 · 완결</p>
     </section>
 
   </div>
@@ -12680,7 +12682,6 @@
         <a href="#ep39">‹ 39화 다시 보기</a>
         <span class="is-off">현재 화 · 40화</span>
         <a href="#ep41">41화 보기 ›</a>
-      </nav>
 
       <a class="next" href="#ep41" aria-label="41화 보기">
         <div class="next-in">
@@ -12700,7 +12701,7 @@
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h13M12 5l7 7-7 7"/></svg>
         41화 바로 읽기
       </a>
-      <p class="cta-sub">1~42화 840컷 공개 · 4부 완결</p>
+      <p class="cta-sub">1~50화 1,000컷 공개 · 완결</p>
     </section>
 
   </div>
@@ -12986,7 +12987,6 @@
         <a href="#ep40">‹ 40화 다시 보기</a>
         <span class="is-off">현재 화 · 41화</span>
         <a href="#ep42">42화 보기 ›</a>
-      </nav>
 
       <a class="next" href="#ep42" aria-label="42화 보기">
         <div class="next-in">
@@ -13006,7 +13006,7 @@
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h13M12 5l7 7-7 7"/></svg>
         42화 바로 읽기
       </a>
-      <p class="cta-sub">1~42화 840컷 공개 · 4부 완결</p>
+      <p class="cta-sub">1~50화 1,000컷 공개 · 완결</p>
     </section>
 
   </div>
@@ -13273,25 +13273,2452 @@
       <nav class="ep-nav" aria-label="회차 이동">
         <a href="#ep41">‹ 41화 다시 보기</a>
         <span class="is-off">현재 화 · 42화</span>
-        <span class="is-off">43화 준비 중</span>
-      </nav>
+        <a href="#ep43">43화 보기 ›</a>
 
-      <div class="next">
+      <a class="next" href="#ep43" aria-label="43화 보기">
+        <div class="next-in">
+          <img class="next-thumb" src="ep43-cut01.jpg" alt="" width="48" height="62">
+          <div class="next-t">
+            <span class="next-k">43화 · 20컷</span>
+            <h3>2024년, 남은 카드</h3>
+            <p>2023년 12월 28일.지명수배 스물닷새째, 최민규의 이름은 국경 밖에서 멈췄다.</p>
+          </div>
+          <span class="next-go" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg>
+          </span>
+        </div>
+      </a>
+
+      <a class="cta" href="#ep43">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h13M12 5l7 7-7 7"/></svg>
+        43화 바로 읽기
+      </a>
+      <p class="cta-sub">1~50화 1,000컷 공개 · 완결</p>
+    </section>
+
+  </div>
+
+  <!-- ═══════════ 43화 (20컷) ═══════════ -->
+  <div class="ep-view" id="view-43" hidden>
+
+    <div class="reader" id="reader-43">
+
+      <!-- CUT 1 -->
+      <figure class="panel">
+        <div class="art">
+          <img src="ep43-cut01.jpg" width="1086" height="1448" fetchpriority="high"
+               alt="2023년 12월 말 밤의 회의실. 높은 창밖으로 도시 불빛이 흐르고, 긴 탁자 위에 서류 뭉치와 노트북이 펼쳐져 있다. 턱선까지 오는 갈색 단발에 둥근 금속테 안경, 짙은 회색 재킷 차림의 여성이 창가에 서서 청년 쪽을 돌아본다. 짧은 흑발에 짙은 눈썹, 네이비 정장의 청년이 탁자 끝에 앉아 있다. 벽면 대형 화면은 흰색으로 비어 있고, 형광등은 절반만 켜져 있다.">
+          <figcaption class="narration"><b>2023년 12월 28일.</b><br>지명수배 스물닷새째, 최민규의 이름은 국경 밖에서 멈췄다.</figcaption>
+        </div>
+        <div class="say">
+          <p class="bubble right">공항이랑 항만, 계좌까지 다 걸었는데요.</p>
+          <p class="bubble left">걸린 사람은, 도망을 안 쳐. 미리 빠져나가 있으니까.</p>
+        </div>
+      </figure>
+
+      <!-- CUT 2 -->
+      <figure class="panel">
+        <div class="art">
+          <img src="ep43-cut02.jpg" width="1086" height="1448" loading="lazy"
+               alt="2024년 1월 낮의 사무실. 창가에 네이비 정장의 청년이 서서 밖을 보고, 갈색 단발의 여성이 서류 뭉치를 양손에 들고 그쪽으로 걸어온다. 탁자 위에는 스테이플러와 노트가 놓여 있고, 벽의 화이트보드는 흰색으로 비어 있다. 흐린 겨울 오후 빛이 길게 들어오고, 사무실은 조용하다.">
+          <figcaption class="narration"><b>2024년 1월.</b><br>수사는 한 달째 같은 문장을 반복했다. ‘소재 불명’.</figcaption>
+        </div>
+        <div class="say">
+          <p class="bubble right">해외 계좌 스물세 개, 전부 잔고가 0이에요.</p>
+          <p class="bubble left">돈이 사라진 게 아니야. 옮겨 간 거지.</p>
+        </div>
+      </figure>
+
+      <!-- CUT 3 -->
+      <figure class="panel">
+        <div class="art">
+          <img src="ep43-cut03.jpg" width="1086" height="1448" loading="lazy"
+               alt="밤의 사무실, 책상 위 모니터 두 대. 갈색 단발의 여성이 마우스를 쥐고 화면을 가리키고, 네이비 정장의 청년이 그 옆에 서서 화면을 본다. 두 화면은 전부 흰색으로 비어 있고, 책상에는 커피잔과 케이블이 엉킨 채 놓여 있다. 뒤쪽 사무실은 어둡고 스탠드 불빛만 남아 있다.">
+          <figcaption class="narration">그가 남긴 건, 현금이 아니었다.</figcaption>
+        </div>
+        <div class="say">
+          <p class="bubble right">선배, 이거 보세요. 작년 11월에 해외 서버를 하나 임대했어요.</p>
+          <p class="bubble left">한 사람이 쓰기엔, 너무 큰 서버다.</p>
+        </div>
+      </figure>
+
+      <!-- CUT 4 -->
+      <figure class="panel">
+        <div class="art">
+          <img src="ep43-cut04.jpg" width="1086" height="1448" loading="lazy"
+               alt="책상 위 클로즈업. 서류 여러 장이 겹쳐 있고 그 위에 만년필과 접힌 종이가 놓여 있다. 종이의 칸과 글자는 전부 흐릿한 회색 덩어리로 뭉개져 읽히지 않는다. 남자의 손가락 하나가 서류의 한 줄을 짚고 있고, 손등에 힘줄이 서 있다. 스탠드 빛이 종이를 비스듬히 가른다.">
+          <figcaption class="narration">계약 명의자는, 2019년에 죽은 사람이었다.</figcaption>
+        </div>
+        <div class="say">
+          <p class="bubble right">주소는 비어 있는 사무실이구요.</p>
+          <p class="bubble left">이번에도, 이름은 안 쓴 거지.</p>
+        </div>
+      </figure>
+
+      <!-- CUT 5 -->
+      <figure class="panel">
+        <div class="art">
+          <img src="ep43-cut05.jpg" width="1086" height="1448" loading="lazy"
+               alt="밤의 사무실 창가. 네이비 정장의 청년이 유리창에 가까이 서서 도시 불빛을 내려다보고, 유리에 그의 얼굴이 흐릿하게 비친다. 짧은 흑발과 짧은 앞머리, 짙은 눈썹, 담담한 눈. 창틀 아래 복도 불빛이 발치까지 이어지고, 방 안은 어둡다. 창밖 도시는 멀고 조용하다.">
+          <figcaption class="narration">1회차의 그날, 나는 고시원 3평에서 죽었다.<br>세상은, 아무 일도 없었다.</figcaption>
+        </div>
+        <div class="say">
+          <p class="bubble right">선배, 요즘 자꾸 2026년 3월 2일 얘기하잖아요.</p>
+          <p class="bubble left">그날은, 내가 제일 잘 아는 날이야.</p>
+        </div>
+      </figure>
+
+      <!-- CUT 6 -->
+      <figure class="panel">
+        <div class="art">
+          <img src="ep43-cut06.jpg" width="1086" height="1448" loading="lazy"
+               alt="3월의 회의실. 긴 테이블에 네이비 정장의 청년과 보안 담당자 세 명이 앉아 있고, 갈색 단발에 둥근 안경을 쓴 여성이 벽면 앞에 서서 손으로 세 단계를 짚어 설명한다. 벽의 대형 판은 흰색으로 비어 있고, 탁자 위에는 노트북과 서류가 놓여 있다. 창밖은 흐린 봄 오후, 방 안은 밝고 긴장되어 있다.">
+          <figcaption class="narration"><b>3월.</b><br>한도윤이 보안팀을 만들었다. 이름은 ‘3중 방어’.</figcaption>
+        </div>
+        <div class="say">
+          <p class="bubble right">바깥 경계, 안쪽 격리, 마지막은 사람입니다.</p>
+          <p class="bubble left">마지막은, 내가 서지.</p>
+        </div>
+      </figure>
+
+      <!-- CUT 7 -->
+      <figure class="panel">
+        <div class="art">
+          <img src="ep43-cut07.jpg" width="1086" height="1448" loading="lazy"
+               alt="데이터센터 복도. 양옆으로 검은 서버 랙이 끝없이 늘어서고 바닥에는 정연한 케이블 트레이가 이어진다. 갈색 단발의 여성과 검은 폴로 셔츠를 입은 보안 담당자가 랙 앞에 서서 흰색 화면을 들여다본다. 푸른 표시등이 랙마다 일정하게 켜지고, 복도 끝은 흐릿하다. 차갑고 서늘한 공기.">
+          <figcaption class="narration">1차는 경계였다. 모든 접속은 이름을 남긴다.</figcaption>
+        </div>
+        <div class="say">
+          <p class="bubble right">하루 사십만 건입니다. 전부 기록해요.</p>
+          <p class="bubble left">기록은 세 곳에 나눠 둬. 한 곳이 지워져도 남게.</p>
+        </div>
+      </figure>
+
+      <!-- CUT 8 -->
+      <figure class="panel">
+        <div class="art">
+          <img src="ep43-cut08.jpg" width="1086" height="1448" loading="lazy"
+               alt="장비실 클로즈업. 두 개의 서버 랙이 등지고 서 있고 그 사이 공간에는 케이블이 완전히 뽑혀 바닥에 정리되어 있다. 한쪽 랙에는 봉인 표시가 붙어 있고 표면의 라벨은 전부 흰색으로 비어 있다. 남자의 손이 뽑힌 케이블 끝을 집어 올리고, 다른 손은 랙 문 손잡이에 얹혀 있다. 형광등 아래 금속의 차가운 광택.">
+          <figcaption class="narration">2차는 격리였다. 뚫려도, 옆으로는 못 간다.</figcaption>
+        </div>
+        <div class="say">
+          <p class="bubble right">결제망이랑 데이터망은 물리적으로 갈라 놨어요.</p>
+          <p class="bubble left">그 사이를 오가는 사람은, 누구야.</p>
+        </div>
+      </figure>
+
+      <!-- CUT 9 -->
+      <figure class="panel">
+        <div class="art">
+          <img src="ep43-cut09.jpg" width="1086" height="1448" loading="lazy"
+               alt="사무실 책상 클로즈업. 두꺼운 종이 장부가 펼쳐져 있고 페이지에는 흐릿한 회색 줄만 남아 글자가 없다. 남자의 손이 만년필로 한 줄을 채우고 있고, 옆에는 손으로 쓴 대장이 여러 권 쌓여 있다. 장부 모서리가 닳아 있고, 스탠드 빛이 종이 결을 비춘다. 낡고 묵직한 종이의 질감.">
+          <figcaption class="narration">3차는 종이였다. 시스템이 다 죽어도 남는 건, 손으로 쓴 대장 하나뿐이다.</figcaption>
+          <span class="sfx soft" aria-hidden="true">사각</span>
+        </div>
+        <div class="say">
+          <p class="bubble right">요즘 시대에 종이 대장이요, 선배?</p>
+          <p class="bubble left">시스템이 죽는 날엔, 종이가 제일 빠르거든.</p>
+        </div>
+      </figure>
+
+      <!-- CUT 10 -->
+      <figure class="panel">
+        <div class="art">
+          <img src="ep43-cut10.jpg" width="1086" height="1448" loading="lazy"
+               alt="7월 새벽의 사무실. 여러 대의 모니터가 흰 화면을 띄우고 한쪽 벽의 경고등이 붉게 번진다. 네이비 정장의 청년이 문을 열고 들어서고, 갈색 단발의 여성이 자리에서 일어나 화면을 가리킨다. 책상 위에는 식은 커피와 메모지가 흩어져 있고, 창밖은 아직 어두운 남색이다. 붉은 빛과 흰 화면 빛만 남은 방.">
+          <figcaption class="narration"><b>7월 9일, 새벽 3시 12분.</b><br>1차 방어선에, 첫 손이 닿았다.</figcaption>
+          <span class="sfx heavy" aria-hidden="true">위잉</span>
+        </div>
+        <div class="say">
+          <p class="bubble right">외부 접속 4,800건. 전부 같은 곳에서 왔어요.</p>
+          <p class="bubble left">막아. 대신, 어디서 왔는지는 놓치지 마.</p>
+        </div>
+      </figure>
+
+      <!-- CUT 11 -->
+      <figure class="panel">
+        <div class="art">
+          <img src="ep43-cut11.jpg" width="1086" height="1448" loading="lazy"
+               alt="모니터 앞 여성의 얼굴 클로즈업. 갈색 단발이 어깨에 닿고 둥근 금속테 안경 렌즈에 흰 화면 빛이 길게 반사된다. 입술은 다물려 있고 눈은 화면을 놓지 않는다. 짙은 회색 재킷 깃이 프레임 아래에 걸리고, 뒤로는 흐릿한 사무실과 어두운 창. 긴장으로 굳은 옆얼굴.">
+          <figcaption class="narration">여섯 시간 뒤, 접속은 스스로 멈췄다.</figcaption>
+        </div>
+        <div class="say">
+          <p class="bubble right">1차선에서 다 막혔습니다. 피해는 0이에요.</p>
+          <p class="bubble left">피해 0은 공격이 아니라는 뜻이야. 예행연습이지.</p>
+        </div>
+      </figure>
+
+      <!-- CUT 12 -->
+      <figure class="panel">
+        <div class="art">
+          <img src="ep43-cut12.jpg" width="1086" height="1448" loading="lazy"
+               alt="밤의 사무실. 갈색 단발의 여성이 의자에 앉아 여러 모니터를 보고, 네이비 정장의 청년이 그 뒤에 서서 팔짱을 낀 채 화면을 본다. 화면들은 전부 흰색이거나 흐릿한 회색 형상만 띄우고 있다. 탁자 위에는 지도 대신 접힌 종이와 케이블이 놓여 있고, 방은 스탠드 하나로 어둡다.">
+          <figcaption class="narration">주소는 세 단계를 거쳐, 다시 비어 있는 사무실로 돌아왔다.</figcaption>
+        </div>
+        <div class="say">
+          <p class="bubble right">이번엔 부산이에요. 또 임대 사무실이에요.</p>
+          <p class="bubble left">가 보자. 아직 남아 있을지도 몰라.</p>
+        </div>
+      </figure>
+
+      <!-- CUT 13 -->
+      <figure class="panel">
+        <div class="art">
+          <img src="ep43-cut13.jpg" width="1086" height="1448" loading="lazy"
+               alt="부산의 빈 사무실, 여름 낮. 커튼이 걷힌 창으로 밝은 빛이 들어오고, 책상과 의자가 비어 있으며 바닥에는 뽑힌 케이블과 먼지가 남아 있다. 문가에 네이비 정장의 청년과 갈색 단발의 여성이 서서 안을 살핀다. 벽면 게시판은 흰색으로 비어 있고, 방은 사람이 떠난 뒤의 서늘한 정적이 흐른다.">
+          <figcaption class="narration"><b>7월 14일.</b><br>사무실은 비었는데, 전기는 아직 살아 있었다.</figcaption>
+          <span class="sfx heavy" aria-hidden="true">덜컹</span>
+        </div>
+        <div class="say">
+          <p class="bubble right">서버는 다 빼 갔는데, 전기랑 회선은 안 끊었어요.</p>
+          <p class="bubble left">돌아올 생각이라는 거지.</p>
+        </div>
+      </figure>
+
+      <!-- CUT 14 -->
+      <figure class="panel">
+        <div class="art">
+          <img src="ep43-cut14.jpg" width="1086" height="1448" loading="lazy"
+               alt="바닥 클로즈업. 먼지가 깔린 회색 타일 위에 서버 랙이 놓여 있던 네 개의 사각 자국이 나란히 남아 있고, 그중 하나만 깨끗하게 비어 있다. 잘린 케이블 몇 가닥이 자국 옆에서 끝나 있고, 남자의 구두 앞코가 프레임 아래에 걸린다. 창으로 든 빛이 자국을 비스듬히 비춘다. 사라진 것 하나를 세는 시선.">
+          <figcaption class="narration">바닥에 랙 자국이 네 개. 그중 하나는, 비어 있었다.</figcaption>
+        </div>
+        <div class="say">
+          <p class="bubble right">서버 한 대를 안 가져갔어요.</p>
+          <p class="bubble left">가져간 게 아니야. 남겨 둔 거야.</p>
+        </div>
+      </figure>
+
+      <!-- CUT 15 -->
+      <figure class="panel">
+        <div class="art">
+          <img src="ep43-cut15.jpg" width="1086" height="1448" loading="lazy"
+               alt="남겨진 서버 한 대 클로즈업. 검은 랙 안에 흰 케이스의 서버가 한 대 꽂힌 채이고 전원 표시등은 꺼져 있다. 케이블은 전부 뽑혀 옆으로 늘어져 있고, 팬 통풍구와 나사 자리에 먼지가 앉아 있다. 창에서 든 빛이 케이스 모서리를 비추고, 주변은 어둡다. 기다리다 멈춘 기계.">
+          <figcaption class="narration">남아 있던 서버 한 대. 전원도, 회선도 끊긴 채였다.</figcaption>
+          <span class="sfx soft" aria-hidden="true">윙</span>
+        </div>
+        <div class="say">
+          <p class="bubble right">디스크는 완전히 밀렸어요. 빈 껍데기예요.</p>
+          <p class="bubble left">밀고 간 게 아니라, 밀어 놓은 거야.</p>
+        </div>
+      </figure>
+
+      <!-- CUT 16 -->
+      <figure class="panel">
+        <div class="art">
+          <img src="ep43-cut16.jpg" width="1086" height="1448" loading="lazy"
+               alt="9월의 분석실. 갈색 단발의 여성이 노트북 앞에 앉아 키보드에서 손을 떼고 화면을 가리키며 뒤돌아 청년을 본다. 네이비 정장의 청년이 그 옆에 서서 화면을 내려다본다. 벽면에는 흰색으로 빈 판이 걸려 있고, 탁자에는 분해된 디스크와 드라이버, 케이블이 흩어져 있다. 형광등 아래 집중한 공기.">
+          <figcaption class="narration"><b>9월.</b><br>지운 흔적은, 지운 사람의 손버릇을 남긴다.</figcaption>
+        </div>
+        <div class="say">
+          <p class="bubble right">복구했어요. 딱 한 줄. 예약 코드 한 줄입니다.</p>
+          <p class="bubble left">예약? 날짜야?</p>
+        </div>
+      </figure>
+
+      <!-- CUT 17 -->
+      <figure class="panel">
+        <div class="art">
+          <img src="ep43-cut17.jpg" width="1086" height="1448" loading="lazy"
+               alt="화면 클로즈업. 흰빛이 감도는 모니터 위에 흐릿한 회색 격자와 막대 형태만 남아 있고 글자나 숫자는 전혀 없다. 남자의 손가락 하나가 화면의 한 지점을 짚고 있고, 손끝 아래로 옅은 빛이 번진다. 화면 빛이 손등과 소매 끝을 파랗게 비추고, 뒤로는 초점이 나간 어두운 사무실.">
+          <figcaption class="narration">코드는 날짜를 세어 두고, 기다리고 있었다.</figcaption>
+        </div>
+        <div class="say">
+          <p class="bubble right">예약 시각은 새벽 5시 40분입니다. 날짜는 아직 안 왔어요.</p>
+          <p class="bubble left">그 사람은 시간을 아껴. 남은 카드가 하나니까.</p>
+        </div>
+      </figure>
+
+      <!-- CUT 18 -->
+      <figure class="panel">
+        <div class="art">
+          <img src="ep43-cut18.jpg" width="1086" height="1448" loading="lazy"
+               alt="밤의 사무실 전경. 네이비 정장의 청년이 창가에 등지고 서서 어둔 방 안을 바라보고, 유리에 그의 상반신이 겹쳐 비친다. 책상 위 모니터는 꺼져 있고, 벽시계와 달력은 흰색으로 비어 있다. 창밖 도시 불빛이 유리에 길게 늘어지고, 방 안에는 스탠드 하나만 켜져 있다. 혼자 서서 날짜를 세는 밤.">
+          <figcaption class="narration">그 시각은, 내가 죽은 시각이었다.<br><b>2026년 3월 2일, 새벽 5시 40분.</b></figcaption>
+        </div>
+        <div class="say">
+          <p class="bubble left">결국, 그날 하나로 모으는 거야.</p>
+          <p class="bubble left">이번엔, 그 시간에 내가 거기 있을 거야.</p>
+        </div>
+      </figure>
+
+      <!-- CUT 19 -->
+      <figure class="panel">
+        <div class="art">
+          <img src="ep43-cut19.jpg" width="1086" height="1448" loading="lazy"
+               alt="도시가 아닌 곳의 어두운 방. 40대 남자가 검은 코트에 검은 터틀넥을 입고 낡은 나무 의자에 앉아 있고, 무표정한 얼굴 아래로 휴대폰의 흰 화면 빛이 비스듬히 올라온다. 짧게 넘긴 검은 머리와 관자놀이의 흰머리, 깊게 들어간 눈. 창에는 두꺼운 커튼이 드리워지고, 방 안에는 낮은 전등 하나와 그 흰 빛만 있다. 움직이지 않는 얼굴.">
+          <figcaption class="narration">그날 밤, 최민규는 도시가 아닌 곳에 있었다. 일 년 동안, 한 번도 움직이지 않고.</figcaption>
+        </div>
+        <div class="say">
+          <p class="bubble right">2026년 3월 2일. 네가 죽는 날에, 세상도 같이 멈추게 해 뒀어.</p>
+          <p class="bubble right">그날까지, 잘 버텨 봐.</p>
+        </div>
+      </figure>
+
+      <!-- CUT 20 -->
+      <figure class="panel">
+        <div class="art">
+          <img src="ep43-cut20.jpg" width="1086" height="1448" loading="lazy"
+               alt="겨울 새벽의 사무실 창가. 네이비 정장의 청년과 갈색 단발에 둥근 안경을 쓴 여성이 나란히 서서 등을 보이고, 창밖으로 푸른 새벽빛이 번지는 도시가 펼쳐진다. 두 사람의 어깨에 창빛이 얹히고 방 안은 어둡다. 탁자 위에는 펼친 종이 대장과 꺼진 모니터. 같은 방향을 보는 두 사람의 뒷모습.">
+          <figcaption class="narration">함정의 날짜는, 2026년 3월 2일이었다.<br>— 43화 끝. 44화 「가족」에서 계속.</figcaption>
+        </div>
+        <div class="say">
+          <p class="bubble right">선배, 그날 하루만 비워 두면 안 돼요?</p>
+          <p class="bubble left">그날은, 다른 날보다 더 바빠.</p>
+        </div>
+      </figure>
+
+    </div>
+
+    <section class="end">
+      <span class="end-mark">43화 끝 · 20컷</span>
+      <p class="end-line">함정의 날짜는,<br>2026년 3월 2일이었다.</p>
+
+      <nav class="ep-nav" aria-label="회차 이동">
+        <a href="#ep42">‹ 42화 다시 보기</a>
+        <span class="is-off">현재 화 · 43화</span>
+        <a href="#ep44">44화 보기 ›</a>
+
+      <a class="next" href="#ep44" aria-label="44화 보기">
+        <div class="next-in">
+          <img class="next-thumb" src="ep44-cut01.jpg" alt="" width="48" height="62">
+          <div class="next-t">
+            <span class="next-k">44화 · 20컷</span>
+            <h3>가족</h3>
+            <p>2024년 4월.전화는 새벽 네 시 오십 분에 왔다.</p>
+          </div>
+          <span class="next-go" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg>
+          </span>
+        </div>
+      </a>
+
+      <a class="cta" href="#ep44">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h13M12 5l7 7-7 7"/></svg>
+        44화 바로 읽기
+      </a>
+      <p class="cta-sub">1~50화 1,000컷 공개 · 완결</p>
+    </section>
+
+  </div>
+
+  <!-- ═══════════ 44화 (20컷) ═══════════ -->
+  <div class="ep-view" id="view-44" hidden>
+
+    <div class="reader" id="reader-44">
+
+      <!-- CUT 1 -->
+      <figure class="panel">
+        <div class="art">
+          <img src="ep44-cut01.jpg" width="1086" height="1448" fetchpriority="high"
+               alt="2024년 4월 새벽, 어두운 아파트 거실. 소파 위에 놓인 휴대폰 화면이 희게 빛나고, 짧은 흑발의 청년이 막 몸을 일으켜 휴대폰을 집어 든다. 창밖은 아직 푸른 새벽, 커튼 사이로 가로등 빛이 비스듬히 들어온다. 잠에서 덜 깬 어깨와 식탁 위의 빈 물잔, 무거운 정적.">
+          <figcaption class="narration"><b>2024년 4월.</b><br>전화는 새벽 네 시 오십 분에 왔다.</figcaption>
+        </div>
+        <div class="say">
+          <p class="bubble right">보호자분이십니까? 어머니가 응급실에 오셨어요.</p>
+          <p class="bubble left">어느 병원입니까. 지금 갑니다.</p>
+        </div>
+      </figure>
+
+      <!-- CUT 2 -->
+      <figure class="panel">
+        <div class="art">
+          <img src="ep44-cut02.jpg" width="1086" height="1448" loading="lazy"
+               alt="동네 병원 응급실, 커튼으로 나뉜 좁은 침대. 짧은 회색 파마머리의 60대 후반 여성이 얇은 담요를 덮고 누워 있고, 창백한 얼굴에 눈만 또렷하다. 침대 옆에 네이비 정장의 청년이 몸을 숙이고 서 있다. 천장 형광등과 커튼 레일, 옆 침대의 흐릿한 발치.">
+          <figcaption class="narration">1회차에도 이런 전화는 왔다.<br>그때는 택시비가 없어 버스를 두 번 갈아탔다.</figcaption>
+        </div>
+        <div class="say">
+          <p class="bubble right">왜 왔어. 별일 아니야.</p>
+          <p class="bubble left">누워 계세요. 지금부터는 제가 합니다.</p>
+        </div>
+      </figure>
+
+      <!-- CUT 3 -->
+      <figure class="panel">
+        <div class="art">
+          <img src="ep44-cut03.jpg" width="1086" height="1448" loading="lazy"
+               alt="어두운 판독실. 벽의 흑백 흉부 영상은 글자 없이 흐릿한 회색 덩어리이고, 흰 가운을 입은 50대 남자 의사가 손가락으로 그 한쪽을 짚고 있다. 옆에 청년이 서서 화면을 본다. 꺼진 조명과 판독기 불빛, 팔을 내린 의사의 무표정.">
+          <figcaption class="narration">폐에 그림자가 있다고 했다.<br>조직 검사를 해 봐야 한다고.</figcaption>
+        </div>
+        <div class="say">
+          <p class="bubble right">결과까지 사흘입니다. 여기서 하시겠습니까?</p>
+          <p class="bubble left">아닙니다. 가장 좋은 데로 옮기겠습니다.</p>
+        </div>
+      </figure>
+
+      <!-- CUT 4 -->
+      <figure class="panel">
+        <div class="art">
+          <img src="ep44-cut04.jpg" width="1086" height="1448" loading="lazy"
+               alt="밝은 대학병원 진료실. 책상 위에 서류 뭉치가 쌓여 있고, 흰 가운의 50대 남자 교수가 얇은 종이 한 장을 들어 보여 주고 있다. 맞은편 의자에 네이비 정장의 청년이 앉아 허리를 세우고 그 종이를 본다. 창으로 봄 오후 햇빛이 들어와 바닥을 가른다.">
+          <figcaption class="narration">사흘 뒤, 종이에는 폐암 2기라고 적혀 있었다.<br>수술이 가능하다는 말이, 그 문장의 절반이었다.</figcaption>
+        </div>
+        <div class="say">
+          <p class="bubble right">수술하고 항암까지 하셔야 합니다. 비용이 꽤 큽니다.</p>
+          <p class="bubble left">비용은 제가 맞추겠습니다. 방법을 정해 주십시오.</p>
+        </div>
+      </figure>
+
+      <!-- CUT 5 -->
+      <figure class="panel">
+        <div class="art">
+          <img src="ep44-cut05.jpg" width="1086" height="1448" loading="lazy"
+               alt="1인실 병실, 침대에 앉은 60대 후반 여성이 무릎 위의 종이를 내려다보고 있다. 짧은 회색 파마머리, 마른 손. 침대 옆 의자에 청년이 앉아 어머니를 본다. 창가 커튼 사이로 봄 오후 빛, 옆 탁자에 물컵과 접힌 수건.">
+          <figcaption class="narration">어머니는 진단보다, 그 종이에 붙은 숫자를 먼저 보셨다.</figcaption>
+        </div>
+        <div class="say">
+          <p class="bubble right">이거, 얼마나 드는 거야. 안 해도 돼.</p>
+          <p class="bubble left">돈은 이제 있어요. 그거 하나는.</p>
+        </div>
+      </figure>
+
+      <!-- CUT 6 -->
+      <figure class="panel">
+        <div class="art">
+          <img src="ep44-cut06.jpg" width="1086" height="1448" loading="lazy"
+               alt="어머니 얼굴 클로즈업. 짧은 회색 파마머리, 입가와 눈가에 깊게 새겨진 주름, 마른 입술, 아들을 올려다보는 눈이 조금 흔들린다. 흰 병원복 깃이 프레임 아래에 걸리고, 뒤로 흐릿한 병실 벽과 창가 빛.">
+          <figcaption class="narration">열두 해 전, 같은 말을 들었을 때<br>내 대답은 '나중에'였다.</figcaption>
+        </div>
+        <div class="say">
+          <p class="bubble right">너, 그 돈 어디서 났어.</p>
+          <p class="bubble left">벌었어요. 제가.</p>
+        </div>
+      </figure>
+
+      <!-- CUT 7 -->
+      <figure class="panel">
+        <div class="art">
+          <img src="ep44-cut07.jpg" width="1086" height="1448" loading="lazy"
+               alt="대학병원 로비, 대리석 바닥과 높은 유리창으로 봄 햇빛이 쏟아진다. 갈색 단발에 둥근 금속테 안경, 크림색 재킷을 입은 여성이 서류 파일과 태블릿을 들고 청년에게 다가오고, 청년이 돌아본다. 지나가는 사람들의 흐릿한 그림자와 안내데스크.">
+          <figcaption class="narration">회사는 내가 없어도 돌아갔다.<br>처음으로, 그게 다행이었다.</figcaption>
+        </div>
+        <div class="say">
+          <p class="bubble right">선배. 교수님 면담은 내일 아홉 시로 잡았어요. 특실도 올렸고요.</p>
+          <p class="bubble left">회사는.</p>
+        </div>
+      </figure>
+
+      <!-- CUT 8 -->
+      <figure class="panel">
+        <div class="art">
+          <img src="ep44-cut08.jpg" width="1086" height="1448" loading="lazy"
+               alt="병원 로비의 긴 벤치에 나란히 앉은 두 사람. 갈색 단발의 여성이 태블릿을 청년 쪽으로 돌려 보여 주고, 청년이 팔꿈치를 무릎에 얹은 채 화면을 본다. 태블릿 화면은 흰색으로 비어 있다. 뒤로 유리벽과 오가는 사람들, 봄 오후의 밝은 빛.">
+          <figcaption class="narration">한도윤은 물어보지 않았다.<br>왜 이렇게까지 하냐고.</figcaption>
+        </div>
+        <div class="say">
+          <p class="bubble right">회사는 저랑 보안팀이 굴려요. 선배는 이쪽만 하세요.</p>
+          <p class="bubble left">…고맙다.</p>
+        </div>
+      </figure>
+
+      <!-- CUT 9 -->
+      <figure class="panel">
+        <div class="art">
+          <img src="ep44-cut09.jpg" width="1086" height="1448" loading="lazy"
+               alt="수술 전날 밤의 병실. 어두운 방 안, 침대 옆 의자에 앉은 청년이 잠든 어머니의 손을 두 손으로 감싸 잡고 있다. 머리맡 작은 스탠드만 켜져 얼굴 아래쪽을 비추고, 창밖으로 도시 불빛이 낮게 깔린다. 이불 위의 마른 손과 정맥.">
+          <figcaption class="narration">수술 전날 밤, 어머니는 내 손을 잡고 잠드셨다.<br>열두 해 동안 내가 먼저 잡아 본 적은 없었다.</figcaption>
+        </div>
+        <div class="say">
+          <p class="bubble right">…무서워하지 마.</p>
+          <p class="bubble left">안 무서워요.</p>
+        </div>
+      </figure>
+
+      <!-- CUT 10 -->
+      <figure class="panel">
+        <div class="art">
+          <img src="ep44-cut10.jpg" width="1086" height="1448" loading="lazy"
+               alt="수술실 자동문 앞의 긴 복도. 청년이 긴 의자에 홀로 앉아 팔꿈치를 무릎에 얹고 두 손을 맞잡은 채 아래를 본다. 복도 끝 벽의 시계판은 글자 없이 흐릿하고, 푸른 형광등이 마룻바닥에 길게 반사된다. 지나가는 수레와 멀어진 발소리.">
+          <figcaption class="narration">이번엔, 엄마를 혼자 두지 않아.</figcaption>
+          <span class="sfx quiet" aria-hidden="true">지이잉</span>
+        </div>
+        <div class="say">
+          <p class="bubble right">선배. 저도 여기 있을게요.</p>
+          <p class="bubble left">…회사는.</p>
+        </div>
+      </figure>
+
+      <!-- CUT 11 -->
+      <figure class="panel">
+        <div class="art">
+          <img src="ep44-cut11.jpg" width="1086" height="1448" loading="lazy"
+               alt="수술실 문이 열리고 수술복 위에 흰 가운을 걸친 50대 의사가 마스크를 턱까지 내리며 나온다. 청년이 그 앞에서 허리를 깊이 숙여 인사하고 있다. 푸른 복도 조명과 스테인리스 문, 벽에 걸린 흐릿한 표찰.">
+          <figcaption class="narration">여섯 시간 뒤, 문이 열렸다.<br>잘 끝났다고 했다.</figcaption>
+        </div>
+        <div class="say">
+          <p class="bubble right">잘 끝났습니다. 깨끗하게 들어냈어요.</p>
+          <p class="bubble left">…감사합니다.</p>
+        </div>
+      </figure>
+
+      <!-- CUT 12 -->
+      <figure class="panel">
+        <div class="art">
+          <img src="ep44-cut12.jpg" width="1086" height="1448" loading="lazy"
+               alt="중환자실 유리창 너머. 산소 마스크를 쓴 어머니가 이불을 덮고 누워 있고, 얼굴은 창백하지만 잠들어 있다. 유리에 청년의 얼굴과 손바닥이 겹쳐 비치고, 그는 유리 앞에 서서 안을 들여다본다. 모니터와 링거대의 흐린 실루엣, 차가운 백색 조명.">
+          <figcaption class="narration">1회차의 어머니는, 복도 끝 육인실에 계셨다.</figcaption>
+        </div>
+        <div class="say">
+          <p class="bubble right">보호자분은 저쪽에서 기다리셔야 합니다.</p>
+          <p class="bubble left">조금만 더 보겠습니다.</p>
+        </div>
+      </figure>
+
+      <!-- CUT 13 -->
+      <figure class="panel">
+        <div class="art">
+          <img src="ep44-cut13.jpg" width="1086" height="1448" loading="lazy"
+               alt="회상 장면, 색이 바랜 창백한 청록 톤. 2014년의 낡은 육인실, 커튼으로 나뉜 침대들 사이로 창백한 어머니가 누워 있다. 그 옆에 마르고 지친 스무 살 남자가 낡은 재킷 차림으로 고개를 숙이고 서 있고, 한 손에는 얇은 통장이 들려 있다. 커튼의 얼룩과 삭은 타일, 흐린 창빛.">
+          <figcaption class="narration">그때 내 통장에는 이십사만 원이 있었다.<br>입원비는, 그 사십 배였다.</figcaption>
+        </div>
+        <div class="say">
+          <p class="bubble right">괜찮아. 집에 가자.</p>
+          <p class="bubble left">…조금만 더 있어. 돈, 구해 올게.</p>
+        </div>
+      </figure>
+
+      <!-- CUT 14 -->
+      <figure class="panel">
+        <div class="art">
+          <img src="ep44-cut14.jpg" width="1086" height="1448" loading="lazy"
+               alt="항암실, 창가 의자에 앉은 어머니. 짧게 자라난 회색 머리칼이 성기고, 얼굴은 부었으며 눈썹이 가늘어졌다. 팔에 링거가 꽂혀 있고 무릎에 담요가 덮여 있다. 옆 의자에 앉은 청년이 무릎을 앞으로 모은 채 어머니를 본다. 창밖은 흐린 초여름 오후.">
+          <figcaption class="narration">항암이 시작되자 머리카락이 빠졌다.<br>어머니는 거울을 보지 않으셨다.</figcaption>
+        </div>
+        <div class="say">
+          <p class="bubble right">이거, 다 빠지면 어떡해.</p>
+          <p class="bubble left">예쁜 거 사 올게요.</p>
+        </div>
+      </figure>
+
+      <!-- CUT 15 -->
+      <figure class="panel">
+        <div class="art">
+          <img src="ep44-cut15.jpg" width="1086" height="1448" loading="lazy"
+               alt="병실 창가, 청년이 어머니의 머리에 부드러운 회색 니트 모자를 씌워 주고 있다. 어머니는 한 손으로 모자 가장자리를 만져 보며 입꼬리를 조금 올리고, 청년은 허리를 굽힌 채 손을 모자 위에 두고 있다. 봄 오후 햇빛이 두 사람의 어깨에 얹힌다.">
+          <figcaption class="narration">다음 날, 나는 모자를 하나 사 왔다.<br>이십 년 만에 처음으로, 어머니께 선물을 했다.</figcaption>
+        </div>
+        <div class="say">
+          <p class="bubble right">이게 뭐야. 촌스럽게.</p>
+          <p class="bubble left">…잘 어울리세요.</p>
+        </div>
+      </figure>
+
+      <!-- CUT 16 -->
+      <figure class="panel">
+        <div class="art">
+          <img src="ep44-cut16.jpg" width="1086" height="1448" loading="lazy"
+               alt="초여름의 병원 정문 앞 산책로. 회색 니트 모자를 쓴 어머니가 혼자 걸어 나오고, 청년이 반걸음 옆에서 팔을 내밀며 따라 걷는다. 나무 그늘과 밝은 햇빛, 파란 하늘, 멀리 병원 건물의 흰 벽과 유리. 아직 앳된 초록.">
+          <figcaption class="narration">석 달 뒤, 어머니는 혼자 걸어서 퇴원했다.<br>검사지에는 '완전 관해'라고 적혀 있었다.</figcaption>
+        </div>
+        <div class="say">
+          <p class="bubble right">이제 집에 가자.</p>
+          <p class="bubble left">네. 집에 가요.</p>
+        </div>
+      </figure>
+
+      <!-- CUT 17 -->
+      <figure class="panel">
+        <div class="art">
+          <img src="ep44-cut17.jpg" width="1086" height="1448" loading="lazy"
+               alt="밝은 새 아파트 거실. 큰 창으로 초여름 햇빛이 쏟아지고 아직 풀지 않은 이삿짐 상자 두어 개가 벽에 기대어 있다. 회색 니트 모자를 쓴 어머니가 문가에 서서 방 안을 천천히 둘러보고, 청년이 열쇠를 든 채 옆에 서서 어머니를 본다. 나무 바닥의 반사광.">
+          <figcaption class="narration">퇴원하던 날, 나는 어머니를 새 집으로 모셨다.</figcaption>
+        </div>
+        <div class="say">
+          <p class="bubble right">이 집… 우리가 사는 거야?</p>
+          <p class="bubble left">네. 이제 여기서 사세요.</p>
+        </div>
+      </figure>
+
+      <!-- CUT 18 -->
+      <figure class="panel">
+        <div class="art">
+          <img src="ep44-cut18.jpg" width="1086" height="1448" loading="lazy"
+               alt="새 집 부엌, 어머니가 앞치마를 두르고 가스레인지 앞에서 냄비를 젓고 있다. 뚜껑 사이로 김이 오르고, 창으로 오후 햇빛이 들어와 등을 비춘다. 문가에 선 청년이 소매를 걷은 채 어머니를 보고 있다. 선반 위의 빈 그릇과 수건.">
+          <figcaption class="narration">어머니는 집보다, 밥을 먼저 하셨다.</figcaption>
+        </div>
+        <div class="say">
+          <p class="bubble right">앉아. 밥 먹어.</p>
+          <p class="bubble left">…네.</p>
+        </div>
+      </figure>
+
+      <!-- CUT 19 -->
+      <figure class="panel">
+        <div class="art">
+          <img src="ep44-cut19.jpg" width="1086" height="1448" loading="lazy"
+               alt="작은 식탁, 국그릇과 반찬 몇 접시. 어머니가 수저를 내려놓고 두 손을 무릎에 얹은 채 청년을 빤히 올려다보고 있다. 청년은 숟가락을 든 채 고개를 들어 어머니를 본다. 창밖 초여름 오후 빛이 식탁보 위에 비스듬히 얹힌다.">
+          <figcaption class="narration">숟가락을 들다가, 어머니가 나를 오래 보셨다.</figcaption>
+        </div>
+        <div class="say">
+          <p class="bubble right">너, 예전이랑 다르다.</p>
+          <p class="bubble left">…뭐가요.</p>
+        </div>
+      </figure>
+
+      <!-- CUT 20 -->
+      <figure class="panel">
+        <div class="art">
+          <img src="ep44-cut20.jpg" width="1086" height="1448" loading="lazy"
+               alt="어머니가 처음으로 크게 웃는 얼굴 클로즈업. 눈가에 주름이 접히고 입이 벌어져 이가 보이며, 회색 니트 모자 아래로 성긴 머리칼이 나와 있다. 뒤로 흐릿하게 식탁과 창밖 초여름 햇빛, 청년의 어깨 일부가 프레임 가장자리에 걸린다. 오랜만에 풀린 얼굴.">
+          <figcaption class="narration">1회차엔, 그 웃는 얼굴을 끝내 못 봤다.<br>이번엔 봤다.<br>— 44화 끝.</figcaption>
+        </div>
+        <div class="say">
+          <p class="bubble right">예전엔 아무것도 안 물어봤잖아. 지금은 뭐든 물어보네.</p>
+          <p class="bubble left">…앞으로도 물어볼게요.</p>
+        </div>
+      </figure>
+
+    </div>
+
+    <section class="end">
+      <span class="end-mark">44화 끝 · 20컷</span>
+      <p class="end-line">1회차엔, 그 웃는 얼굴을 끝내 못 봤다.<br>이번엔 봤다.</p>
+
+      <nav class="ep-nav" aria-label="회차 이동">
+        <a href="#ep43">‹ 43화 다시 보기</a>
+        <span class="is-off">현재 화 · 44화</span>
+        <a href="#ep45">45화 보기 ›</a>
+
+      <a class="next" href="#ep45" aria-label="45화 보기">
+        <div class="next-in">
+          <img class="next-thumb" src="ep45-cut01.jpg" alt="" width="48" height="62">
+          <div class="next-t">
+            <span class="next-k">45화 · 20컷</span>
+            <h3>2025년, 후계 구도</h3>
+            <p>2025년 3월.회사 가치는 4조 2천억. 직원은 1,480명.</p>
+          </div>
+          <span class="next-go" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg>
+          </span>
+        </div>
+      </a>
+
+      <a class="cta" href="#ep45">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h13M12 5l7 7-7 7"/></svg>
+        45화 바로 읽기
+      </a>
+      <p class="cta-sub">1~50화 1,000컷 공개 · 완결</p>
+    </section>
+
+  </div>
+
+  <!-- ═══════════ 45화 (20컷) ═══════════ -->
+  <div class="ep-view" id="view-45" hidden>
+
+    <div class="reader" id="reader-45">
+
+      <!-- CUT 1 -->
+      <figure class="panel">
+        <div class="art">
+          <img src="ep45-cut01.jpg" width="1086" height="1448" fetchpriority="high"
+               alt="2025년 3월 밝은 오전, 유리 타워 높은 층의 이사회 회의실. 긴 원목 테이블에 짙은 정장 차림 이사 여섯 명이 앉아 있고, 테이블 끝에 짧은 흑발·네이비 정장의 청년이 닫힌 서류철을 앞에 두고 앉아 있다. 벽의 대형 화면과 창밖의 빌딩 숲, 서류는 전부 흰색으로 비어 있다. 서늘하고 격식 있는 공기.">
+          <figcaption class="narration"><b>2025년 3월.</b><br>회사 가치는 4조 2천억. 직원은 1,480명.</figcaption>
+        </div>
+        <div class="say">
+          <p class="bubble right">승계 안건, 오늘 매듭지어야 합니다.</p>
+          <p class="bubble left">가족 승계는, 없습니다.</p>
+        </div>
+      </figure>
+
+      <!-- CUT 2 -->
+      <figure class="panel">
+        <div class="art">
+          <img src="ep45-cut02.jpg" width="1086" height="1448" loading="lazy"
+               alt="60대 이사의 얼굴 클로즈업. 두꺼운 회색 머리를 뒤로 넘기고 턱살이 내려앉았으며 무테 안경 뒤로 가는 눈, 짙은 회색 정장과 넥타이. 테이블에 한 손을 올린 채 몸을 조금 앞으로 숙이고 있다. 뒤로 흐릿한 긴 테이블과 창빛. 답을 요구하는 얼굴.">
+          <figcaption class="narration">1회차의 회사는, 내 이름 하나로 버텼다. 그 이름이 빠지면, 끝이었다.</figcaption>
+        </div>
+        <div class="say">
+          <p class="bubble right">그럼, 회사를 누구 이름으로 남기실 겁니까.</p>
+          <p class="bubble left">이름이 아니라, 사람으로 남깁니다.</p>
+        </div>
+      </figure>
+
+      <!-- CUT 3 -->
+      <figure class="panel">
+        <div class="art">
+          <img src="ep45-cut03.jpg" width="1086" height="1448" loading="lazy"
+               alt="테이블 위를 비스듬히 내려다본 클로즈업. 후보 세 사람의 이력서 한 장씩이 나란히 놓여 있고, 작은 증명사진과 칸마다의 글자는 전부 흐릿한 회색 덩어리로 뭉개져 읽히지 않는다. 옆에 만년필과 청년의 손가락이 한 장을 짚고 있다. 창빛이 종이 위를 비스듬히 가른다.">
+          <figcaption class="narration">후보는 셋. 셋 다, 1회차에 서류가 반려된 사람들이었다.</figcaption>
+        </div>
+        <div class="say">
+          <p class="bubble right">선배. 이 명단, 이사회가 가만히 있지 않아요.</p>
+          <p class="bubble left">가만히 있지 못하게, 만든 명단이야.</p>
+        </div>
+      </figure>
+
+      <!-- CUT 4 -->
+      <figure class="panel">
+        <div class="art">
+          <img src="ep45-cut04.jpg" width="1086" height="1448" loading="lazy"
+               alt="유리벽 사무실 복도, 오후. 어깨 길이 갈색 단발에 둥근 금속테 안경, 크림 가디건 차림의 여성이 서류철을 가슴에 안고 청년과 마주 서 있다. 짧은 흑발에 네이비 정장의 청년은 한 손을 주머니에 넣은 채 창밖을 본다. 유리 너머로 봄 안개에 흐린 빌딩 숲, 복도는 조용하고 밝다.">
+          <figcaption class="narration">도윤은 CTO로 남았다. 작년에, 회사가 나 없이도 돌아가는 걸 처음 봤다. 그게 시작이었다.</figcaption>
+        </div>
+        <div class="say">
+          <p class="bubble right">선배가 빠지면, 회사가 흔들립니다.</p>
+          <p class="bubble left">흔들리는 걸 보여야, 넘길 수 있어.</p>
+        </div>
+      </figure>
+
+      <!-- CUT 5 -->
+      <figure class="panel">
+        <div class="art">
+          <img src="ep45-cut05.jpg" width="1086" height="1448" loading="lazy"
+               alt="이사회 회의실을 옆에서 넓게 본 구도. 짙은 정장의 이사들이 긴 테이블 둘레에서 잇따라 손을 든다. 테이블 끝의 청년만 손을 들지 않고 앉아 있고, 앞에는 서류와 물컵이 놓여 있다. 뒤쪽 벽의 대형 화면은 흰색으로 비어 있다. 차가운 낮빛과 기록되는 결정의 정적.">
+          <figcaption class="narration">표결은, 다섯 대 둘. 반대 둘은, 끝까지 이름을 남겼다.</figcaption>
+          <span class="sfx heavy" aria-hidden="true">쓱</span>
+        </div>
+        <div class="say">
+          <p class="bubble right">반대 의견은, 기록에 남기겠습니다.</p>
+          <p class="bubble left">남기세요. 기록이, 회사를 지킵니다.</p>
+        </div>
+      </figure>
+
+      <!-- CUT 6 -->
+      <figure class="panel">
+        <div class="art">
+          <img src="ep45-cut06.jpg" width="1086" height="1448" loading="lazy"
+               alt="4월의 사내 강당 무대. 40대 후반 여성이 낮은 연단 앞에 혼자 서 있다. 짧은 검은 머리를 한쪽 귀 뒤로 넘기고, 마른 얼굴에 잔주름과 지친 듯 단단한 눈, 짙은 회색 투피스에 흰 블라우스. 연단 앞면과 뒤쪽 대형 배경판은 전부 흰색으로 비어 있고, 무대 아래 직원들의 뒷모습이 흐릿하다. 밝고 고른 조명.">
+          <figcaption class="narration"><b>4월 1일.</b><br>새 대표는, 서른두 살에 이력서를 이백 번 쓴 사람이었다.</figcaption>
+        </div>
+        <div class="say">
+          <p class="bubble right">이 자리는, 제 이력서에 없던 자리입니다.</p>
+          <p class="bubble left">그래서, 이 자리에 앉히는 겁니다.</p>
+        </div>
+      </figure>
+
+      <!-- CUT 7 -->
+      <figure class="panel">
+        <div class="art">
+          <img src="ep45-cut07.jpg" width="1086" height="1448" loading="lazy"
+               alt="새 대표의 얼굴 클로즈업. 짧은 검은 머리, 관자놀이에 섞인 흰머리 몇 가닥, 잔주름이 선 얼굴, 지치지 않은 눈. 입을 다물고 정면을 본다. 무대 조명이 얼굴 한쪽을 밝히고, 뒤로 흐릿한 어두운 강당과 앉은 직원들의 어깨. 책상 반대편에 서 있던 사람의 얼굴.">
+          <figcaption class="narration">마흔여섯에 계약이 끝났고, 그 뒤로 면접은 세 번이었다.</figcaption>
+        </div>
+        <div class="say">
+          <p class="bubble right">저는, 회사를 키우는 법보다 사람이 잘리는 법을 먼저 배웠습니다.</p>
+          <p class="bubble left">그걸 아는 사람이, 대표를 해야 합니다.</p>
+        </div>
+      </figure>
+
+      <!-- CUT 8 -->
+      <figure class="panel">
+        <div class="art">
+          <img src="ep45-cut08.jpg" width="1086" height="1448" loading="lazy"
+               alt="사무실 복도 벽에 걸린 커다란 흰 게시판. 안내문과 지원 요강이 붙어 있지만 글자는 전혀 없고 흰 바탕에 옅은 회색 덩어리만 남아 있다. 게시판 앞에 안경 쓴 여성이 태블릿을 들고 서 있고, 네이비 정장의 청년이 팔짱을 낀 채 옆에 서서 게시판을 본다. 형광등 복도의 고른 빛.">
+          <figcaption class="narration">같은 날, 채용 공고가 올라갔다. 자격요건 칸은, 비어 있었다.</figcaption>
+        </div>
+        <div class="say">
+          <p class="bubble right">학력, 나이, 경력 공백… 칸을 다 지웠어요.</p>
+          <p class="bubble left">그 칸에 뭐가 들어가면, 또 누가 빠지니까.</p>
+        </div>
+      </figure>
+
+      <!-- CUT 9 -->
+      <figure class="panel">
+        <div class="art">
+          <img src="ep45-cut09.jpg" width="1086" height="1448" loading="lazy"
+               alt="이른 아침, 평범한 사무용 건물 앞. 두꺼운 외투와 패딩을 입은 지원자들이 긴 줄을 지어 보도 끝 골목 모퉁이까지 이어지고, 몇몇은 서류 봉투를 들고 있다. 출입문 앞에 조끼를 입은 직원이 빈 번호표 뭉치를 들고 서 있다. 막 피는 나무와 옅은 봄 햇빛, 차가운 공기.">
+          <figcaption class="narration">사흘 만에, 지원자는 3만 7,000명. 번호표는, 골목 끝까지 이어졌다.</figcaption>
+        </div>
+        <div class="say">
+          <p class="bubble right">줄이… 골목까지 왔습니다.</p>
+          <p class="bubble left">물하고, 의자부터 드려.</p>
+        </div>
+      </figure>
+
+      <!-- CUT 10 -->
+      <figure class="panel">
+        <div class="art">
+          <img src="ep45-cut10.jpg" width="1086" height="1448" loading="lazy"
+               alt="면접실. 50대 후반 남성이 작은 탁자 앞 의자에 앉아 있다. 회색이 섞인 머리, 푸석한 얼굴, 낡은 짙은 재킷 위에 셔츠, 두 손으로 구겨진 서류 봉투를 쥐고 어깨가 조금 굽어 있다. 맞은편 책상 끝과 의자 등받이가 초점 밖으로 흐릿하다. 흰 벽과 창의 부드러운 낮빛.">
+          <figcaption class="narration">면접 질문은, 하나로 줄였다.</figcaption>
+          <span class="sfx light" aria-hidden="true">사각</span>
+        </div>
+        <div class="say">
+          <p class="bubble left">왜, 이 회사입니까.</p>
+          <p class="bubble right">여기 말고는, 제 서류를 안 열어 봤습니다.</p>
+        </div>
+      </figure>
+
+      <!-- CUT 11 -->
+      <figure class="panel">
+        <div class="art">
+          <img src="ep45-cut11.jpg" width="1086" height="1448" loading="lazy"
+               alt="면접관 자리에 앉은 청년의 얼굴 클로즈업, 세 사분면. 짧은 흑발에 짧은 앞머리, 두꺼운 눈썹, 담담하고 흔들리지 않는 눈. 두 손을 책상 위에 가볍게 포갠 채 정면을 본다. 네이비 정장 깃과 흰 셔츠가 아래에 걸리고, 뒤로 흐릿한 흰 벽과 창빛.">
+          <figcaption class="narration">1회차의 나도, 그 말을 했다. 이백 번은 아니고, 사십 번쯤.</figcaption>
+        </div>
+        <div class="say">
+          <p class="bubble left">내일부터, 나오실 수 있습니까.</p>
+          <p class="bubble right">…지금, 뽑히는 겁니까.</p>
+        </div>
+      </figure>
+
+      <!-- CUT 12 -->
+      <figure class="panel">
+        <div class="art">
+          <img src="ep45-cut12.jpg" width="1086" height="1448" loading="lazy"
+               alt="6월의 새 사무실. 아직 정리되지 않은 책상과 이삿짐 상자, 벽에 기대 세워 둔 커다란 흰 현판이 놓여 있고 현판에는 글자가 전혀 없다. 안경 쓴 여성과 네이비 정장의 청년이 책상 옆에 서서 서류 한 장을 함께 내려다본다. 열린 창으로 초록 잎과 밝은 햇빛, 새것 냄새가 나는 빈 방.">
+          <figcaption class="narration"><b>6월.</b><br>재단법인 '두 번째 기회'. 출연금은, 내 지분의 3분의 1.</figcaption>
+        </div>
+        <div class="say">
+          <p class="bubble right">그만큼 내놓으면, 의결권은 어디로 갑니까.</p>
+          <p class="bubble left">재단에 없습니다. 그래야, 재단입니다.</p>
+        </div>
+      </figure>
+
+      <!-- CUT 13 -->
+      <figure class="panel">
+        <div class="art">
+          <img src="ep45-cut13.jpg" width="1086" height="1448" loading="lazy"
+               alt="재단 사무실 회의 탁자 위를 비스듬히 내려다본 구도. 큰 도시 지도와 건물 도면이 펼쳐져 있고, 지도 위 구역과 선, 도면의 칸은 전부 흐릿한 회색 덩어리와 선으로만 남아 글자가 없다. 청년이 한 손가락으로 한 지점을 짚고, 맞은편 여성이 펜을 든 채 몸을 숙여 본다. 낮빛과 서류 더미.">
+          <figcaption class="narration">첫 사업은, 청년 주거였다. 1회차에 내가 죽은 방 같은 방들.</figcaption>
+        </div>
+        <div class="say">
+          <p class="bubble right">고시원부터 시작하십니까.</p>
+          <p class="bubble left">제일 먼저 무너지는 사람이, 거기 있으니까.</p>
+        </div>
+      </figure>
+
+      <!-- CUT 14 -->
+      <figure class="panel">
+        <div class="art">
+          <img src="ep45-cut14.jpg" width="1086" height="1448" loading="lazy"
+               alt="가을 오후, 낮게 단장한 건물 앞. 입구에는 글자 없는 리본 줄이 걸려 있고 사람들이 모여 있다. 앞줄에 마른 30대 후반 남성이 초등학생쯤 된 여자아이의 손을 잡고 서서 문을 바라보고, 남성은 낡은 작업용 재킷 차림에 수척한 얼굴이다. 옆쪽에 네이비 정장의 청년이 서 있다. 따뜻한 오후 햇빛과 사람들의 그림자.">
+          <figcaption class="narration">개관식에, 2020년에 사라졌던 증인이 왔다. 딸의 손을 잡고.</figcaption>
+          <span class="sfx heavy" aria-hidden="true">짝짝</span>
+        </div>
+        <div class="say">
+          <p class="bubble right">그때, 혼자 두지 않으셨죠.</p>
+          <p class="bubble left">이제, 혼자 두지 않는 곳을 만듭니다.</p>
+        </div>
+      </figure>
+
+      <!-- CUT 15 -->
+      <figure class="panel">
+        <div class="art">
+          <img src="ep45-cut15.jpg" width="1086" height="1448" loading="lazy"
+               alt="12월 저녁의 재단 사무실. 안경 쓴 여성이 책상 앞에서 화면이 새하얀 노트북을 두고 인쇄된 보고서를 들고 있으며, 청년이 창가에 서서 컵을 든 채 도시 불빛을 본다. 책상 위 서류철과 작은 스탠드 불빛, 창밖은 푸르고 방 안은 따뜻하다. 한 해를 정리하는 조용한 방.">
+          <figcaption class="narration"><b>12월.</b><br>재단 첫해 적자 12억. 새로 뽑은 사람 612명. 대표 스카우트 제안 3건.</figcaption>
+        </div>
+        <div class="say">
+          <p class="bubble right">적자입니다. 내년엔 줄여야…</p>
+          <p class="bubble left">내년엔, 1,200명 뽑습니다.</p>
+        </div>
+      </figure>
+
+      <!-- CUT 16 -->
+      <figure class="panel">
+        <div class="art">
+          <img src="ep45-cut16.jpg" width="1086" height="1448" loading="lazy"
+               alt="12월 밤의 옥상. 턱선 길이 흑갈색 단발의 여성이 카멜색 재킷 위에 긴 코트를 걸치고 난간에 서 있고, 네이비 정장 위에 검은 외투를 입은 청년이 옆에 서 있다. 두 사람을 옆에서 본 구도로, 난간 아래로 도시의 불빛이 넓게 깔리고 바람에 여자의 머리카락이 조금 날린다. 뒤쪽 옥상 출입문과 짙푸른 밤하늘.">
+          <figcaption class="narration">그날 밤, 지안 씨가 옥상으로 불러냈다.</figcaption>
+        </div>
+        <div class="say">
+          <p class="bubble right">회사는 남 주고, 돈도 안 남기고. 대표님한테 뭐가 남죠.</p>
+          <p class="bubble left">사람이요.</p>
+        </div>
+      </figure>
+
+      <!-- CUT 17 -->
+      <figure class="panel">
+        <div class="art">
+          <img src="ep45-cut17.jpg" width="1086" height="1448" loading="lazy"
+               alt="옥상에서의 여성 얼굴 클로즈업. 흑갈색 단발이 바람에 조금 들리고, 옅은 미소와 흔들리지 않는 눈으로 맞은편 사람을 본다. 볼에 머리카락 한 가닥이 걸리고, 뒤로 흐릿한 도시 불빛과 어두운 밤하늘이 번진다. 한쪽 얼굴에 따뜻한 가로등 빛.">
+          <figcaption class="narration">1회차엔, 이 사람의 청첩장만 받고 가지 못했다.</figcaption>
+        </div>
+        <div class="say">
+          <p class="bubble right">그 사람들 중에, 저도 들어 있어요?</p>
+          <p class="bubble left">지안 씨는, 처음부터 있었습니다.</p>
+        </div>
+      </figure>
+
+      <!-- CUT 18 -->
+      <figure class="panel">
+        <div class="art">
+          <img src="ep45-cut18.jpg" width="1086" height="1448" loading="lazy"
+               alt="밤, 옥상 난간 위 클로즈업. 여자의 두 손이 작고 짙은 반지 상자를 열고 있고, 뚜껑이 젖혀진 안쪽에서 가느다란 금빛 반지가 도시 불빛을 받아 빛난다. 뒤로 초점이 나간 불빛들과 맞은편 남자의 어두운 어깨가 흐릿하게 걸린다. 상자 어디에도 글자는 없다.">
+          <figcaption class="narration">그녀가 꺼낸 건, 서류가 아니었다.</figcaption>
+          <span class="sfx light" aria-hidden="true">딸깍</span>
+        </div>
+        <div class="say">
+          <p class="bubble right">그럼, 이건 제가 먼저 할게요.</p>
+          <p class="bubble left">…이게, 뭡니까.</p>
+        </div>
+      </figure>
+
+      <!-- CUT 19 -->
+      <figure class="panel">
+        <div class="art">
+          <img src="ep45-cut19.jpg" width="1086" height="1448" loading="lazy"
+               alt="옥상에서 남자의 어깨 너머로 본 구도. 앞쪽에 짧은 흑발 남자의 뒷머리와 검은 외투 어깨가 크게 흐릿하고, 그 너머로 여자가 두 손으로 연 반지 상자를 내밀고 서 있다. 뒤로 도시의 불빛이 넓게 번지고 밤바람에 코트 자락이 흔들린다. 조용하고 긴 순간.">
+          <figcaption class="narration">1회차엔, 이 사람의 청첩장을 받기만 했다.</figcaption>
+        </div>
+        <div class="say">
+          <p class="bubble right">결혼해요. 나랑.</p>
+          <p class="bubble right">대답은, 천천히 하셔도 돼요.</p>
+        </div>
+      </figure>
+
+      <!-- CUT 20 -->
+      <figure class="panel">
+        <div class="art">
+          <img src="ep45-cut20.jpg" width="1086" height="1448" loading="lazy"
+               alt="옥상을 멀리서 넓게 본 밤 풍경. 난간 앞에 두 사람이 나란히 서 있고, 검은 외투의 남자와 긴 코트의 여자가 도시의 불빛을 등지고 작게 보인다. 두 사람 사이로 반지 상자의 작은 빛이 점처럼 보이고, 뒤로 끝없이 이어지는 빌딩과 창문 불빛, 짙푸른 밤하늘. 두 사람만 남은 도시.">
+          <figcaption class="narration">답은, 정해져 있었다. 다만 그 답을 말하기 전에, 확인할 게 하나 있었다.<br>— 45화 끝. 46화 「그날이 다가온다」에서 계속.</figcaption>
+        </div>
+        <div class="say">
+          <p class="bubble left">3월 2일, 그다음 날. 시간 있습니까?</p>
+          <p class="bubble right">…그날, 무슨 일인데요.</p>
+        </div>
+      </figure>
+
+    </div>
+
+    <section class="end">
+      <span class="end-mark">45화 끝 · 20컷</span>
+      <p class="end-line">답은, 정해져 있었다.<br>다만 그 답을 말하기 전에, 확인할 게 하나 있었다.</p>
+
+      <nav class="ep-nav" aria-label="회차 이동">
+        <a href="#ep44">‹ 44화 다시 보기</a>
+        <span class="is-off">현재 화 · 45화</span>
+        <a href="#ep46">46화 보기 ›</a>
+
+      <a class="next" href="#ep46" aria-label="46화 보기">
+        <div class="next-in">
+          <img class="next-thumb" src="ep46-cut01.jpg" alt="" width="48" height="62">
+          <div class="next-t">
+            <span class="next-k">46화 · 20컷</span>
+            <h3>그날이 다가온다</h3>
+            <p>1회차의 나는, 2026년 3월 2일 새벽에 죽었다.그래서 3월 3일은, 오지 않았다.</p>
+          </div>
+          <span class="next-go" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg>
+          </span>
+        </div>
+      </a>
+
+      <a class="cta" href="#ep46">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h13M12 5l7 7-7 7"/></svg>
+        46화 바로 읽기
+      </a>
+      <p class="cta-sub">1~50화 1,000컷 공개 · 완결</p>
+    </section>
+
+  </div>
+
+  <!-- ═══════════ 46화 (20컷) ═══════════ -->
+  <div class="ep-view" id="view-46" hidden>
+
+    <div class="reader" id="reader-46">
+
+      <!-- CUT 1 -->
+      <figure class="panel">
+        <div class="art">
+          <img src="ep46-cut01.jpg" width="1086" height="1448" fetchpriority="high"
+               alt="2025년 12월 밤, 옥상. 짧은 흑발에 검은 코트를 입은 청년과 갈색 단발의 여성이 낮은 콘크리트 난간 앞에 마주 서 있다. 두 사람 사이로 흰 입김이 오가고, 뒤로는 창문 불빛이 흩어진 도시의 밤이 넓게 펼쳐져 있다. 아래에서 올라오는 차가운 바람, 굳은 얼굴.">
+          <figcaption class="narration">1회차의 나는, 2026년 3월 2일 새벽에 죽었다.<br>그래서 3월 3일은, 오지 않았다.</figcaption>
+        </div>
+        <div class="say">
+          <p class="bubble right">…그날, 무슨 일인데요.</p>
+          <p class="bubble left">제가 한 번, 죽었던 날입니다.</p>
+        </div>
+      </figure>
+
+      <!-- CUT 2 -->
+      <figure class="panel">
+        <div class="art">
+          <img src="ep46-cut02.jpg" width="1086" height="1448" loading="lazy"
+               alt="밤, 옥상에서의 여성 얼굴 클로즈업. 갈색 단발이 바람에 조금 흔들리고, 입을 다문 채 눈만 크게 떠 있다. 화면 한쪽에 옥상 난간과 흐릿한 도시 불빛, 반대쪽은 짙은 밤하늘. 차갑게 굳은 표정.">
+          <figcaption class="narration">열두 해 전 그날, 아무도 몰랐다. 나도, 몰랐다.</figcaption>
+        </div>
+        <div class="say">
+          <p class="bubble right">농담이시죠.</p>
+          <p class="bubble left">농담이면, 좋겠습니다.</p>
+        </div>
+      </figure>
+
+      <!-- CUT 3 -->
+      <figure class="panel">
+        <div class="art">
+          <img src="ep46-cut03.jpg" width="1086" height="1448" loading="lazy"
+               alt="2025년 12월, 밤의 사무실. 긴 테이블 위에 건물 도면과 지도가 펼쳐져 있고, 선과 칸은 전부 흐릿한 회색 덩어리로만 보인다. 네이비 정장의 청년이 양손을 테이블에 짚고 몸을 숙여 도면을 내려다보고, 크림 가디건에 둥근 안경을 쓴 여성이 옆에서 머그잔을 든 채 같은 곳을 본다. 창밖은 짙은 밤, 책상 스탠드만 켜져 있다.">
+          <figcaption class="narration"><b>2025년 12월.</b><br>가장 먼저 산 것은, 회사가 아니라 건물이었다.</figcaption>
+        </div>
+        <div class="say">
+          <p class="bubble right">이 건물… 고시원이에요?</p>
+          <p class="bubble left">1회차에, 제가 죽은 방이 있는 건물입니다.</p>
+        </div>
+      </figure>
+
+      <!-- CUT 4 -->
+      <figure class="panel">
+        <div class="art">
+          <img src="ep46-cut04.jpg" width="1086" height="1448" loading="lazy"
+               alt="낡은 부동산 사무실, 낮. 칠이 벗겨진 책상 건너편에 마흔을 넘긴 듯한 마른 중년 남성이 낡은 점퍼 차림으로 앉아 있고, 이쪽에 검은 코트의 청년이 서류철을 펼쳐 놓았다. 서류의 글자는 전부 흐릿한 회색 줄이다. 벽에는 빈 흰 게시판, 구석에 전기 히터가 붉게 달아 있다. 의심스러운 눈빛.">
+          <figcaption class="narration">3층, 방 스물두 개. 땅값까지 42억.</figcaption>
+        </div>
+        <div class="say">
+          <p class="bubble left">세입자는 그대로 두세요. 방 하나만 비워 주십시오.</p>
+          <p class="bubble right">사겠다는 사람이… 세입자를 두라고 합니까?</p>
+        </div>
+      </figure>
+
+      <!-- CUT 5 -->
+      <figure class="panel">
+        <div class="art">
+          <img src="ep46-cut05.jpg" width="1086" height="1448" loading="lazy"
+               alt="겨울 저녁의 좁은 골목. 양옆으로 낡은 벽돌 건물이 맞닿아 하늘이 실오라기처럼 보이고, 눈이 조금 쌓인 바닥에 발자국이 남아 있다. 골목 끝에 삼층짜리 낡은 건물과 흰색으로 비어 있는 간판. 검은 코트의 청년 곁에 누런 방한 점퍼를 입고 서류판을 든 중년 공무원이 서서 골목 폭을 재 보듯 고개를 젓는다. 차가운 저녁 빛.">
+          <figcaption class="narration">골목 폭 1미터 80. 소방차는, 들어오지 못한다.</figcaption>
+        </div>
+        <div class="say">
+          <p class="bubble right">이 폭으로는, 소방차 진입이 어렵습니다.</p>
+          <p class="bubble left">그래서, 골목부터 바꾸려고 합니다.</p>
+        </div>
+      </figure>
+
+      <!-- CUT 6 -->
+      <figure class="panel">
+        <div class="art">
+          <img src="ep46-cut06.jpg" width="1086" height="1448" loading="lazy"
+               alt="고시원 3층의 3평 방 안. 좁은 방에 얇은 요와 이불, 낮은 선반, 작은 창문 하나. 벽지는 모서리가 들떠 있고 바닥은 낡은 장판이다. 문가에 검은 코트의 청년이 서서 방 안을 내려다보고, 복도 쪽에는 크림 가디건의 여성이 서류철을 안은 채 안을 들여다본다. 백열전구의 누런 빛과 창으로 든 푸른 겨울 빛이 갈린다.">
+          <figcaption class="narration">1회차의 내 방은, 3층 복도 끝. 3평.</figcaption>
+        </div>
+        <div class="say">
+          <p class="bubble left">여기서, 나는 아무도 없이 죽었습니다.</p>
+          <p class="bubble right">…선배.</p>
+        </div>
+      </figure>
+
+      <!-- CUT 7 -->
+      <figure class="panel">
+        <div class="art">
+          <img src="ep46-cut07.jpg" width="1086" height="1448" loading="lazy"
+               alt="테이블을 비스듬히 내려다본 장면. 삼층 건물의 평면도가 크게 펼쳐져 있고 방 칸마다 붉은 표시 대신 손으로 그은 굵은 검은 동그라미와 사선이 여러 개 얹혀 있다. 평면도의 글자는 전부 흐릿한 회색 선이다. 둥근 안경의 여성이 펜을 든 채 몸을 숙이고, 청년이 한 손가락으로 한 칸을 짚는다. 사무실의 흰 조명.">
+          <figcaption class="narration">그날의 사고는, 하나가 아니었다. 가스, 배선, 그리고 잠긴 비상구.</figcaption>
+        </div>
+        <div class="say">
+          <p class="bubble left">시나리오는 마흔일곱 개. 전부, 미리 지웁니다.</p>
+          <p class="bubble right">도면에 다 표시했어요, 선배. 하나도 빼지 말아요.</p>
+        </div>
+      </figure>
+
+      <!-- CUT 8 -->
+      <figure class="panel">
+        <div class="art">
+          <img src="ep46-cut08.jpg" width="1086" height="1448" loading="lazy"
+               alt="지하 보일러실. 콘크리트 벽을 따라 녹슨 가스 배관이 이어지고 밸브와 계량기가 붙어 있다. 라이트를 든 작업복 차림의 중년 기술자가 배관에 무릎을 굽히고 앉아 손전등 빛을 비추고, 검은 코트의 청년이 뒤에 서서 내려다본다. 천장의 백열등 하나, 바닥에는 물자국과 먼지.">
+          <figcaption class="narration">1회차의 사고는, 3층 가스레인지에서 시작됐다.</figcaption>
+          <span class="sfx heavy" aria-hidden="true">치익</span>
+        </div>
+        <div class="say">
+          <p class="bubble right">배관이 전부 썩었습니다. 다 뜯어내야 해요.</p>
+          <p class="bubble left">값은 상관없습니다. 오늘 안으로 뜯으세요.</p>
+        </div>
+      </figure>
+
+      <!-- CUT 9 -->
+      <figure class="panel">
+        <div class="art">
+          <img src="ep46-cut09.jpg" width="1086" height="1448" loading="lazy"
+               alt="낡은 전기실. 벽에 붙은 배전반 문이 열려 안쪽 차단기와 어지럽게 얽힌 전선이 드러나 있고, 한 가닥에서 작은 불꽃이 튄다. 장갑을 낀 전기 기사가 몸을 젖힌 채 팔을 뻗고, 검은 코트의 청년이 손전등을 비춘다. 푸르스름한 형광등, 벽의 검은 그을음.">
+          <figcaption class="narration">배선은, 사고 사흘 전에 누전됐다. 아무도 고치지 않았다.</figcaption>
+          <span class="sfx heavy" aria-hidden="true">지직</span>
+        </div>
+        <div class="say">
+          <p class="bubble right">이건… 손대다가 크게 날 수 있습니다.</p>
+          <p class="bubble left">그러니까, 지금 손대야죠.</p>
+        </div>
+      </figure>
+
+      <!-- CUT 10 -->
+      <figure class="panel">
+        <div class="art">
+          <img src="ep46-cut10.jpg" width="1086" height="1448" loading="lazy"
+               alt="고시원 계단참의 비상구. 철제 문 손잡이에 굵은 쇠사슬이 여러 겹 감기고 자물쇠가 채워져 있다. 작업복 차림의 남자가 긴 절단기를 쇠사슬에 물리고 온몸에 힘을 주고, 검은 코트의 청년이 옆에서 팔짱을 낀 채 지켜본다. 계단참 창으로 든 차가운 겨울 빛, 벽의 낡은 도색.">
+          <figcaption class="narration">비상구는, 늘 자물쇠로 잠겨 있었다. 불이 나면, 문이 아니라 벽이었다.</figcaption>
+          <span class="sfx heavy" aria-hidden="true">철컥</span>
+        </div>
+        <div class="say">
+          <p class="bubble right">이거, 건물주가 채워 둔 겁니다.</p>
+          <p class="bubble left">이제 이 건물주는, 저입니다.</p>
+        </div>
+      </figure>
+
+      <!-- CUT 11 -->
+      <figure class="panel">
+        <div class="art">
+          <img src="ep46-cut11.jpg" width="1086" height="1448" loading="lazy"
+               alt="2026년 1월, 눈 내린 골목 공사 현장. 낡은 벽돌 건물의 한쪽 벽이 헐려 트여 있고 골목이 넓게 뚫려 있다. 방한복과 안전모 차림의 현장소장이 도면을 펼쳐 들고, 검은 코트 위에 안전모를 쓴 청년이 그 옆에 서서 뚫린 골목을 본다. 흐린 겨울 낮, 쌓인 눈과 공사 자재, 멀리 소방차 한 대가 서 있다.">
+          <figcaption class="narration"><b>2026년 1월.</b><br>골목을 넓히고, 소방 도로를 냈다. 값은 3억 2천.</figcaption>
+        </div>
+        <div class="say">
+          <p class="bubble left">이제 소방차가, 문 앞까지 들어옵니다.</p>
+          <p class="bubble right">이 골목에 차가 들어오는 건, 저도 처음 봅니다.</p>
+        </div>
+      </figure>
+
+      <!-- CUT 12 -->
+      <figure class="panel">
+        <div class="art">
+          <img src="ep46-cut12.jpg" width="1086" height="1448" loading="lazy"
+               alt="사무실 벽에 크게 붙은 격자표. 칸마다 글자 대신 흐릿한 회색 줄이 들어 있고, 모든 칸 위에 굵은 손그림 사선이 그어져 있다. 등을 보인 채 벽을 마주 선 두 사람 — 크림 가디건의 여성과 네이비 정장의 청년. 창으로 든 오후 빛, 바닥에 긴 그림자.">
+          <figcaption class="narration">사고 시나리오 47개. 하나씩 지웠다. 남은 숫자, 0.</figcaption>
+        </div>
+        <div class="say">
+          <p class="bubble right">마지막 하나까지 지웠습니다, 선배.</p>
+          <p class="bubble left">이제 남은 건, 사람을 들이는 일이야.</p>
+        </div>
+      </figure>
+
+      <!-- CUT 13 -->
+      <figure class="panel">
+        <div class="art">
+          <img src="ep46-cut13.jpg" width="1086" height="1448" loading="lazy"
+               alt="보안 상황실. 서버 랙이 늘어선 방에 책상 세 개, 벽면 모니터 여러 대가 전부 흰색과 회색으로 비어 있다. 둥근 안경의 여성이 태블릿을 들고 서서 화면을 가리키고, 어두운 셔츠의 보안 담당 직원이 의자에 앉아 키보드에 손을 올리고 있다. 푸른 조명, 조용한 긴장.">
+          <figcaption class="narration">최민규의 함정은, 건물이 아니라 회사에도 있었다.</figcaption>
+        </div>
+        <div class="say">
+          <p class="bubble right">금융 사고, 해킹, 여론. 3중으로 막았습니다, 선배.</p>
+          <p class="bubble left">그가 움직이면, 제일 먼저 아는 건 우리여야 합니다.</p>
+        </div>
+      </figure>
+
+      <!-- CUT 14 -->
+      <figure class="panel">
+        <div class="art">
+          <img src="ep46-cut14.jpg" width="1086" height="1448" loading="lazy"
+               alt="2026년 2월, 비어 있는 사무실. 책상 위에 전화기 한 대와 식은 커피잔, 벽의 옷걸이에는 검은 코트가 걸려 있다. 사무실 가운데 의자 하나가 비어 있고, 문가에 선 청년의 뒷모습이 보인다. 커튼 사이로 든 낮은 겨울 햇빛 한 줄에 먼지가 떠다닌다. 차갑고 조용한 공기.">
+          <figcaption class="narration"><b>2월.</b><br>최민규는, 석 달째 사라져 있었다.</figcaption>
+        </div>
+        <div class="say">
+          <p class="bubble left">집도, 차도, 계좌도 버렸습니다.</p>
+          <p class="bubble right">버린 사람은 돌아옵니다. 다른 이름으로.</p>
+        </div>
+      </figure>
+
+      <!-- CUT 15 -->
+      <figure class="panel">
+        <div class="art">
+          <img src="ep46-cut15.jpg" width="1086" height="1448" loading="lazy"
+               alt="어머니의 작은 아파트 식탁. 김이 오르는 뚝배기와 반찬 몇 가지가 놓인 밥상, 짧게 파마한 흑회색 머리에 니트 가디건을 입은 예순 무렵 여성이 국그릇을 내려놓으며 앉아 있고, 셔츠 차림의 청년이 마주 앉아 있다. 저녁의 따뜻한 전구 빛, 창밖은 어둡다. 잔주름이 번진 웃는 얼굴.">
+          <figcaption class="narration">어머니는, 그날 얘기를 하지 않으셨다. 대신 밥을 하셨다.</figcaption>
+        </div>
+        <div class="say">
+          <p class="bubble right">3월 2일엔, 집에 와. 엄마가 밥 해 줄게.</p>
+          <p class="bubble left">…네. 꼭 올게요.</p>
+        </div>
+      </figure>
+
+      <!-- CUT 16 -->
+      <figure class="panel">
+        <div class="art">
+          <img src="ep46-cut16.jpg" width="1086" height="1448" loading="lazy"
+               alt="고시원 3층 복도. 좁고 긴 복도 양옆으로 문이 잇따라 붙어 있고 바닥은 낡은 장판, 천장엔 형광등이 하나 걸려 있다. 복도 끝 문 하나만 열려 안쪽에서 빛이 샌다. 검은 코트의 청년과 갈색 단발에 긴 코트를 입은 여성이 나란히 걷고 있고, 두 사람의 그림자가 벽에 길게 늘어진다.">
+          <figcaption class="narration">이 복도에서, 나는 열두 해를 혼자 걸었다.</figcaption>
+        </div>
+        <div class="say">
+          <p class="bubble right">여기서, 혼자였어요?</p>
+          <p class="bubble left">이제는, 혼자 두지 않으려고요.</p>
+        </div>
+      </figure>
+
+      <!-- CUT 17 -->
+      <figure class="panel">
+        <div class="art">
+          <img src="ep46-cut17.jpg" width="1086" height="1448" loading="lazy"
+               alt="리모델링이 끝나 가는 고시원 3층의 넓은 공용 공간. 방을 잇던 벽이 헐려 하나로 트인 자리에 큰 창이 새로 나 있고, 나무 테이블과 긴 벤치, 화분 몇 개가 놓여 있다. 바닥에는 아직 공사 먼지. 가운데에 선 청년과 긴 코트의 여성이 트인 공간을 올려다본다. 창으로 쏟아지는 겨울 오후 햇빛.">
+          <figcaption class="narration">3층 스물두 개 방은, 스물두 개의 방이 아니게 됐다.</figcaption>
+        </div>
+        <div class="say">
+          <p class="bubble left">이 층 이름은, '청년 쉼터'입니다.</p>
+          <p class="bubble right">방을 없애는 겁니까?</p>
+        </div>
+      </figure>
+
+      <!-- CUT 18 -->
+      <figure class="panel">
+        <div class="art">
+          <img src="ep46-cut18.jpg" width="1086" height="1448" loading="lazy"
+               alt="3평 방, 문이 활짝 열려 있다. 방 안은 텅 비어 있고 창가에 나무의자 하나만 놓여 있으며 바닥에 햇빛이 길게 떨어진다. 문틀에 손을 얹은 채 방 안을 보는 청년, 그 뒤 복도에 서 있는 둥근 안경의 여성. 벽지는 새로 발랐지만 방의 크기는 그대로다. 밝고 조용한 빛.">
+          <figcaption class="narration">내가 죽은 방은, 문을 떼지 않았다. 열어 둔 채로 남긴다.</figcaption>
+        </div>
+        <div class="say">
+          <p class="bubble right">이 방만, 왜 그대로 두세요?</p>
+          <p class="bubble left">들어와서, 앉아 볼 수 있게.</p>
+        </div>
+      </figure>
+
+      <!-- CUT 19 -->
+      <figure class="panel">
+        <div class="art">
+          <img src="ep46-cut19.jpg" width="1086" height="1448" loading="lazy"
+               alt="2월의 마지막 밤, 어두운 사무실. 책상 위 휴대폰이 흰 화면을 밝힌 채 놓여 있고 내용은 비어 있다. 책상 뒤에 선 청년이 내려다보듯 휴대폰을 보고, 창밖으로 도시의 불빛이 흩어져 있다. 휴대폰 불빛만 얼굴 아래쪽을 밝힌 차가운 장면.">
+          <figcaption class="narration">2월의 마지막 밤. 모르는 번호가 떴다.</figcaption>
+          <span class="sfx heavy" aria-hidden="true">지이잉</span>
+        </div>
+        <div class="say">
+          <p class="bubble left">…기다렸습니다.</p>
+          <p class="bubble right">오래 버텼군요.</p>
+        </div>
+      </figure>
+
+      <!-- CUT 20 -->
+      <figure class="panel">
+        <div class="art">
+          <img src="ep46-cut20.jpg" width="1086" height="1448" loading="lazy"
+               alt="밤, 어두운 골목의 검은 승용차 옆. 마흔 무렵의 마른 남자가 검은 코트를 입고 휴대폰을 귀에 댄 채 서 있다. 짧은 검은 머리, 깊이 들어간 눈, 입술을 굳게 다문 무표정. 가로등 빛이 얼굴 절반만 비추고 나머지는 짙은 그림자, 뒤로 젖은 아스팔트와 멀리 흐릿한 도시 불빛.">
+          <figcaption class="narration">그의 '내일'은, 내일이 아니라 그날을 가리켰다. — 46화 끝. 47화 「최민규의 마지막 수」에서 계속.</figcaption>
+        </div>
+        <div class="say">
+          <p class="bubble right">내일, 네가 가장 두려워하는 걸 보여 주지.</p>
+          <p class="bubble left">보여 주십시오. 이번엔, 제가 준비한 걸 보시게 될 겁니다.</p>
+        </div>
+      </figure>
+
+    </div>
+
+    <section class="end">
+      <span class="end-mark">46화 끝 · 20컷</span>
+      <p class="end-line">그의 '내일'은, 내일이 아니라<br>그날을 가리켰다.</p>
+
+      <nav class="ep-nav" aria-label="회차 이동">
+        <a href="#ep45">‹ 45화 다시 보기</a>
+        <span class="is-off">현재 화 · 46화</span>
+        <a href="#ep47">47화 보기 ›</a>
+
+      <a class="next" href="#ep47" aria-label="47화 보기">
+        <div class="next-in">
+          <img class="next-thumb" src="ep47-cut01.jpg" alt="" width="48" height="62">
+          <div class="next-t">
+            <span class="next-k">47화 · 20컷</span>
+            <h3>최민규의 마지막 수</h3>
+            <p>2026년 2월 26일.밤 열한 시, 재단 사무실의 불이 아직 켜져 있었다.</p>
+          </div>
+          <span class="next-go" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg>
+          </span>
+        </div>
+      </a>
+
+      <a class="cta" href="#ep47">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h13M12 5l7 7-7 7"/></svg>
+        47화 바로 읽기
+      </a>
+      <p class="cta-sub">1~50화 1,000컷 공개 · 완결</p>
+    </section>
+
+  </div>
+
+  <!-- ═══════════ 47화 (20컷) ═══════════ -->
+  <div class="ep-view" id="view-47" hidden>
+
+    <div class="reader" id="reader-47">
+
+      <!-- CUT 1 -->
+      <figure class="panel">
+        <div class="art">
+          <img src="ep47-cut01.jpg" width="1086" height="1448" fetchpriority="high"
+               alt="2026년 2월 26일 밤 열한 시, 유리 타워 높은 층의 재단 사무실. 긴 책상 위에 노트북과 인쇄된 문서가 펼쳐져 있고, 크림색 니트 위에 짙은 재킷을 입고 둥근 금속테 안경을 쓴 여성이 문서를 든 채 서 있다. 네이비 정장의 청년이 재킷을 벗어 걸치고 몇 걸음 떨어져 서서 그쪽을 본다. 창밖은 도시 불빛, 방 안은 스탠드 한 개의 따뜻한 빛.">
+          <figcaption class="narration"><b>2026년 2월 26일.</b><br>밤 열한 시, 재단 사무실의 불이 아직 켜져 있었다.</figcaption>
+        </div>
+        <div class="say">
+          <p class="bubble right">선배. 이 문서, 지금 열두 군데에 같이 갔습니다.</p>
+          <p class="bubble left">제목은, 뭐라고 썼는데.</p>
+        </div>
+      </figure>
+
+      <!-- CUT 2 -->
+      <figure class="panel">
+        <div class="art">
+          <img src="ep47-cut02.jpg" width="1086" height="1448" loading="lazy"
+               alt="책상을 비스듬히 내려다본 클로즈업. 여러 장이 겹친 인쇄 문서가 펼쳐져 있고 제목 칸은 회색 덩어리로 뭉개져 읽히지 않는다. 옆에 화면이 새하얀 노트북, 문서 위에 청년의 손바닥이 평평하게 놓여 있고 여자의 손이 종이 모서리를 잡고 있다. 차가운 창빛이 종이를 비스듬히 가른다.">
+          <figcaption class="narration">「미래에서 온 사람이, 이 회사를 세웠다.」<br>최민규의 이름으로, 보도자료가 뿌려졌다.</figcaption>
+        </div>
+        <div class="say">
+          <p class="bubble right">검찰하고 금감원에도, 같은 게 들어갔습니다.</p>
+          <p class="bubble left">틀린 말은, 하나도 없네.</p>
+        </div>
+      </figure>
+
+      <!-- CUT 3 -->
+      <figure class="panel">
+        <div class="art">
+          <img src="ep47-cut03.jpg" width="1086" height="1448" loading="lazy"
+               alt="안경 쓴 여성의 얼굴 클로즈업. 어깨 길이 갈색 머리, 둥근 금속테 안경에 노트북의 흰 빛이 반사되고, 눈썹이 굳고 입술을 다문 채 불안을 눌러 담은 표정. 뒤로 흐릿한 어두운 사무실과 창밖 도시 불빛.">
+          <figcaption class="narration">1회차의 나라면, 그 밤에 서류를 다 태웠을 것이다.</figcaption>
+        </div>
+        <div class="say">
+          <p class="bubble right">변호사는 막을 수 없다고 합니다. 사실이든, 아니든.</p>
+          <p class="bubble left">막지 않아.</p>
+        </div>
+      </figure>
+
+      <!-- CUT 4 -->
+      <figure class="panel">
+        <div class="art">
+          <img src="ep47-cut04.jpg" width="1086" height="1448" loading="lazy"
+               alt="청년의 얼굴 클로즈업, 세 사분면. 짧은 흑발과 짧은 앞머리, 두꺼운 눈썹, 담담하고 흔들리지 않는 눈에 옅은 미소. 아래로 네이비 정장 깃과 흰 셔츠, 뒤로 흐릿한 밤의 사무실과 도시 불빛. 방금 무언가를 정한 얼굴.">
+          <figcaption class="narration">폭로는, 부정하는 순간 커진다. 그런데 이야기는, 하는 순간 퍼진다.</figcaption>
+        </div>
+        <div class="say">
+          <p class="bubble right">도윤아. 이거, 더 크게 하자.</p>
+          <p class="bubble left">…더 크게요?</p>
+        </div>
+      </figure>
+
+      <!-- CUT 5 -->
+      <figure class="panel">
+        <div class="art">
+          <img src="ep47-cut05.jpg" width="1086" height="1448" loading="lazy"
+               alt="밤의 재단 회의실을 옆에서 넓게 본 구도. 긴 테이블 둘레에 평범한 사무복 차림의 직원 여섯 명이 앉아 있고, 각자 앞의 노트북과 서류는 전부 흰 화면과 흰 종이로 비어 있다. 뒤쪽 벽의 커다란 화이트보드도 새하얗다. 테이블 끝에 네이비 정장의 청년이 서서 한 손을 테이블에 짚고, 옆자리에 안경 쓴 여성이 펜을 들고 앉아 있다. 차가운 형광등과 푸른 창.">
+          <figcaption class="narration">새벽 두 시, 회의실에 여섯 명이 남았다. 안건은 하나였다.</figcaption>
+        </div>
+        <div class="say">
+          <p class="bubble right">폭로에, 강연으로 답한다고요?</p>
+          <p class="bubble left">부인하면 그 사람 기사가 되고, 말하면 내 이야기가 됩니다.</p>
+        </div>
+      </figure>
+
+      <!-- CUT 6 -->
+      <figure class="panel">
+        <div class="art">
+          <img src="ep47-cut06.jpg" width="1086" height="1448" loading="lazy"
+               alt="밤, 텅 빈 어두운 방. 검은 코트 안에 짙은 터틀넥을 입은 40대 남성이 홀로 앉아 화면이 새하얀 휴대폰을 들고 있고, 그 흰 빛이 무표정한 얼굴 아래쪽을 비춘다. 짧게 뒤로 넘긴 흑발과 관자놀이의 흰머리, 깊이 가라앉은 눈. 뒤로 어두운 벽과 커튼 없는 창의 도시 불빛. 완전한 정적.">
+          <figcaption class="narration">그 사람은, 내가 부인할 시간을 세고 있었을 것이다.</figcaption>
+        </div>
+        <div class="say">
+          <p class="bubble right">부인하는 표정. 그게, 제일 비싼 사진이지.</p>
+          <p class="bubble right">…강연? / 뭐, 별일 아니군.</p>
+        </div>
+      </figure>
+
+      <!-- CUT 7 -->
+      <figure class="panel">
+        <div class="art">
+          <img src="ep47-cut07.jpg" width="1086" height="1448" loading="lazy"
+               alt="2월의 차갑고 밝은 아침, 재단 사무실 로비. 검은 스웨트셔츠에 목걸이 사원증을 건 젊은 여성 직원이 울리는 휴대폰 두 개를 든 채 서 있고, 뒤쪽 책상의 동료가 흰 화면의 모니터 앞에 앉아 있다. 유리벽 너머 보도에 카메라와 녹음기를 든 기자들이 서 있고, 앙상한 나무와 옅은 겨울 햇빛.">
+          <figcaption class="narration"><b>2월 27일, 아침.</b><br>취재 요청은, 두 시간에 마흔한 건이었다.</figcaption>
+        </div>
+        <div class="say">
+          <p class="bubble right">기자들이 오늘 안에 입장을 달랍니다.</p>
+          <p class="bubble left">오늘 저녁에, 직접 말씀하신다고 전하세요.</p>
+        </div>
+      </figure>
+
+      <!-- CUT 8 -->
+      <figure class="panel">
+        <div class="art">
+          <img src="ep47-cut08.jpg" width="1086" height="1448" loading="lazy"
+               alt="오후의 텅 빈 극장 객석을 무대 쪽에서 넓게 본 구도. 짙은 적갈색 좌석이 층층이 비어 있고, 무대 앞 가장자리에 네이비 정장의 청년이 혼자 서서 텅 빈 객석을 올려다보고 있다. 무대 배경에는 글자 없는 짙은 커튼, 머리 위 작업등 하나. 높은 창으로 차가운 겨울 빛.">
+          <figcaption class="narration">강연장은, 원래 3월 개관식에 쓰려던 강당이었다.</figcaption>
+        </div>
+        <div class="say">
+          <p class="bubble right">사백 석입니다. 초대장, 몇 장 보낼까요.</p>
+          <p class="bubble left">삼천 장. 서 있는 사람이, 더 많아야 해.</p>
+        </div>
+      </figure>
+
+      <!-- CUT 9 -->
+      <figure class="panel">
+        <div class="art">
+          <img src="ep47-cut09.jpg" width="1086" height="1448" loading="lazy"
+               alt="2월 말의 해질녘, 극장 건물 앞. 두꺼운 겨울 코트를 입은 평범한 사람들이 보도 끝 골목 모퉁이까지 긴 줄을 서 있고, 유리문 앞에 짙은 코트를 입은 직원 둘이 태블릿을 들고 서 있다. 로비에서 따뜻한 빛이 새어 나오고 하늘은 차가운 푸른 저녁. 좌석보다 많은 사람.">
+          <figcaption class="narration">저녁 여섯 시. 신청은 11만이었고, 문 앞에 선 사람은 3,000이었다.</figcaption>
+        </div>
+        <div class="say">
+          <p class="bubble right">자리가 없습니다. 밖에 세울까요.</p>
+          <p class="bubble left">문 열어. 밖에 스크린 세우고, 추운 사람부터 들여.</p>
+        </div>
+      </figure>
+
+      <!-- CUT 10 -->
+      <figure class="panel">
+        <div class="art">
+          <img src="ep47-cut10.jpg" width="1086" height="1448" loading="lazy"
+               alt="무대 뒤 어두운 커튼 옆 통로. 네이비 정장의 청년이 소매를 여미며 곧게 서 있고, 옆에 안경 쓴 여성이 서류판을 가슴에 안은 채 함께 서 있다. 두 사람의 얼굴 한쪽을 무대 너머에서 오는 따뜻한 빛이 비춘다. 뒤로 케이블과 민무늬 벽. 나가기 직전의 1분.">
+          <figcaption class="narration">무대 뒤에서, 도윤이 마지막으로 물었다.</figcaption>
+        </div>
+        <div class="say">
+          <p class="bubble right">선배. 정말, 그 말 하실 겁니까.</p>
+          <p class="bubble left">응. 오늘은, 숨길 이유가 없어서.</p>
+        </div>
+      </figure>
+
+      <!-- CUT 11 -->
+      <figure class="panel">
+        <div class="art">
+          <img src="ep47-cut11.jpg" width="1086" height="1448" loading="lazy"
+               alt="객석 뒤에서 본 극장 전경. 앞쪽에 관객들의 뒷머리와 어깨가 어둡게 깔리고, 그 너머 밝게 켜진 무대에 네이비 정장의 청년이 낮은 연단 앞에 작게 서 있다. 무대 뒤는 글자 없는 짙은 배경, 따뜻한 스포트라이트, 앞줄 관객들의 얼굴이 희미하게 밝다.">
+          <figcaption class="narration">조명이 올라갔고, 카메라는 열일곱 대가 나를 봤다.</figcaption>
+        </div>
+        <div class="say">
+          <p class="bubble right">늦게 와서 죄송합니다. 바로 시작하겠습니다.</p>
+          <p class="bubble right">미래에서 왔다는 말, 이제 제가 하겠습니다.</p>
+        </div>
+      </figure>
+
+      <!-- CUT 12 -->
+      <figure class="panel">
+        <div class="art">
+          <img src="ep47-cut12.jpg" width="1086" height="1448" loading="lazy"
+               alt="무대 위 청년의 얼굴 클로즈업. 한쪽 얼굴은 스포트라이트에 강하게 밝고 반대쪽은 그림자, 어두운 객석을 똑바로 보는 눈. 화면 앞쪽에 초점이 나간 마이크 머리가 크게 걸리고 뒤로 새까만 강당. 방을 멈추게 한 문장.">
+          <figcaption class="narration">3초. 강당이, 통째로 멈췄다.</figcaption>
+          <span class="sfx heavy" aria-hidden="true">웅—</span>
+        </div>
+        <div class="say">
+          <p class="bubble right">저는, 미래에서 왔습니다.</p>
+          <p class="bubble right">증명할 방법은, 없습니다.</p>
+        </div>
+      </figure>
+
+      <!-- CUT 13 -->
+      <figure class="panel">
+        <div class="art">
+          <img src="ep47-cut13.jpg" width="1086" height="1448" loading="lazy"
+               alt="무대 앞에서 본 객석. 무대 빛을 받은 수백 개의 얼굴이 층층이 이어지고, 몇몇은 눈을 크게 뜨고 몇몇은 막 웃기 시작했으며, 사진기자들이 카메라를 들어 올린다. 두 번째 줄의 기자가 녹음기를 앞으로 내밀고 몸을 숙인다. 따뜻한 무대 빛과 그 너머 어두운 강당.">
+          <figcaption class="narration">웃음이 터졌다. 그리고 조금 뒤에, 웃음이 멈췄다. 다들, 다음 말을 기다렸다.</figcaption>
+          <span class="sfx light" aria-hidden="true">웅성</span>
+        </div>
+        <div class="say">
+          <p class="bubble right">그럼 회귀는, 사실이 아닙니까.</p>
+          <p class="bubble left">사실 여부는, 제가 정할 수 없습니다.</p>
+        </div>
+      </figure>
+
+      <!-- CUT 14 -->
+      <figure class="panel">
+        <div class="art">
+          <img src="ep47-cut14.jpg" width="1086" height="1448" loading="lazy"
+               alt="밝게 켜진 무대 위. 네이비 정장의 청년이 연단에서 떨어져 무대 앞 가장자리로 걸어 나오며, 한 손에 낡은 작은 수첩을 펼쳐 들고 있다. 뒤로 빈 마이크 스탠드, 화면 아래쪽으로 어두운 객석과 희미한 얼굴들. 직접 말하러 나온 사람.">
+          <figcaption class="narration">그래서 나는, 연단을 떠나 무대 앞으로 걸어 나갔다.</figcaption>
+        </div>
+        <div class="say">
+          <p class="bubble right">증명할 수 없는 건, 이야기라고 부르겠습니다.</p>
+          <p class="bubble left">2014년 3월 3일. 저는, 3평 방에서 눈을 떴습니다.</p>
+        </div>
+      </figure>
+
+      <!-- CUT 15 -->
+      <figure class="panel">
+        <div class="art">
+          <img src="ep47-cut15.jpg" width="1086" height="1448" loading="lazy"
+               alt="밤의 아주 작은 고시원 방. 좁은 침대에 얇은 담요, 높은 창 하나 아래 작은 책상, 민무늬 벽, 희미한 전구 하나, 못에 걸린 얇은 코트. 방 안에 사람은 없다. 창에서 드는 차가운 푸른 빛과 약한 노란 전구빛이 벽에서 만난다. 무대에서 기억으로 그려 낸 방.">
+          <figcaption class="narration">그 방에는 창이 하나 있었고, 겨울엔 그 창으로 바람이 들어왔습니다.</figcaption>
+        </div>
+        <div class="say">
+          <p class="bubble right">거기서 세 번 죽을 뻔했습니다. 병으로, 빚으로, 사람 때문에.</p>
+          <p class="bubble left">그때 저를 죽인 건 사고가 아니었습니다. 아무도 안 와서였습니다.</p>
+        </div>
+      </figure>
+
+      <!-- CUT 16 -->
+      <figure class="panel">
+        <div class="art">
+          <img src="ep47-cut16.jpg" width="1086" height="1448" loading="lazy"
+               alt="극장을 옆에서 본 구도. 네이비 정장의 청년이 무대 앞 가장자리에서 한 손을 객석 쪽으로 열어 보이고, 뒤에는 글자 없는 거대한 흰 스크린이 환하게 빛난다. 아래쪽 객석의 얼굴들이 모두 무대를 올려다보고 있다. 따뜻한 빛, 공개된 자리에서 하는 약속.">
+          <figcaption class="narration">말이 끝나자, 무대 뒤 스크린에 오늘의 약속이 떴다.</figcaption>
+        </div>
+        <div class="say">
+          <p class="bubble right">그 방 같은 방을, 올해 안에 백 채 없애겠습니다.</p>
+          <p class="bubble left">돈은, 제가 냅니다. 이름은, 안 남깁니다.</p>
+        </div>
+      </figure>
+
+      <!-- CUT 17 -->
+      <figure class="panel">
+        <div class="art">
+          <img src="ep47-cut17.jpg" width="1086" height="1448" loading="lazy"
+               alt="객석 전체가 일어나 박수치는 장면. 사람들이 자리에서 일어나 손뼉을 치고 몇몇은 휴대폰을 들어 올려 촬영하며, 어둠 속에서 카메라 플래시가 터진다. 멀리 밝은 무대 앞에 네이비 정장의 청년이 혼자 작게 서 있다. 따뜻한 무대 빛과 흰 섬광.">
+          <figcaption class="narration">폭로는, 강연이 되었다. 다음 날 아침, 기사 제목이 전부 바뀌었다.</figcaption>
+          <span class="sfx heavy" aria-hidden="true">짝짝</span>
+        </div>
+        <div class="say">
+          <p class="bubble right">대표님, 한 말씀만 더!</p>
+          <p class="bubble left">이야기는, 여기까지입니다.</p>
+        </div>
+      </figure>
+
+      <!-- CUT 18 -->
+      <figure class="panel">
+        <div class="art">
+          <img src="ep47-cut18.jpg" width="1086" height="1448" loading="lazy"
+               alt="극장 뒤쪽. 어두운 통로에서 열린 문 하나로 복도 불빛이 들어오고, 그 문가에 검은 긴 코트를 입은 40대 남성이 홀로 서 있다. 무대 쪽에서 넘어온 빛이 그의 한쪽 옆모습을 비추고, 앞쪽으로 관객들의 검은 뒷모습이 깔린다. 엉뚱한 순간에 도착한 사람.">
+          <figcaption class="narration">그때, 뒤쪽 문이 열렸다.</figcaption>
+          <span class="sfx light" aria-hidden="true">끼익</span>
+        </div>
+        <div class="say">
+          <p class="bubble right">저 사람, 초대 명단에 없는데요.</p>
+          <p class="bubble left">…막지 마세요.</p>
+        </div>
+      </figure>
+
+      <!-- CUT 19 -->
+      <figure class="panel">
+        <div class="art">
+          <img src="ep47-cut19.jpg" width="1086" height="1448" loading="lazy"
+               alt="남자의 얼굴 클로즈업. 극장 어둠 속에서 무대 빛이 얼굴 절반을 비추고, 무표정한 이목구비는 전혀 흔들리지 않는다. 짧게 뒤로 넘긴 흑발과 관자놀이의 흰머리, 깊고 읽히지 않는 눈. 주변에 관객들의 흐릿한 실루엣.">
+          <figcaption class="narration">박수 소리 사이로, 그 얼굴이 웃고 있었다. 열두 해 만에 처음 봤다.</figcaption>
+          <span class="sfx light" aria-hidden="true">짝</span>
+        </div>
+        <div class="say">
+          <p class="bubble right">이야기, 잘 들었습니다.</p>
+          <p class="bubble left">그런데 그 이야기, 결말이 빠졌군요.</p>
+        </div>
+      </figure>
+
+      <!-- CUT 20 -->
+      <figure class="panel">
+        <div class="art">
+          <img src="ep47-cut20.jpg" width="1086" height="1448" loading="lazy"
+               alt="무대에서 본 극장. 좌석 사이 중앙 통로를 검은 긴 코트의 40대 남성이 카메라 쪽으로 걸어오고, 양옆 관객들이 고개를 돌려 그를 본다. 따뜻한 무대 빛이 좌석 위로 비스듬히 내려오고, 화면 아래 가장자리에 밝은 무대 끝과 서 있는 신발 한 켤레. 두 사람 사이의 스무 걸음.">
+          <figcaption class="narration">무대까지 스무 걸음. 그가 걸어오는 동안, 나는 1회차의 그 방을 떠올렸다. 이번엔, 그 방에 아무도 없었다.<br>— 47화 끝. 48화 「2026년 3월 1일」에서 계속.</figcaption>
+        </div>
+        <div class="say">
+          <p class="bubble right">3월 2일. 강연료는, 그날 받으러 오지.</p>
+          <p class="bubble left">그 날짜는, 이제 제가 씁니다.</p>
+        </div>
+      </figure>
+
+    </div>
+
+    <section class="end">
+      <span class="end-mark">47화 끝 · 20컷</span>
+      <p class="end-line">이번엔, 그 방에<br>아무도 없었다.</p>
+
+      <nav class="ep-nav" aria-label="회차 이동">
+        <a href="#ep46">‹ 46화 다시 보기</a>
+        <span class="is-off">현재 화 · 47화</span>
+        <a href="#ep48">48화 보기 ›</a>
+
+      <a class="next" href="#ep48" aria-label="48화 보기">
+        <div class="next-in">
+          <img class="next-thumb" src="ep48-cut01.jpg" alt="" width="48" height="62">
+          <div class="next-t">
+            <span class="next-k">48화 · 20컷</span>
+            <h3>2026년 3월 1일</h3>
+            <p>2월 27일, 밤 열한 시.스무 걸음이, 끝났다.</p>
+          </div>
+          <span class="next-go" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg>
+          </span>
+        </div>
+      </a>
+
+      <a class="cta" href="#ep48">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h13M12 5l7 7-7 7"/></svg>
+        48화 바로 읽기
+      </a>
+      <p class="cta-sub">1~50화 1,000컷 공개 · 완결</p>
+    </section>
+
+  </div>
+
+  <!-- ═══════════ 48화 (20컷) ═══════════ -->
+  <div class="ep-view" id="view-48" hidden>
+
+    <div class="reader" id="reader-48">
+
+      <!-- CUT 1 -->
+      <figure class="panel">
+        <div class="art">
+          <img src="ep48-cut01.jpg" width="1086" height="1448" fetchpriority="high"
+               alt="밤의 극장 객석 중앙 통로 끝, 무대 앞. 검은 긴 코트 안에 짙은 터틀넥을 입은 40대 남성이 네이비 정장의 청년과 몇 걸음 거리에서 마주 서 있다. 남자는 짧게 뒤로 넘긴 흑발과 관자놀이의 흰머리, 무표정한 얼굴이고, 청년은 짧은 흑발에 두꺼운 눈썹, 담담한 눈이다. 양옆으로 어두운 좌석이 층층이 이어지고, 무대에서 넘어온 따뜻한 빛이 두 사람의 옆을 비스듬히 가른다.">
+          <figcaption class="narration">2월 27일, 밤 열한 시.<br>스무 걸음이, 끝났다.</figcaption>
+        </div>
+        <div class="say">
+          <p class="bubble right">강연, 잘 들었습니다. 결말은, 아직 안 썼더군요.</p>
+          <p class="bubble left">결말은, 이제 제가 씁니다.</p>
+        </div>
+      </figure>
+
+      <!-- CUT 2 -->
+      <figure class="panel">
+        <div class="art">
+          <img src="ep48-cut02.jpg" width="1086" height="1448" loading="lazy"
+               alt="남자의 얼굴 클로즈업. 극장 어둠 속에서 무대 빛이 얼굴 절반만 비추고, 깊게 들어간 눈과 굳게 다문 입술이 전혀 흔들리지 않는다. 짧게 넘긴 흑발, 관자놀이의 흰머리, 검은 코트 깃. 뒤로 초점이 나간 관객석의 검은 윤곽과 무대 빛의 번짐.">
+          <figcaption class="narration">그는 내가 무서워하는 걸, 아직 사고라고 생각했다.</figcaption>
+        </div>
+        <div class="say">
+          <p class="bubble right">3월 2일. 그날 널 죽이는 건, 사람이 아니야.</p>
+          <p class="bubble left">압니다. 아무도, 안 오는 거죠.</p>
+        </div>
+      </figure>
+
+      <!-- CUT 3 -->
+      <figure class="panel">
+        <div class="art">
+          <img src="ep48-cut03.jpg" width="1086" height="1448" loading="lazy"
+               alt="2월의 추운 밤, 극장 건물 앞 도로. 검은 승용차의 뒷문이 열려 있고, 검은 긴 코트의 남자가 차 안으로 몸을 반쯤 넣은 뒷모습만 보인다. 유리문 앞에 네이비 정장의 청년이 서서 그쪽을 보고, 옆에 둥근 안경을 쓴 여성이 서류판을 안고 있다. 가로등 빛과 젖은 아스팔트 반사, 뒤로 텅 빈 보도와 낮은 건물들.">
+          <figcaption class="narration">열한 시. 그는, 세 번째로 사라졌다.</figcaption>
+          <span class="sfx heavy" aria-hidden="true">부웅</span>
+        </div>
+        <div class="say">
+          <p class="bubble right">따라갈까요.</p>
+          <p class="bubble left">아니. 이제, 곧 만나게 됩니다.</p>
+        </div>
+      </figure>
+
+      <!-- CUT 4 -->
+      <figure class="panel">
+        <div class="art">
+          <img src="ep48-cut04.jpg" width="1086" height="1448" loading="lazy"
+               alt="2월 28일 아침, 밝은 사무실. 둥근 금속테 안경에 갈색 어깨 길이 머리, 크림 니트 위에 짧은 짙은 재킷을 입은 여성이 태블릿을 가슴에 안고 청년 앞에 서 있고, 청년은 책상 모서리에 기대어 그 말을 듣고 있다. 태블릿 화면은 흰색으로 비어 있다. 창으로 든 겨울 아침 빛, 뒤로 정돈된 사무실과 유리벽.">
+          <figcaption class="narration"><b>2월 28일.</b><br>개관식 초대장은, 그에게도 갔다.</figcaption>
+        </div>
+        <div class="say">
+          <p class="bubble right">초대장, 보냈습니다. 오실까요.</p>
+          <p class="bubble left">안 와. 대신, 다른 방식으로 올 거야.</p>
+        </div>
+      </figure>
+
+      <!-- CUT 5 -->
+      <figure class="panel">
+        <div class="art">
+          <img src="ep48-cut05.jpg" width="1086" height="1448" loading="lazy"
+               alt="2월 28일 저녁, 어머니의 새 아파트 거실. 짧게 파마한 흑회색 머리에 니트 가디건을 입은 예순 무렵 여성이 밝게 켜진 부엌 문가에 서서 이쪽을 보고, 셔츠 차림의 청년이 소파 옆에 서 있다. 따뜻한 전구 빛, 넓고 정돈된 거실, 창밖은 어두운 겨울 밤. 저녁을 약속하는 얼굴.">
+          <figcaption class="narration">2월 28일 저녁.<br>어머니가 3월 1일을 물으셨다.</figcaption>
+        </div>
+        <div class="say">
+          <p class="bubble right">3월 1일 저녁, 다 불러. 엄마가 차릴게.</p>
+          <p class="bubble left">사람이, 좀 많습니다.</p>
+        </div>
+      </figure>
+
+      <!-- CUT 6 -->
+      <figure class="panel">
+        <div class="art">
+          <img src="ep48-cut06.jpg" width="1086" height="1448" loading="lazy"
+               alt="여성의 얼굴 클로즈업. 짧게 파마한 흑회색 머리, 잔주름이 번진 눈가, 입꼬리를 올린 옅은 웃음과 눈을 가늘게 뜨고 묻는 표정. 니트 가디건 깃과 목에 건 얇은 목걸이, 뒤로 흐릿한 부엌의 따뜻한 빛. 대답을 기다리는 어머니.">
+          <figcaption class="narration">어머니는 손가락을 접어 세지 않고, 장바구니를 드셨다.</figcaption>
+        </div>
+        <div class="say">
+          <p class="bubble right">몇 명인데.</p>
+          <p class="bubble left">…아홉 명입니다.</p>
+        </div>
+      </figure>
+
+      <!-- CUT 7 -->
+      <figure class="panel">
+        <div class="art">
+          <img src="ep48-cut07.jpg" width="1086" height="1448" loading="lazy"
+               alt="3월 1일 아침, 동네 재래시장 골목. 짧게 파마한 흑회색 머리의 예순 무렵 여성이 누런 장바구니를 한 손에 들고 좌판 앞에서 반찬을 고르고, 검은 코트 위에 목도리를 두른 30대 청년이 그 뒤에 서서 장바구니를 대신 들어 주고 있다. 좌판의 물건은 형체만 흐릿하고 글자는 없다. 아침 햇빛과 사람들의 오가는 그림자, 좁은 골목.">
+          <figcaption class="narration">3월 1일 아침.<br>어머니는 시장에 갔고, 나는 그 뒤를 따라갔다.</figcaption>
+        </div>
+        <div class="say">
+          <p class="bubble right">이건, 네가 어릴 때 좋아하던 거.</p>
+          <p class="bubble left">…그걸, 아직 기억하세요.</p>
+        </div>
+      </figure>
+
+      <!-- CUT 8 -->
+      <figure class="panel">
+        <div class="art">
+          <img src="ep48-cut08.jpg" width="1086" height="1448" loading="lazy"
+               alt="3월 1일 오후, 리모델링이 끝난 고시원 3층의 넓은 공용 공간. 방을 잇던 벽이 헐려 트인 자리에 큰 창이 나 있고, 긴 나무 테이블과 벤치, 화분 몇 개, 벽에 걸린 액자들은 전부 흰색으로 비어 있다. 둥근 안경의 여성이 테이블 위 서류를 정리하고, 네이비 정장의 청년이 창가에 서서 방 안을 본다. 창으로 쏟아지는 봄기운 섞인 오후 햇빛.">
+          <figcaption class="narration">3월 1일 오후.<br>쉼터는, 내일을 기다리며 조용했다.</figcaption>
+        </div>
+        <div class="say">
+          <p class="bubble right">내일 문 열면, 사람들이 옵니다.</p>
+          <p class="bubble left">3층 끝 방도, 열어 둬.</p>
+        </div>
+      </figure>
+
+      <!-- CUT 9 -->
+      <figure class="panel">
+        <div class="art">
+          <img src="ep48-cut09.jpg" width="1086" height="1448" loading="lazy"
+               alt="3평 남짓한 작은 방, 문이 활짝 열려 있다. 방 안은 텅 비어 있고 창가에 나무의자 하나만 놓여 있으며, 새로 바른 벽지와 낡은 장판이 그대로다. 문틀 앞에 갈색 단발에 카멜색 재킷을 입은 여성이 서 있고, 그 옆에 검은 코트의 청년이 서서 방 안을 함께 본다. 복도 쪽 푸른 빛과 창으로 든 밝은 햇빛이 방바닥에서 만난다.">
+          <figcaption class="narration">1회차의 이 방엔, 문이 없었다. 잠긴 문뿐이었다.</figcaption>
+        </div>
+        <div class="say">
+          <p class="bubble right">이 방은, 안 잠그는 거죠.</p>
+          <p class="bubble left">네. 누구든, 앉아 볼 수 있게.</p>
+        </div>
+      </figure>
+
+      <!-- CUT 10 -->
+      <figure class="panel">
+        <div class="art">
+          <img src="ep48-cut10.jpg" width="1086" height="1448" loading="lazy"
+               alt="3월 1일 저녁, 어머니의 집 큰 거실 식탁. 긴 식탁에 여덟 명이 둘러앉아 있다 — 짧게 파마한 흑회색 머리의 여성이 끝자리에, 네이비 정장의 청년, 갈색 단발에 카멜색 재킷의 여성, 둥근 안경에 크림 니트의 여성, 그리고 평범한 사무복 차림의 젊은 남녀 네 명. 뚝배기와 반찬 접시에서 김이 오르고, 따뜻한 전구 빛이 온 식탁을 덮는다. 창밖은 어두운 밤, 가득 찬 테이블.">
+          <figcaption class="narration">3월 1일, 저녁 일곱 시.<br>테이블에, 여덟 명이 앉았다.</figcaption>
+          <span class="sfx light" aria-hidden="true">와글</span>
+        </div>
+        <div class="say">
+          <p class="bubble right">다들, 많이 먹어. 오늘은 내가 상이다.</p>
+          <p class="bubble left">어머님, 이거 진짜 맛있어요.</p>
+        </div>
+      </figure>
+
+      <!-- CUT 11 -->
+      <figure class="panel">
+        <div class="art">
+          <img src="ep48-cut11.jpg" width="1086" height="1448" loading="lazy"
+               alt="1회차의 기억, 차갑고 푸른 3평 고시원 방. 좁은 침대에 얇은 담요, 책상 위엔 김이 오르는 라면 냄비 하나와 휴대폰, 높은 창으로 드는 푸른 겨울밤 빛, 백열전구의 약한 노란 빛. 방 안에 사람은 없고, 침대에 걸터앉은 남자의 어깨와 등만 화면 가장자리에 흐릿하게 걸린다. 다른 회차의 따뜻한 장면과 대비되는, 색이 빠진 듯 차가운 방.">
+          <figcaption class="narration">1회차의 오늘 이 시간, 나는 라면 하나를 끓여 먹고 누웠다.</figcaption>
+        </div>
+        <div class="say">
+          <p class="bubble right">3월 1일. 전화한 사람은, 없었다.</p>
+          <p class="bubble left">내일이면, 끝난다.</p>
+        </div>
+      </figure>
+
+      <!-- CUT 12 -->
+      <figure class="panel">
+        <div class="art">
+          <img src="ep48-cut12.jpg" width="1086" height="1448" loading="lazy"
+               alt="따뜻한 집 식탁, 두 사람의 상반신. 짧게 파마한 흑회색 머리의 여성이 둥근 금속테 안경을 쓴 젊은 여성의 두 손을 자기 두 손으로 감싸 잡고 눈가를 접으며 크게 웃고, 안경 쓴 여성은 고개를 조금 숙이고 부끄럽게 웃는다. 앞쪽 식탁 가장자리에 반찬 접시와 잔이 놓여 있고, 뒤로 다른 손님들의 어깨가 흐릿하다. 전구 빛이 두 사람의 손 위에 따뜻하다.">
+          <figcaption class="narration">어머니는 도윤의 손을 잡고, 오래 웃으셨다.</figcaption>
+        </div>
+        <div class="say">
+          <p class="bubble right">우리 애 회사에서, 제일 중요한 사람이라며.</p>
+          <p class="bubble left">…아뇨. 선배가, 제일 중요합니다.</p>
+        </div>
+      </figure>
+
+      <!-- CUT 13 -->
+      <figure class="panel">
+        <div class="art">
+          <img src="ep48-cut13.jpg" width="1086" height="1448" loading="lazy"
+               alt="식탁 끝, 잔을 든 두 사람을 옆에서 본 구도. 갈색 단발에 카멜색 재킷을 입은 여성이 잔을 가슴 앞에 들고 옅게 웃으며 청년을 보고, 검은 코트를 벗어 의자에 걸친 셔츠 차림의 청년이 그쪽을 보고 있다. 두 사람 앞에 반쯤 빈 접시, 뒤로 식탁의 다른 사람들이 흐릿하다. 늦은 저녁의 낮고 따뜻한 빛.">
+          <figcaption class="narration">1회차엔, 3월 3일이 없었다.</figcaption>
+        </div>
+        <div class="say">
+          <p class="bubble right">내일 끝나면, 뭐 하실 거예요.</p>
+          <p class="bubble left">3월 3일 아침에, 달리기요.</p>
+        </div>
+      </figure>
+
+      <!-- CUT 14 -->
+      <figure class="panel">
+        <div class="art">
+          <img src="ep48-cut14.jpg" width="1086" height="1448" loading="lazy"
+               alt="식탁 위로 모인 잔들. 여덟 개의 잔이 테이블 가운데에서 서로 닿을 듯 모이고, 손과 손목이 사방에서 뻗어 있다. 잔 안의 물과 술이 전구 빛을 받아 반짝이고, 뒤로 웃는 얼굴들이 초점 없이 번지며, 가장자리에 짧게 파마한 흑회색 머리의 여성과 네이비 정장의 청년 얼굴이 보인다. 따뜻한 빛으로 가득한 순간.">
+          <figcaption class="narration">건배는, 아무도 말하지 않아도 됐다.</figcaption>
+          <span class="sfx light" aria-hidden="true">짠</span>
+        </div>
+        <div class="say">
+          <p class="bubble right">우리 애, 이번엔 웃으면서 살자.</p>
+          <p class="bubble left">네. 이번엔, 웃으면서.</p>
+        </div>
+      </figure>
+
+      <!-- CUT 15 -->
+      <figure class="panel">
+        <div class="art">
+          <img src="ep48-cut15.jpg" width="1086" height="1448" loading="lazy"
+               alt="밤 열한 시, 아파트 현관 안쪽. 짧게 파마한 흑회색 머리의 여성이 열린 문가에 서서 손을 조금 들어 보이고, 문 밖 복도에 검은 코트를 입은 청년이 돌아서서 어머니를 보고 있다. 뒤로 식탁이 정리된 거실과 따뜻한 스탠드 불빛, 복도는 차가운 형광등. 헤어지기 싫은 짧은 순간.">
+          <figcaption class="narration">열한 시. 다들 돌아갔고, 어머니는 문 앞까지 나오셨다.</figcaption>
+        </div>
+        <div class="say">
+          <p class="bubble right">내일, 잘하고 와.</p>
+          <p class="bubble left">네. 내일 끝나면, 또 올게요.</p>
+        </div>
+      </figure>
+
+      <!-- CUT 16 -->
+      <figure class="panel">
+        <div class="art">
+          <img src="ep48-cut16.jpg" width="1086" height="1448" loading="lazy"
+               alt="3월 1일 밤, 어두운 거실 창가. 검은 코트를 벗어 걸친 셔츠 차림의 청년이 유리창 앞에 서서 휴대폰을 귀로 대고 있고, 창밖으로 도시의 불빛이 넓게 깔린다. 방 안은 켜지 않은 전등으로 어둡고 휴대폰 화면 빛이 턱과 뺨 아래를 밝힌다. 유리에 비친 얼굴과 바깥 불빛이 겹친다. 조용한 긴장.">
+          <figcaption class="narration">자정 십 분 전, 도윤에게서 전화가 왔다.</figcaption>
+          <span class="sfx light" aria-hidden="true">지이잉</span>
+        </div>
+        <div class="say">
+          <p class="bubble right">선배. 명단에, 한 사람이 더 있습니다.</p>
+          <p class="bubble left">누구.</p>
+        </div>
+      </figure>
+
+      <!-- CUT 17 -->
+      <figure class="panel">
+        <div class="art">
+          <img src="ep48-cut17.jpg" width="1086" height="1448" loading="lazy"
+               alt="밤의 보안 상황실. 서버 랙이 늘어선 방에서 둥근 금속테 안경에 크림 니트를 입은 여성이 태블릿을 두 손으로 들고 서 있고, 화면은 흰색으로 비어 있다. 옆 책상에 보안 담당 직원이 앉아 모니터를 본다. 푸른 조명과 화면 빛이 안경에 반사되고, 여성의 입술은 굳게 다물려 있다. 이름 하나를 발견한 얼굴.">
+          <figcaption class="narration">참석 신청 214명.<br>마지막 한 명은, 본인 이름으로 들어와 있었다.</figcaption>
+        </div>
+        <div class="say">
+          <p class="bubble right">최민규. 자기 이름으로, 신청했습니다.</p>
+          <p class="bubble left">…그렇군요.</p>
+        </div>
+      </figure>
+
+      <!-- CUT 18 -->
+      <figure class="panel">
+        <div class="art">
+          <img src="ep48-cut18.jpg" width="1086" height="1448" loading="lazy"
+               alt="청년의 얼굴 클로즈업, 세 사분면. 짧은 흑발과 짧은 앞머리, 두꺼운 눈썹, 놀라지 않고 오히려 가라앉은 눈과 옅게 굳은 입꼬리. 어두운 방 안에서 창밖 도시 불빛이 얼굴 한쪽을 차갑게 비추고, 반대쪽은 그림자. 뒤로 흐릿한 창과 불빛. 답을 이미 정한 얼굴.">
+          <figcaption class="narration">그는 도망치지 않았다.<br>이름을 걸고, 내 문 앞에 오겠다고 했다.</figcaption>
+        </div>
+        <div class="say">
+          <p class="bubble right">경찰에, 미리 말할까요.</p>
+          <p class="bubble left">아니. 문은, 내가 연다.</p>
+        </div>
+      </figure>
+
+      <!-- CUT 19 -->
+      <figure class="panel">
+        <div class="art">
+          <img src="ep48-cut19.jpg" width="1086" height="1448" loading="lazy"
+               alt="어두운 거실을 넓게 본 밤 장면. 유리창 앞에 선 청년이 창밖 도시 불빛을 등지고 서 있고, 소파 위에는 벗어 둔 검은 코트와 휴대폰이 놓여 있다. 창밖으로 끝없이 이어지는 빌딩과 창문 불빛, 방 안은 전등 없이 어둡고 창빛만 바닥에 길게 떨어진다. 하루 전, 마지막 밤.">
+          <figcaption class="narration">내일은, 1회차에 내가 죽은 날이다.</figcaption>
+        </div>
+        <div class="say">
+          <p class="bubble right">그럼, 어떻게 할까요.</p>
+          <p class="bubble left">자리를 하나 더 놓아. 제일 앞에.</p>
+        </div>
+      </figure>
+
+      <!-- CUT 20 -->
+      <figure class="panel">
+        <div class="art">
+          <img src="ep48-cut20.jpg" width="1086" height="1448" loading="lazy"
+               alt="3월 2일 새벽, 고시원 3층 복도 끝. 작은 방의 문이 활짝 열려 있고, 방 안 창가에 나무의자 하나가 놓여 있으며 바닥에 푸른 새벽 빛이 길게 비스듬히 떨어진다. 복도는 비어 있고 형광등 하나만 희미하다. 문가에 청년의 어두운 실루엣이 반쯤 걸려 방 안을 들여다본다. 아무도 없는 방, 열린 문.">
+          <figcaption class="narration">내일, 그가 문을 두드린다.<br>이번엔, 내가 문을 열어 준다.<br>— 48화 끝. 49화 「3월 2일, 그날」에서 계속.</figcaption>
+        </div>
+        <div class="say">
+          <p class="bubble right">선배. 준비됐습니까.</p>
+          <p class="bubble left">열두 해, 기다렸습니다.</p>
+        </div>
+      </figure>
+
+    </div>
+
+    <section class="end">
+      <span class="end-mark">48화 끝 · 20컷</span>
+      <p class="end-line">내일, 그가 문을 두드린다.<br>이번엔, 내가 문을 열어 준다.</p>
+
+      <nav class="ep-nav" aria-label="회차 이동">
+        <a href="#ep47">‹ 47화 다시 보기</a>
+        <span class="is-off">현재 화 · 48화</span>
+        <a href="#ep49">49화 보기 ›</a>
+
+      <a class="next" href="#ep49" aria-label="49화 보기">
+        <div class="next-in">
+          <img class="next-thumb" src="ep49-cut01.jpg" alt="" width="48" height="62">
+          <div class="next-t">
+            <span class="next-k">49화 · 20컷</span>
+            <h3>3월 2일, 그날</h3>
+            <p>2026년 3월 2일.1회차의 내가, 죽은 날이다.</p>
+          </div>
+          <span class="next-go" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg>
+          </span>
+        </div>
+      </a>
+
+      <a class="cta" href="#ep49">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h13M12 5l7 7-7 7"/></svg>
+        49화 바로 읽기
+      </a>
+      <p class="cta-sub">1~50화 1,000컷 공개 · 완결</p>
+    </section>
+
+  </div>
+
+  <!-- ═══════════ 49화 (20컷) ═══════════ -->
+  <div class="ep-view" id="view-49" hidden>
+
+    <div class="reader" id="reader-49">
+
+      <!-- CUT 1 -->
+      <figure class="panel">
+        <div class="art">
+          <img src="ep49-cut01.jpg" width="1086" height="1448" fetchpriority="high"
+               alt="3월 2일 새벽 여섯 시, 고시원 건물 앞 골목. 검은 긴 코트를 입은 30대 초반 남성과 둥근 금속테 안경에 크림 니트 위 짧은 짙은 재킷을 입은 여성이 나란히 서서 낮은 3층 건물을 올려다보고 있다. 건물 벽은 새로 칠해졌고 간판은 흰색으로 비어 있으며, 3층 창마다 따뜻한 불이 켜져 있다. 골목은 넓게 뚫려 소방차가 들어올 수 있고, 동이 트는 푸른 하늘과 얇은 서리, 발밑에 깔린 마른 아스팔트.">
+          <figcaption class="narration"><b>2026년 3월 2일.</b><br>1회차의 내가, 죽은 날이다.</figcaption>
+        </div>
+        <div class="say">
+          <p class="bubble right">선배. 오늘, 날씨 좋습니다.</p>
+          <p class="bubble left">그날은, 비가 왔습니다.</p>
+        </div>
+      </figure>
+
+      <!-- CUT 2 -->
+      <figure class="panel">
+        <div class="art">
+          <img src="ep49-cut02.jpg" width="1086" height="1448" loading="lazy"
+               alt="3월 2일 아침, 리모델링이 끝난 고시원 3층 복도. 새로 바른 밝은 벽과 깨끗한 바닥, 천장의 형광등이 전부 켜져 있다. 복도 한쪽에 소화기와 비상유도등, 열린 비상계단 문이 보이고, 사다리와 공구 상자를 든 작업복 남성이 마지막 점검을 하고 있다. 그 앞에 검은 코트의 남성과 둥근 금속테 안경을 쓴 크림 니트 여성이 서서 복도를 따라 걸으며 확인하고 있다. 밝고 정돈된, 아무것도 숨기지 않은 복도.">
+          <figcaption class="narration">가스, 배선, 잠긴 문. 마흔일곱 개는, 이미 지웠다.</figcaption>
+          <span class="sfx light" aria-hidden="true">철컥</span>
+        </div>
+        <div class="say">
+          <p class="bubble right">비상구까지, 오늘 아침에 다시 봤습니다.</p>
+          <p class="bubble left">이제 이 건물엔, 잠긴 문이 없습니다.</p>
+        </div>
+      </figure>
+
+      <!-- CUT 3 -->
+      <figure class="panel">
+        <div class="art">
+          <img src="ep49-cut03.jpg" width="1086" height="1448" loading="lazy"
+               alt="3월 2일 오전, 3층 스물두 개 방을 헐어 만든 넓은 공용 공간. 큰 창으로 봄기운 섞인 햇빛이 쏟아지고, 긴 나무 테이블과 벤치, 벽에 걸린 빈 흰 액자들, 화분 몇 개. 접이식 의자가 줄줄이 늘어서 있고, 평범한 옷차림의 젊은 사람들이 삼삼오오 서서 이야기를 나누고 있다. 입구 쪽에 둥근 금속테 안경의 여성이 명단을 든 채 사람들을 맞고 있고, 검은 코트의 남성이 그 옆에 서서 방 안을 본다. 사람들로 채워진 밝은 공간.">
+          <figcaption class="narration">신청은 214명.<br>문을 열자, 214명이 들어왔다.</figcaption>
+          <span class="sfx light" aria-hidden="true">와글</span>
+        </div>
+        <div class="say">
+          <p class="bubble right">자리가, 모자랍니다.</p>
+          <p class="bubble left">서서 들어와도 됩니다. 오늘은, 다 들입니다.</p>
+        </div>
+      </figure>
+
+      <!-- CUT 4 -->
+      <figure class="panel">
+        <div class="art">
+          <img src="ep49-cut04.jpg" width="1086" height="1448" loading="lazy"
+               alt="입구 옆 작은 접수대, 각도는 옆에서. 둥근 금속테 안경의 여성이 태블릿을 두 손으로 들고 화면을 보며 굳은 얼굴이고, 그 옆에 검은 코트의 남성이 팔짱을 낀 채 서 있다. 태블릿 화면과 벽의 명단은 전부 흰색으로 비어 있다. 뒤로 사람들의 줄이 이어지고, 창으로 든 밝은 빛과 사람들의 그림자.">
+          <figcaption class="narration">명단 맨 끝 한 줄.<br>그가, 자기 이름으로 와 있었다.</figcaption>
+        </div>
+        <div class="say">
+          <p class="bubble right">최민규. 오늘 아침, 참석 확정을 눌렀습니다.</p>
+          <p class="bubble left">그를, 제일 앞자리에 앉히세요.</p>
+        </div>
+      </figure>
+
+      <!-- CUT 5 -->
+      <figure class="panel">
+        <div class="art">
+          <img src="ep49-cut05.jpg" width="1086" height="1448" loading="lazy"
+               alt="3월 2일 오전, 쉼터 입구 복도. 검은 긴 코트 안에 짙은 터틀넥을 입은 40대 남성이 짧게 뒤로 넘긴 흑발과 관자놀이의 흰머리, 무표정한 얼굴로 문가에 서 있다. 마주 선 둥근 금속테 안경의 여성이 태블릿을 든 채 그를 올려다보고, 옆을 지나던 젊은 사람들이 시선을 조금 돌린다. 형광등 빛과 창으로 든 햇빛이 복도 바닥에서 만나고, 뒤로 사람들로 붐비는 공용 공간.">
+          <figcaption class="narration">그는, 도망치지 않았다.<br>이름을 걸고, 문 앞에 왔다.</figcaption>
+        </div>
+        <div class="say">
+          <p class="bubble right">성함이, 어떻게 되십니까.</p>
+          <p class="bubble left">최민규. 초대받은 사람입니다.</p>
+        </div>
+      </figure>
+
+      <!-- CUT 6 -->
+      <figure class="panel">
+        <div class="art">
+          <img src="ep49-cut06.jpg" width="1086" height="1448" loading="lazy"
+               alt="3층 복도 끝, 3평 남짓한 작은 방. 문이 활짝 열려 있고 방 안은 텅 비었으며 창가에 나무의자 하나만 놓여 있다. 새로 바른 벽지와 낡은 장판, 창으로 든 밝은 오전 햇빛이 바닥에 길게 떨어진다. 문틀 앞에 검은 코트의 남성과 둥근 안경의 여성이 나란히 서서 방 안을 보고 있고, 복도 쪽 형광등과 창빛이 경계에서 갈린다. 아무도 잠그지 않은, 열린 방.">
+          <figcaption class="narration">열두 해 전 이 방에서, 나는 아무도 없이 죽었다.</figcaption>
+        </div>
+        <div class="say">
+          <p class="bubble right">이 방은, 왜 안 닫아 두십니까.</p>
+          <p class="bubble left">오늘, 이 방에서 보여 줄 게 있습니다.</p>
+        </div>
+      </figure>
+
+      <!-- CUT 7 -->
+      <figure class="panel">
+        <div class="art">
+          <img src="ep49-cut07.jpg" width="1086" height="1448" loading="lazy"
+               alt="3월 2일 오전 열 시, 공용 공간 한쪽에 세운 작은 마이크 앞. 네이비 정장의 남성이 서서 사람들을 보고, 뒤로 의자와 벤치에 앉은 젊은 사람들의 얼굴이 이어지고 창가에 서 있는 사람들도 있다. 벽에는 흰색으로 빈 액자들이 걸려 있고, 창으로 쏟아지는 밝은 봄볕이 먼지처럼 부드럽게 번진다. 개관식의 첫 인사.">
+          <figcaption class="narration">열 시. 개관식은, 삼 분짜리였다.</figcaption>
+        </div>
+        <div class="say">
+          <p class="bubble right">여기 오신 이유는, 한 사람이 없어서였을 겁니다.</p>
+          <p class="bubble left">저도, 그랬습니다. 그래서 이 건물을 샀습니다.</p>
+        </div>
+      </figure>
+
+      <!-- CUT 8 -->
+      <figure class="panel">
+        <div class="art">
+          <img src="ep49-cut08.jpg" width="1086" height="1448" loading="lazy"
+               alt="뒤쪽 줄에 앉은 최민규의 얼굴 클로즈업, 살짝 아래에서 올려본 각도. 무표정하던 입꼬리가 아주 조금 올라가 있고, 깊게 들어간 눈은 마이크 쪽을 향해 고정되어 있다. 짧게 넘긴 흑발과 관자놀이의 흰머리, 검은 코트 깃과 짙은 터틀넥. 뒤로 앉은 사람들의 어깨와 창빛이 초점 없이 번진다. 기다리던 순간이 온 얼굴.">
+          <figcaption class="narration">그는, 내가 이 방 이야기를 꺼내길 기다리고 있었다.</figcaption>
+        </div>
+        <div class="say">
+          <p class="bubble right">곧, 저 방 얘기를 꺼내겠지.</p>
+          <p class="bubble left">…실장님. 그 말이 나오면, 끝나는 겁니까.</p>
+        </div>
+      </figure>
+
+      <!-- CUT 9 -->
+      <figure class="panel">
+        <div class="art">
+          <img src="ep49-cut09.jpg" width="1086" height="1448" loading="lazy"
+               alt="3월 2일 오전, 공용 공간에서 복도 끝을 가리키는 구도. 네이비 정장의 남성이 한 손을 들어 어두운 복도 끝, 열린 작은 방을 가리키고 있고, 앉아 있던 사람들이 일제히 그쪽을 돌아본다. 창밖 햇빛과 복도 안쪽의 낮은 형광등 빛이 대비되고, 사람들의 뒷모습과 목이 화면 아래쪽에 겹친다. 모두의 시선이 한 방향으로 모이는 순간.">
+          <figcaption class="narration">나는, 순서를 바꿨다.</figcaption>
+        </div>
+        <div class="say">
+          <p class="bubble right">3층 복도 끝, 문을 열어 뒀습니다.</p>
+          <p class="bubble left">그 방에서, 열두 해 전에 한 사람이 죽었습니다.</p>
+        </div>
+      </figure>
+
+      <!-- CUT 10 -->
+      <figure class="panel">
+        <div class="art">
+          <img src="ep49-cut10.jpg" width="1086" height="1448" loading="lazy"
+               alt="1회차의 기억, 2026년 3월 2일 새벽의 3평 고시원 방. 색이 빠진 듯 차갑고 푸른 방, 좁은 침대에 얇은 담요, 책상 위엔 김이 오르는 라면 냄비와 휴대폰, 높은 창으로 드는 푸른 새벽 빛과 백열전구의 약한 노란 빛. 벽시계의 문자판은 비어 있고, 방 안에 서 있는 사람은 없다. 침대 가장자리에 걸터앉은 남자의 어깨와 등만 화면 가장자리에 흐릿하게 걸린다. 아무도 오지 않은 새벽.">
+          <figcaption class="narration">그날 새벽, 이 방에는 나 혼자였다.</figcaption>
+          <span class="sfx heavy" aria-hidden="true">째깍</span>
+        </div>
+        <div class="say">
+          <p class="bubble right">…전화할 사람이, 없네.</p>
+          <p class="bubble left">내일은, 오지 않겠지.</p>
+        </div>
+      </figure>
+
+      <!-- CUT 11 -->
+      <figure class="panel">
+        <div class="art">
+          <img src="ep49-cut11.jpg" width="1086" height="1448" loading="lazy"
+               alt="현재로 돌아온 공용 공간, 정면에서 본 구도. 네이비 정장의 남성이 마이크 앞에 서 있고, 그를 보는 사람들의 얼굴이 여럿 — 젊은 남녀, 중년 남성, 그리고 뒤쪽에 앉은 최민규의 굳은 얼굴. 공간이 조용하고, 창으로 든 햇빛이 사람들의 어깨 위에 밝게 얹혀 있다. 숨을 죽인 정적.">
+          <figcaption class="narration">공간이, 통째로 조용해졌다.</figcaption>
+        </div>
+        <div class="say">
+          <p class="bubble right">오늘, 그 방은 잠그지 않았습니다.</p>
+          <p class="bubble left">누구든, 들어가서 앉아 보십시오.</p>
+        </div>
+      </figure>
+
+      <!-- CUT 12 -->
+      <figure class="panel">
+        <div class="art">
+          <img src="ep49-cut12.jpg" width="1086" height="1448" loading="lazy"
+               alt="복도 끝 작은 방 앞, 사람들이 몰려 있다. 앞에 선 젊은 남녀가 문틀을 넘어 방 안을 들여다보고, 그 뒤로 사람들이 이어지며, 한쪽에 짧게 파마한 흑회색 머리에 니트 가디건을 입은 예순 무렵 여성이 서 있다. 검은 코트의 남성이 사람들 뒤쪽에서 그 광경을 보고 있다. 창으로 든 햇빛이 좁은 방바닥에 길게 떨어지고, 복도 형광등 빛과 만난다.">
+          <figcaption class="narration">먼저 간 건, 나보다 젊은 사람들이었다.</figcaption>
+        </div>
+        <div class="say">
+          <p class="bubble right">여기, 앉아도 돼요?</p>
+          <p class="bubble left">네. 그 자리, 원래 누군가의 자리였어요.</p>
+        </div>
+      </figure>
+
+      <!-- CUT 13 -->
+      <figure class="panel">
+        <div class="art">
+          <img src="ep49-cut13.jpg" width="1086" height="1448" loading="lazy"
+               alt="3평 방 안, 창가의 나무의자에 나란히 앉은 젊은 남녀가 편하게 웃고 있고, 한 사람은 무릎에 손을 얹고 다른 한 사람은 창밖을 본다. 방 안은 여전히 좁고 낡았지만 햇빛이 가득하고, 문가에 다른 사람들의 어깨와 얼굴이 겹겹이 걸려 함께 웃고 있다. 바닥에는 사람들의 그림자가 길게 눕는다. 좁은 방 안에 사람이 가득한, 따뜻한 장면.">
+          <figcaption class="narration">1회차에 내가 죽은 방에서, 이번엔 사람들이 웃고 있었다.</figcaption>
+          <span class="sfx light" aria-hidden="true">하하</span>
+        </div>
+        <div class="say">
+          <p class="bubble right">여기 앉으니까, 생각보다 따뜻하네요.</p>
+          <p class="bubble left">창이 있어서요. 원래, 창이 하나 있었어요.</p>
+        </div>
+      </figure>
+
+      <!-- CUT 14 -->
+      <figure class="panel">
+        <div class="art">
+          <img src="ep49-cut14.jpg" width="1086" height="1448" loading="lazy"
+               alt="작은 방 문가에 선 예순 무렵 여성, 얼굴 옆모습 클로즈업. 짧게 파마한 흑회색 머리, 잔주름이 번진 눈가에 눈물이 맺혀 있지만 입꼬리는 올라가 있다. 니트 가디건 깃과 목에 건 얇은 목걸이, 손끝이 문틀을 살짝 짚고 있다. 뒤로 방 안의 밝은 창빛과 웃는 사람들의 윤곽이 번진다. 울면서 웃는 어머니.">
+          <figcaption class="narration">어머니는 방에 들어가지 않고, 문 앞에 오래 서 계셨다.</figcaption>
+        </div>
+        <div class="say">
+          <p class="bubble right">이 방이구나. 네가, 여기 있었구나.</p>
+          <p class="bubble left">…네. 여기서, 살았습니다.</p>
+        </div>
+      </figure>
+
+      <!-- CUT 15 -->
+      <figure class="panel">
+        <div class="art">
+          <img src="ep49-cut15.jpg" width="1086" height="1448" loading="lazy"
+               alt="복도 쪽에 선 최민규의 상반신, 각도는 살짝 비스듬히. 얼굴의 옅은 웃음이 완전히 지워져 있고, 깊게 들어간 눈이 창가의 웃는 사람들 쪽으로 돌아가 있다. 검은 코트 어깨가 굳어 있고, 한 손이 코트 안쪽 주머니로 들어가 있다. 뒤로 복도 형광등 빛과 방에서 새어 나오는 햇빛이 그의 옆얼굴을 반으로 가른다. 계산이 어긋난 얼굴.">
+          <figcaption class="narration">그는, 내가 부정할 줄 알았다.</figcaption>
+        </div>
+        <div class="say">
+          <p class="bubble right">…왜, 숨기지 않지.</p>
+          <p class="bubble left">숨길 이유가, 이제 없어서.</p>
+        </div>
+      </figure>
+
+      <!-- CUT 16 -->
+      <figure class="panel">
+        <div class="art">
+          <img src="ep49-cut16.jpg" width="1086" height="1448" loading="lazy"
+               alt="최민규의 손 클로즈업. 코트 안주머니에서 꺼낸 금속 라이터를 엄지로 열고 있으며, 손등의 핏줄과 마디가 또렷하고 손가락이 조금 떨린다. 배경은 흐릿한 복도 바닥과 방 문틀, 낮은 형광등 빛. 라이터의 금속 면에 창빛이 좁게 반사된다. 마지막 수단을 꺼내는 손.">
+          <figcaption class="narration">그날, 이 방에서 불이 났어야 했다.<br>그래서, 안 났다.</figcaption>
+        </div>
+        <div class="say">
+          <p class="bubble right">그날 여기서, 불이 났어야 했어.</p>
+          <p class="bubble left">그래서, 안 났습니다. 오늘도.</p>
+        </div>
+      </figure>
+
+      <!-- CUT 17 -->
+      <figure class="panel">
+        <div class="art">
+          <img src="ep49-cut17.jpg" width="1086" height="1448" loading="lazy"
+               alt="복도에서 벌어지는 제지 장면, 옆에서 본 구도. 정장 차림의 남성 둘이 최민규의 양팔을 잡아 뒤로 돌리고, 그의 손에서 라이터가 바닥으로 떨어져 구르고 있다. 최민규는 고개를 옆으로 돌린 채 이가 악물려 있고, 코트 자락이 흐트러져 있다. 그 앞에 검은 코트의 남성이 반 걸음 거리에서 담담히 서서 본다. 형광등 빛, 흔들리는 그림자.">
+          <figcaption class="narration">그의 마지막 함정도, 이미 지워져 있었다.</figcaption>
+          <span class="sfx heavy" aria-hidden="true">철컥</span>
+        </div>
+        <div class="say">
+          <p class="bubble right">최민규 씨. 체포영장 나왔습니다.</p>
+          <p class="bubble left">…손대지 마.</p>
+        </div>
+      </figure>
+
+      <!-- CUT 18 -->
+      <figure class="panel">
+        <div class="art">
+          <img src="ep49-cut18.jpg" width="1086" height="1448" loading="lazy"
+               alt="복도 끝, 체포된 최민규가 사람들 사이를 지나간다. 양옆에 정장 차림의 남성이 서고, 그의 손목에 은색 수갑이 채워져 코트 소매 위로 드러나 있다. 지나가는 길 옆에 서 있던 젊은 사람들이 조용히 비켜서고, 방 문가에 선 예순 무렵 여성도 그를 본다. 창으로 든 햇빛과 복도 형광등이 사람들의 얼굴을 스친다. 조용한, 소란 없는 체포.">
+          <figcaption class="narration">열두 해가 걸린 일이, 삼 분 만에 끝났다.</figcaption>
+        </div>
+        <div class="say">
+          <p class="bubble right">묵비권 행사하시겠습니까.</p>
+          <p class="bubble left">…아니. 할 말이, 하나 있어.</p>
+        </div>
+      </figure>
+
+      <!-- CUT 19 -->
+      <figure class="panel">
+        <div class="art">
+          <img src="ep49-cut19.jpg" width="1086" height="1448" loading="lazy"
+               alt="최민규의 얼굴 클로즈업, 정면에 가깝게. 수갑이 찬 두 손이 화면 아래쪽에 흐릿하게 걸리고, 짧게 넘긴 흑발과 관자놀이의 흰머리, 깊게 들어간 눈이 이쪽을 똑바로 본다. 입꼬리는 올라가 있지 않고, 눈에만 오래된 원망이 남아 있다. 복도 형광등 빛이 얼굴을 차갑게 비추고 뒤로 사람들의 윤곽이 번진다. 마지막 말을 꺼내는 얼굴.">
+          <figcaption class="narration">그가, 나를 똑바로 보았다.</figcaption>
+        </div>
+        <div class="say">
+          <p class="bubble right">넌… 그날, 죽었어야 했어.</p>
+          <p class="bubble left">그랬으면, 여기 아무도 안 웃었겠지.</p>
+        </div>
+      </figure>
+
+      <!-- CUT 20 -->
+      <figure class="panel">
+        <div class="art">
+          <img src="ep49-cut20.jpg" width="1086" height="1448" loading="lazy"
+               alt="3월 2일 오후, 사람들이 돌아간 뒤의 3층 공용 공간. 큰 창으로 따뜻한 오후 햇빛이 비껴 들고, 긴 나무 테이블 위에 접힌 의자 몇 개와 빈 종이컵이 남아 있다. 창가에 검은 코트를 벗어 의자에 걸친 셔츠 차림의 남성이 서서 창밖을 보고, 그 옆에 둥근 금속테 안경의 여성이 다가와 서 있다. 복도 끝 작은 방의 문은 여전히 열려 있고, 방 안 의자에 햇빛이 앉아 있다. 조용하고 밝은 오후.">
+          <figcaption class="narration">2026년 3월 2일, 나는 죽지 않았다.<br>— 49화 끝. 50화 「정상에서 맞이한 아침」에서 계속.</figcaption>
+        </div>
+        <div class="say">
+          <p class="bubble right">선배. 내일 아침엔, 뭐 하십니까.</p>
+          <p class="bubble left">달리기. 3월 3일 아침에, 달리기요.</p>
+        </div>
+      </figure>
+
+    </div>
+
+    <section class="end">
+      <span class="end-mark">49화 끝 · 20컷</span>
+      <p class="end-line">2026년 3월 2일,<br>나는 죽지 않았다.</p>
+
+      <nav class="ep-nav" aria-label="회차 이동">
+        <a href="#ep48">‹ 48화 다시 보기</a>
+        <span class="is-off">현재 화 · 49화</span>
+        <a href="#ep50">50화 보기 ›</a>
+
+      <a class="next" href="#ep50" aria-label="50화 보기">
+        <div class="next-in">
+          <img class="next-thumb" src="ep50-cut01.jpg" alt="" width="48" height="62">
+          <div class="next-t">
+            <span class="next-k">50화 · 20컷</span>
+            <h3>정상에서 맞이한 아침</h3>
+            <p>2026년 3월 3일.1회차엔, 오지 않았던 아침.</p>
+          </div>
+          <span class="next-go" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg>
+          </span>
+        </div>
+      </a>
+
+      <a class="cta" href="#ep50">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h13M12 5l7 7-7 7"/></svg>
+        50화 바로 읽기
+      </a>
+      <p class="cta-sub">1~50화 1,000컷 공개 · 완결</p>
+    </section>
+
+  </div>
+
+  <!-- ═══════════ 50화 (20컷) ═══════════ -->
+  <div class="ep-view" id="view-50" hidden>
+
+    <div class="reader" id="reader-50">
+
+      <!-- CUT 1 -->
+      <figure class="panel">
+        <div class="art">
+          <img src="ep50-cut01.jpg" width="1086" height="1448" fetchpriority="high"
+               alt="2026년 3월 3일 아침 일곱 시, 밝은 집 침실. 낮은 나무 침대에 누운 서른둘 남성이 눈을 뜨고 천장을 보고 있다. 짧은 흑발과 짧은 앞머리, 두꺼운 눈썹, 담담한 눈. 창으로 봄 아침 햇빛이 커튼 틈으로 길게 들어와 이불 위에 누워 있고, 머리맡 낮은 탁자에 낡은 수첩과 물잔이 놓여 있다. 병원 침대도 링거도 없이, 흰 벽과 원목 가구뿐인 조용한 아침.">
+          <figcaption class="narration"><b>2026년 3월 3일.</b><br>1회차엔, 오지 않았던 아침.</figcaption>
+        </div>
+        <div class="say">
+          <p class="bubble right">일어났어? 밥 다 됐어.</p>
+          <p class="bubble left">…네. 지금, 나갑니다.</p>
+        </div>
+      </figure>
+
+      <!-- CUT 2 -->
+      <figure class="panel">
+        <div class="art">
+          <img src="ep50-cut02.jpg" width="1086" height="1448" loading="lazy"
+               alt="같은 집 부엌. 짧게 파마한 흑회색 머리의 예순 무렵 여성이 가스레인지 앞에서 국을 젓고 있고, 여섯 사람분 그릇과 반찬이 놓인 긴 식탁이 뒤로 이어진다. 부엌 입구에 셔츠 차림의 서른둘 남성이 서서 어머니를 본다. 아침 햇빛과 김이 오르는 냄비, 따뜻한 전구 빛.">
+          <figcaption class="narration">어머니는, 새벽 다섯 시부터 여섯 사람 밥을 하고 계셨다.</figcaption>
+        </div>
+        <div class="say">
+          <p class="bubble right">오늘은, 아무 데도 안 가도 되지.</p>
+          <p class="bubble left">네. 오늘만은, 아무 데도 안 갑니다.</p>
+        </div>
+      </figure>
+
+      <!-- CUT 3 -->
+      <figure class="panel">
+        <div class="art">
+          <img src="ep50-cut03.jpg" width="1086" height="1448" loading="lazy"
+               alt="집 거실 식탁, 여섯 명이 둘러앉아 아침을 먹고 있다. 끝자리에 어머니, 셔츠 차림의 서른둘 남성, 카멜색 재킷의 흑갈색 단발 여성, 둥근 금속테 안경에 크림 니트를 입은 여성, 그리고 평범한 옷차림의 젊은 직원 둘. 밝은 창으로 봄볕이 들고, 식탁 위 그릇들과 웃는 얼굴들.">
+          <figcaption class="narration">1회차엔, 이 식탁이 없었다.</figcaption>
+        </div>
+        <div class="say">
+          <p class="bubble right">선배. 오늘 회의, 오후로 미뤄 뒀습니다.</p>
+          <p class="bubble left">미루지 마세요. 오늘은, 다들 쉬는 날입니다.</p>
+        </div>
+      </figure>
+
+      <!-- CUT 4 -->
+      <figure class="panel">
+        <div class="art">
+          <img src="ep50-cut04.jpg" width="1086" height="1448" loading="lazy"
+               alt="식탁 맞은편에 앉은 여성의 상반신. 턱선 길이 흑갈색 단발, 카멜색 테일러드 재킷, 잔을 든 두 손. 옅게 웃지만 눈은 진지하게 남성을 본다. 뒤로 흐릿한 식탁과 아침 빛, 옆자리 사람들의 어깨.">
+          <figcaption class="narration">지안 씨는, 석 달 전의 질문을 아직 꺼내지 않았다.</figcaption>
+        </div>
+        <div class="say">
+          <p class="bubble right">오늘, 답 들을 수 있는 날이죠.</p>
+          <p class="bubble left">…네. 오늘, 드리겠습니다.</p>
+        </div>
+      </figure>
+
+      <!-- CUT 5 -->
+      <figure class="panel">
+        <div class="art">
+          <img src="ep50-cut05.jpg" width="1086" height="1448" loading="lazy"
+               alt="책상 위 수첩 클로즈업. 오래 손때가 묻은 낡은 수첩이 펼쳐져 있고, 종이는 아무 글자나 낙서 없이 흐릿하게 바랜 흰 종이뿐이며 오른쪽 장은 거의 비어 있다. 남성의 손이 페이지 위에 얹혀 있고, 아침 햇빛이 종이 결을 비스듬히 스친다. 옆에 만년필과 물잔.">
+          <figcaption class="narration">열두 해를 적어 둔 수첩.<br>마지막 장은, 아직 비어 있었다.</figcaption>
+          <span class="sfx light" aria-hidden="true">사각</span>
+        </div>
+        <div class="say">
+          <p class="bubble left">여기엔, 아무것도 안 적혀 있다.</p>
+          <p class="bubble right">선배. 오늘은, 그거 안 보셔도 되죠.</p>
+        </div>
+      </figure>
+
+      <!-- CUT 6 -->
+      <figure class="panel">
+        <div class="art">
+          <img src="ep50-cut06.jpg" width="1086" height="1448" loading="lazy"
+               alt="수첩 마지막 장 클로즈업, 각도는 위에서. 만년필 끝이 빈 흰 종이 위에 닿아 있고, 종이에는 글자나 자국이 전혀 없다. 손 그림자만 페이지 위로 비스듬히 떨어지고, 손등의 힘줄과 소맷단, 종이 위로 떨어지는 아침 빛.">
+          <figcaption class="narration">12년 전의 나에게, 한 장을 썼다.</figcaption>
+          <span class="sfx light" aria-hidden="true">사각사각</span>
+        </div>
+        <div class="say">
+          <p class="bubble left">2014년 3월의 나에게.</p>
+          <p class="bubble left">천천히 가도 된다. 대신, 네 순서로.</p>
+        </div>
+      </figure>
+
+      <!-- CUT 7 -->
+      <figure class="panel">
+        <div class="art">
+          <img src="ep50-cut07.jpg" width="1086" height="1448" loading="lazy"
+               alt="남성의 두 손이 낡은 수첩을 천천히 덮고 있고, 표지에는 아무 글자도 없다. 책상 위 아침 햇빛과 물잔, 뒤로 서 있는 안경 쓴 여성의 흐릿한 모습과 창밖 봄빛.">
+          <figcaption class="narration">그리고, 덮었다.<br>이번엔, 마지막으로.</figcaption>
+        </div>
+        <div class="say">
+          <p class="bubble right">…버리시는 겁니까?</p>
+          <p class="bubble left">아뇨. 서랍에, 두는 겁니다.</p>
+        </div>
+      </figure>
+
+      <!-- CUT 8 -->
+      <figure class="panel">
+        <div class="art">
+          <img src="ep50-cut08.jpg" width="1086" height="1448" loading="lazy"
+               alt="집 현관, 낮은 의자에 앉아 운동화 끈을 묶는 남성의 두 손과 발. 낡고 닳은 회색 운동화, 반바지 차림에 회색 후드. 문틈으로 푸른 새벽 빛이 새어 들어온다. 옆에 서서 내려다보는 어머니의 흐릿한 다리와 긴 그림자.">
+          <figcaption class="narration">새벽 다섯 시 삼십 분.<br>신발 끈을 묶었다.</figcaption>
+        </div>
+        <div class="say">
+          <p class="bubble left">12년 전과, 같은 운동화다.</p>
+          <p class="bubble right">또 나가? 아직 어두운데.</p>
+        </div>
+      </figure>
+
+      <!-- CUT 9 -->
+      <figure class="panel">
+        <div class="art">
+          <img src="ep50-cut09.jpg" width="1086" height="1448" loading="lazy"
+               alt="2026년 3월 3일 새벽 5시 40분, 파란 여명이 남은 좁은 골목길을 회색 후드와 반바지 차림으로 달리는 서른둘 남성. 입김이 하얗게 서리고 낡은 운동화가 아스팔트를 딛는다. 양옆 낮은 벽돌 담과 꺼진 가로등, 하늘은 아직 짙은 남색이고 골목 끝만 옅게 밝다.">
+          <figcaption class="narration"><b>새벽 5시 40분.</b><br>12년 전과, 같은 골목.</figcaption>
+          <span class="sfx heavy" aria-hidden="true">후우</span>
+        </div>
+        <div class="say">
+          <p class="bubble left">숨은 차고, 다리는 무겁고.</p>
+          <p class="bubble left">그래도, 이번엔—</p>
+        </div>
+      </figure>
+
+      <!-- CUT 10 -->
+      <figure class="panel">
+        <div class="art">
+          <img src="ep50-cut10.jpg" width="1086" height="1448" loading="lazy"
+               alt="이른 새벽 대학 캠퍼스의 긴 돌계단을 오르는 남성의 뒷모습. 땀이 맺힌 목덜미와 회색 후드, 아직 어두운 계단과 난간, 계단 위쪽으로 갈수록 옅어지는 새벽 하늘. 발밑에 희미하게 깔린 서리.">
+          <figcaption class="narration">1회차의 내가, 사 년 동안 오르지 않은 계단.</figcaption>
+          <span class="sfx light" aria-hidden="true">타각</span>
+        </div>
+        <div class="say">
+          <p class="bubble left">한 칸씩.</p>
+          <p class="bubble left">대신, 끝까지.</p>
+        </div>
+      </figure>
+
+      <!-- CUT 11 -->
+      <figure class="panel">
+        <div class="art">
+          <img src="ep50-cut11.jpg" width="1086" height="1448" loading="lazy"
+               alt="계단을 다 오른 넓은 플랫폼. 숨을 고르며 도시를 내려다보는 남성의 옆모습, 이마와 관자에 맺힌 땀, 해가 막 떠오르며 지붕들을 붉게 물들인다. 뒤로 봄 새벽의 옅은 하늘과 멀리 이어진 빌딩, 발밑에 긴 그림자.">
+          <figcaption class="narration">정상은, 회의실이 아니었다.</figcaption>
+        </div>
+        <div class="say">
+          <p class="bubble left">정상에서 맞이한 아침은, 이런 거였구나.</p>
+          <p class="bubble left">…여기까지, 왔습니다.</p>
+        </div>
+      </figure>
+
+      <!-- CUT 12 -->
+      <figure class="panel">
+        <div class="art">
+          <img src="ep50-cut12.jpg" width="1086" height="1448" loading="lazy"
+               alt="계단 아래 골목 쪽을 아래에서 올려다본 구도. 세 사람이 서서 계단 위를 보고 있다. 짧게 파마한 흑회색 머리에 어두운 코트를 걸친 어머니, 카멜색 코트의 흑갈색 단발 여성, 크림 니트 위 짧은 재킷에 둥근 안경을 쓴 여성. 새벽빛과 긴 그림자, 세 사람의 입김이 하얗게 보인다.">
+          <figcaption class="narration">뒤에서, 누가 불렀다.</figcaption>
+        </div>
+        <div class="say">
+          <p class="bubble right">밥 먹고 가야지!</p>
+          <p class="bubble right">다 같이 왔어요. 여기, 다 있어요.</p>
+        </div>
+      </figure>
+
+      <!-- CUT 13 -->
+      <figure class="panel">
+        <div class="art">
+          <img src="ep50-cut13.jpg" width="1086" height="1448" loading="lazy"
+               alt="계단 위에서 돌아보는 남성의 얼굴 클로즈업. 짧은 흑발과 두꺼운 눈썹, 눈가에 주름이 잡힌 크게 웃는 얼굴, 뺨에 맺힌 땀. 뒤로 봄 새벽 하늘과 계단 아래 흐릿한 세 사람의 실루엣.">
+          <figcaption class="narration">1회차엔, 돌아볼 사람이 없었다.</figcaption>
+        </div>
+        <div class="say">
+          <p class="bubble left">…새벽인데, 왜 나오셨어요.</p>
+          <p class="bubble right">선배가 먼저 나가니까요.</p>
+        </div>
+      </figure>
+
+      <!-- CUT 14 -->
+      <figure class="panel">
+        <div class="art">
+          <img src="ep50-cut14.jpg" width="1086" height="1448" loading="lazy"
+               alt="새벽 골목을 넓게 담은 구도. 네 사람이 나란히 같은 방향으로 걷고 있다. 가운데 회색 후드의 남성, 한쪽에 어머니와 카멜 코트 여성, 반걸음 뒤에 안경 쓴 여성. 길게 늘어진 그림자와 골목 끝으로 밝아 오는 하늘, 양옆 낮은 벽돌 건물들.">
+          <figcaption class="narration">네 사람이, 같은 방향으로 걸었다.</figcaption>
+        </div>
+        <div class="say">
+          <p class="bubble right">이 골목, 네가 살던 데 아니야?</p>
+          <p class="bubble left">…네. 저 끝입니다.</p>
+        </div>
+      </figure>
+
+      <!-- CUT 15 -->
+      <figure class="panel">
+        <div class="art">
+          <img src="ep50-cut15.jpg" width="1086" height="1448" loading="lazy"
+               alt="2026년 봄 아침, 리모델링한 낮은 3층 건물 앞 골목. 새로 칠한 벽과 흰색으로 빈 간판, 유리문으로 젊은 사람들이 드나들고 문가에서 안내하는 직원이 보인다. 건물 앞에 서서 올려다보는 서른둘 남성과 카멜 코트 여성, 봄볕과 연둣빛 가로수.">
+          <figcaption class="narration">그 골목 끝에, 이제 그 방이 있다.</figcaption>
+          <span class="sfx light" aria-hidden="true">와글</span>
+        </div>
+        <div class="say">
+          <p class="bubble right">오늘도, 문 열어 두죠?</p>
+          <p class="bubble left">네. 이제, 안 닫습니다.</p>
+        </div>
+      </figure>
+
+      <!-- CUT 16 -->
+      <figure class="panel">
+        <div class="art">
+          <img src="ep50-cut16.jpg" width="1086" height="1448" loading="lazy"
+               alt="3층 복도 끝 작은 방의 문가. 활짝 열린 문 안으로 텅 빈 방과 창가의 나무의자 하나, 바닥에 길게 누운 햇빛이 보인다. 문 옆 새로 바른 벽에 흰 종이 한 장이 붙어 있고, 종이에는 아무 글자도 없다. 문틀 앞에 서서 방 안을 보는 남성과 안경 쓴 여성.">
+          <figcaption class="narration">1회차의 방 문 옆에, 종이 한 장을 붙여 두었다.</figcaption>
+        </div>
+        <div class="say">
+          <p class="bubble left">여기서, 죽지 않아도 됩니다.</p>
+          <p class="bubble right">…이거, 누가 쓴 거예요?</p>
+        </div>
+      </figure>
+
+      <!-- CUT 17 -->
+      <figure class="panel">
+        <div class="art">
+          <img src="ep50-cut17.jpg" width="1086" height="1448" loading="lazy"
+               alt="작은 방 안, 창가의 나무의자에 앉아 창밖을 보는 스무 살쯤의 젊은 방문자. 회색 후드 차림, 어깨가 조금 내려간 편안한 자세. 좁고 낡은 방이지만 햇빛이 가득하고, 문가에 서서 그를 보는 서른둘 남성의 뒷모습이 흐릿하다.">
+          <figcaption class="narration">오늘도, 누군가 그 의자에 앉는다.</figcaption>
+        </div>
+        <div class="say">
+          <p class="bubble right">여기 앉으니까, 이상하게 마음이 놓여요.</p>
+          <p class="bubble left">그 자리, 원래 누군가의 자리였습니다.</p>
+        </div>
+      </figure>
+
+      <!-- CUT 18 -->
+      <figure class="panel">
+        <div class="art">
+          <img src="ep50-cut18.jpg" width="1086" height="1448" loading="lazy"
+               alt="쉼터 앞 골목, 봄 오전. 카멜색 코트의 흑갈색 단발 여성과 마주 선 서른둘 남성. 두 사람 사이로 봄볕과 긴 그림자가 지나고, 뒤로 사람들 드나드는 건물 입구가 흐릿하다. 여성이 옅게 웃고, 남성은 담담하게 그를 본다.">
+          <figcaption class="narration">그리고, 미뤄 둔 답을 말할 시간이었다.</figcaption>
+        </div>
+        <div class="say">
+          <p class="bubble right">3월 2일, 그다음 날. 오늘이네요.</p>
+          <p class="bubble left">네. 결혼합시다. 지안 씨.</p>
+        </div>
+      </figure>
+
+      <!-- CUT 19 -->
+      <figure class="panel">
+        <div class="art">
+          <img src="ep50-cut19.jpg" width="1086" height="1448" loading="lazy"
+               alt="두 사람의 손 클로즈업. 여성의 손이 가느다란 금빛 반지를 남성의 손가락에 끼우고 있고, 남성의 다른 손이 그 손등을 감싸고 있다. 카멜색 소매와 회색 셔츠 소매, 봄볕이 손등에 얹힌다. 뒤로 흐릿한 골목 바닥과 그림자.">
+          <figcaption class="narration">1회차엔, 청첩장만 받고 가지 못한 사람이었다.</figcaption>
+        </div>
+        <div class="say">
+          <p class="bubble right">…네. 이번엔, 끝까지 같이 가요.</p>
+          <p class="bubble left">네. 끝까지.</p>
+        </div>
+      </figure>
+
+      <!-- CUT 20 -->
+      <figure class="panel">
+        <div class="art">
+          <img src="ep50-cut20.jpg" width="1086" height="1448" loading="lazy"
+               alt="봄 아침의 골목을 멀리서 넓게. 네 사람이 골목 끝 밝은 쪽으로 나란히 걸어가고, 작게 보이는 뒷모습. 양옆 낮은 건물과 가로수, 길게 누운 그림자, 골목 끝으로 쏟아지는 아침 햇빛.">
+          <figcaption class="narration">미래를 아는 건 무기가 아니었다. 순서였다.<br>그리고 이번 생의 마지막 순서는, 내가 정했다.<br>— 50화 완결.</figcaption>
+        </div>
+        <div class="say">
+          <p class="bubble left">이번 생은, 내가 전부 뒤집었다.</p>
+          <p class="bubble left">두 번째는, 없다. 이 한 번으로, 충분합니다.</p>
+        </div>
+      </figure>
+
+    </div>
+
+    <section class="end">
+      <span class="end-mark final">— 50화 완결 —</span>
+      <p class="end-line">이번 생의 마지막 순서는,<br>내가 정했다.</p>
+
+      <nav class="ep-nav" aria-label="회차 이동">
+        <a href="#ep49">‹ 49화 다시 보기</a>
+        <span class="is-off">현재 화 · 50화</span>
+        <span class="is-off">마지막 화</span>
+
+      <div class="next next-final">
         <div class="next-in">
           <span class="lock" aria-hidden="true">🎉</span>
           <div class="next-t">
-            <span class="next-k">43화 ~ 50화 · 5부 연재 예정</span>
-            <h3>4부 완결 — 5부(43~50화)에서 이어집니다</h3>
-            <p>1~42화 840컷 완료 · 다음 판은 2026년 3월 2일, 그리고 정상</p>
+            <span class="next-k">1~50화 · 1,000컷 완결</span>
+            <h3>50화 완결 — 2026년 3월 3일, 그리고 그다음</h3>
+            <p>미래를 아는 건 무기가 아니었다. 순서였다.</p>
           </div>
         </div>
       </div>
 
-      <a class="cta" href="prompt:인생 2회차 5부(43화~)도 이어서 만들어 줘!">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v4M12 17v4M3 12h4M17 12h4M5.6 5.6l2.8 2.8M15.6 15.6l2.8 2.8M18.4 5.6l-2.8 2.8M8.4 15.6l-2.8 2.8"/></svg>
-        5부(43화~) 이어서 제작
+      <a class="cta" href="#ep1">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7"/><path d="M3 4v5h5"/></svg>
+        1화부터 다시 보기
       </a>
-      <p class="cta-sub">4부(1~42화) 840컷 완결 · 5부 43~50화 순차 연재 예정</p>
+      <button class="cta ghost" type="button" id="endListBtn">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
+        목록으로
+      </button>
+      <p class="cta-sub">총 50화 1,000컷 완결 · 2026.12.11</p>
     </section>
 
   </div>
@@ -13343,9 +15770,9 @@
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v4M12 17v4M3 12h4M17 12h4"/><circle cx="12" cy="12" r="3.2"/></svg>
       <span id="bbNextT">2화 보기</span>
     </a>
-    <a class="bb-cta" id="bbAsk" href="prompt:인생 2회차 5부(43화~)도 이어서 만들어 줘!" hidden aria-label="5부(43화~) 제작 요청">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v4M12 17v4M3 12h4M17 12h4"/><circle cx="12" cy="12" r="3.2"/></svg>
-      5부 요청
+    <a class="bb-cta" id="bbAsk" href="#ep1" hidden aria-label="1화부터 다시 보기">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7"/><path d="M3 4v5h5"/></svg>
+      1화부터
     </a>
   </div>
 </div>
@@ -13693,7 +16120,7 @@
       views: "44,190",
       likes: 596,
       commentsBase: 388,
-      placeholder: "2부 완결! 3부(21~50화)에서 가장 보고 싶은 장면은 무엇인가요?",
+      placeholder: "2부 완결! 3부(21~32화)에서 가장 보고 싶은 장면은 무엇인가요?",
       keys: {
         liked: "wt_life2_ep20_liked",
         likeCount: "wt_life2_ep20_like_count",
@@ -13897,7 +16324,7 @@
       views: "31,240",
       likes: 428,
       commentsBase: 249,
-      placeholder: "3부 완결! 4부(33~50화)에서 가장 보고 싶은 건 무엇인가요?",
+      placeholder: "3부 완결! 4부(33~42화)에서 가장 보고 싶은 건 무엇인가요?",
       keys: {
         liked: "wt_life2_ep32_liked",
         likeCount: "wt_life2_ep32_like_count",
@@ -14073,6 +16500,142 @@
         likeCount: "wt_life2_ep42_like_count",
         comments: "wt_life2_ep42_comments"
       }
+    },
+    "43": {
+      badge: "EP.43",
+      titleHtml: "2024년,<br>남은 카드",
+      pickK: "43화",
+      pickTitle: "2024년, 남은 카드",
+      date: "2026.12.11",
+      star: "★ 9.8",
+      views: "22,180",
+      likes: 325,
+      commentsBase: 184,
+      placeholder: "2024년의 남은 카드, 여러분이라면 어느 쪽부터 치우시겠어요?",
+      keys: {
+        liked: "wt_life2_ep43_liked",
+        likeCount: "wt_life2_ep43_like_count",
+        comments: "wt_life2_ep43_comments"
+      }
+    },
+    "44": {
+      badge: "EP.44",
+      titleHtml: "가족",
+      pickK: "44화",
+      pickTitle: "가족",
+      date: "2026.12.11",
+      star: "★ 9.9",
+      views: "24,610",
+      likes: 368,
+      commentsBase: 211,
+      placeholder: "가족에게 1회차엔 못 했던 말, 있다면 무엇인가요?",
+      keys: {
+        liked: "wt_life2_ep44_liked",
+        likeCount: "wt_life2_ep44_like_count",
+        comments: "wt_life2_ep44_comments"
+      }
+    },
+    "45": {
+      badge: "EP.45",
+      titleHtml: "2025년,<br>후계 구도",
+      pickK: "45화",
+      pickTitle: "2025년, 후계 구도",
+      date: "2026.12.11",
+      star: "★ 9.8",
+      views: "20,940",
+      likes: 306,
+      commentsBase: 173,
+      placeholder: "2025년의 후계 구도, 회사를 맡을 사람은 누구여야 할까요?",
+      keys: {
+        liked: "wt_life2_ep45_liked",
+        likeCount: "wt_life2_ep45_like_count",
+        comments: "wt_life2_ep45_comments"
+      }
+    },
+    "46": {
+      badge: "EP.46",
+      titleHtml: "그날이<br>다가온다",
+      pickK: "46화",
+      pickTitle: "그날이 다가온다",
+      date: "2026.12.11",
+      star: "★ 9.9",
+      views: "22,380",
+      likes: 331,
+      commentsBase: 187,
+      placeholder: "3월 2일이 다가온다면, 여러분은 무엇부터 준비하시겠어요?",
+      keys: {
+        liked: "wt_life2_ep46_liked",
+        likeCount: "wt_life2_ep46_like_count",
+        comments: "wt_life2_ep46_comments"
+      }
+    },
+    "47": {
+      badge: "EP.47",
+      titleHtml: "최민규의<br>마지막 수",
+      pickK: "47화",
+      pickTitle: "최민규의 마지막 수",
+      date: "2026.12.11",
+      star: "★ 9.9",
+      views: "21,720",
+      likes: 319,
+      commentsBase: 180,
+      placeholder: "최민규의 마지막 수, 이 판은 어떻게 보셨나요?",
+      keys: {
+        liked: "wt_life2_ep47_liked",
+        likeCount: "wt_life2_ep47_like_count",
+        comments: "wt_life2_ep47_comments"
+      }
+    },
+    "48": {
+      badge: "EP.48",
+      titleHtml: "2026년<br>3월 1일",
+      pickK: "48화",
+      pickTitle: "2026년 3월 1일",
+      date: "2026.12.11",
+      star: "★ 9.9",
+      views: "23,410",
+      likes: 344,
+      commentsBase: 196,
+      placeholder: "2026년 3월 1일 밤, 여러분이라면 잠이 오셨을까요?",
+      keys: {
+        liked: "wt_life2_ep48_liked",
+        likeCount: "wt_life2_ep48_like_count",
+        comments: "wt_life2_ep48_comments"
+      }
+    },
+    "49": {
+      badge: "EP.49",
+      titleHtml: "3월 2일, 그날",
+      pickK: "49화",
+      pickTitle: "3월 2일, 그날",
+      date: "2026.12.11",
+      star: "★ 9.9",
+      views: "25,880",
+      likes: 387,
+      commentsBase: 223,
+      placeholder: "3월 2일, 그날. 12년 만에 바뀐 하루, 어떠셨나요?",
+      keys: {
+        liked: "wt_life2_ep49_liked",
+        likeCount: "wt_life2_ep49_like_count",
+        comments: "wt_life2_ep49_comments"
+      }
+    },
+    "50": {
+      badge: "EP.50",
+      titleHtml: "정상에서<br>맞이한 아침",
+      pickK: "50화",
+      pickTitle: "정상에서 맞이한 아침",
+      date: "2026.12.11",
+      star: "★ 10.0",
+      views: "34,920",
+      likes: 498,
+      commentsBase: 287,
+      placeholder: "완결! 마지막 문장을 읽고, 여러분의 '두 번째'는 무엇인가요?",
+      keys: {
+        liked: "wt_life2_ep50_liked",
+        likeCount: "wt_life2_ep50_like_count",
+        comments: "wt_life2_ep50_comments"
+      }
     }
   };
 
@@ -14189,8 +16752,8 @@
       pkK = el("pkK"), pkT = el("pkT");
   var bbPrev = el("bbPrev"), bbNext = el("bbNext"), bbAsk = el("bbAsk"),
       bbNextT = el("bbNextT"), bbPrevT = document.querySelector("#bbPrev .bb-ep-t");
-  var NEXT_EP = { "1": "2", "2": "3", "3": "4", "4": "5", "5": "6", "6": "7", "7": "8", "8": "9", "9": "10", "10": "11", "11": "12", "12": "13", "13": "14", "14": "15", "15": "16", "16": "17", "17": "18", "18": "19", "19": "20", "20": "21", "21": "22", "22": "23", "23": "24", "24": "25", "25": "26", "26": "27", "27": "28", "28": "29", "29": "30", "30": "31", "31": "32", "32": "33", "33": "34", "34": "35", "35": "36", "36": "37", "37": "38", "38": "39", "39": "40", "40": "41", "41": "42" };
-  var EP_NAME = { "1": "1화", "2": "2화", "3": "3화", "4": "4화", "5": "5화", "6": "6화", "7": "7화", "8": "8화", "9": "9화", "10": "10화", "11": "11화", "12": "12화", "13": "13화", "14": "14화", "15": "15화", "16": "16화", "17": "17화", "18": "18화", "19": "19화", "20": "20화", "21": "21화", "22": "22화", "23": "23화", "24": "24화", "25": "25화", "26": "26화", "27": "27화", "28": "28화", "29": "29화", "30": "30화", "31": "31화", "32": "32화", "33": "33화", "34": "34화", "35": "35화", "36": "36화", "37": "37화", "38": "38화", "39": "39화", "40": "40화", "41": "41화", "42": "42화" };
+  var NEXT_EP = { "1": "2", "2": "3", "3": "4", "4": "5", "5": "6", "6": "7", "7": "8", "8": "9", "9": "10", "10": "11", "11": "12", "12": "13", "13": "14", "14": "15", "15": "16", "16": "17", "17": "18", "18": "19", "19": "20", "20": "21", "21": "22", "22": "23", "23": "24", "24": "25", "25": "26", "26": "27", "27": "28", "28": "29", "29": "30", "30": "31", "31": "32", "32": "33", "33": "34", "34": "35", "35": "36", "36": "37", "37": "38", "38": "39", "39": "40", "40": "41", "41": "42", "42": "43", "43": "44", "44": "45", "45": "46", "46": "47", "47": "48", "48": "49", "49": "50" };
+  var EP_NAME = { "1": "1화", "2": "2화", "3": "3화", "4": "4화", "5": "5화", "6": "6화", "7": "7화", "8": "8화", "9": "9화", "10": "10화", "11": "11화", "12": "12화", "13": "13화", "14": "14화", "15": "15화", "16": "16화", "17": "17화", "18": "18화", "19": "19화", "20": "20화", "21": "21화", "22": "22화", "23": "23화", "24": "24화", "25": "25화", "26": "26화", "27": "27화", "28": "28화", "29": "29화", "30": "30화", "31": "31화", "32": "32화", "33": "33화", "34": "34화", "35": "35화", "36": "36화", "37": "37화", "38": "38화", "39": "39화", "40": "40화", "41": "41화", "42": "42화", "43": "43화", "44": "44화", "45": "45화", "46": "46화", "47": "47화", "48": "48화", "49": "49화", "50": "50화" };
 
   var likeState = {};
   (function initLikes() {
@@ -14405,7 +16968,7 @@
         if (bbNextT) bbNextT.textContent = EP_NAME[nextEp] + " 보기";
       }
     }
-    if (bbAsk) bbAsk.hidden = ep !== "42";
+    if (bbAsk) bbAsk.hidden = ep !== "50";
 
     if (cmInput) cmInput.placeholder = d.placeholder;
     if (cmChars) cmChars.textContent = (cmInput ? cmInput.value.length : 0) + " / 300";
@@ -14452,6 +17015,18 @@
     var v = "";
     try { v = sessionStorage.getItem("wt_life2_ep") || ""; } catch (e) {}
     return EPS[v] ? v : "1";
+  }
+
+  var endList = el("endListBtn");
+  if (endList) {
+    endList.addEventListener("click", function () {
+      window.scrollTo({ top: 0, behavior: "auto" });
+      // 같은 클릭 이벤트의 document 핸들러가 메뉴를 닫지 않도록 다음 tick 에 연다
+      window.setTimeout(function () {
+        if (epMenu) epMenu.hidden = false;
+        if (epBtn) epBtn.setAttribute("aria-expanded", "true");
+      }, 0);
+    });
   }
 
   setEpisode(epFromHash() || rememberedEp());
