@@ -1,0 +1,383 @@
+<!DOCTYPE html>
+<html lang="ko" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#f3efe6">
+<script>
+  (function () {
+    try {
+      var t = localStorage.getItem("wt_life2_theme");
+      if (t !== "light" && t !== "dark") {
+        t = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+      }
+      document.documentElement.setAttribute("data-theme", t);
+    } catch (e) {}
+  })();
+</script>
+<meta name="description" content="인생 2회차: 루저의 역습 — 쇼츠 1~5화 모아보기. 9:16 세로 영상으로 다시 돌아온 스무 살, 이번엔 다르다.">
+<meta property="og:title" content="인생 2회차: 루저의 역습 — 쇼츠 1~5화">
+<meta property="og:description" content="웹툰 「인생 2회차: 루저의 역습」 쇼츠 1~5화 모아보기.">
+<meta property="og:type" content="website">
+<title>인생 2회차: 루저의 역습 — 쇼츠 1~5화</title>
+<style>
+  :root{
+    --paper:#f3efe6;
+    --paper-2:#ece7db;
+    --card:#fffdf8;
+    --card-2:#f8f4ea;
+    --ink:#17181c;
+    --ink-2:#5f626c;
+    --ink-3:#8b8e98;
+    --line:#dfd8c8;
+    --line-strong:#c9c0ac;
+    --accent:#d99a1c;
+    --accent-2:#f5c451;
+    --accent-ink:#5c3d00;
+    --shadow:0 18px 50px -24px rgba(40,32,12,.45);
+    --font-read:"Pretendard","Pretendard Variable",-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Noto Sans KR",system-ui,sans-serif;
+    --font-display:"Black Han Sans","Jua","Pretendard",-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Noto Sans KR",system-ui,sans-serif;
+  }
+  :root[data-theme="dark"]{
+    --paper:#0b0c10;
+    --paper-2:#11131a;
+    --card:#161a22;
+    --card-2:#1b202a;
+    --ink:#eceef4;
+    --ink-2:#a2a8b6;
+    --ink-3:#767d8b;
+    --line:#262b36;
+    --line-strong:#3a4250;
+    --accent:#f0b23c;
+    --accent-2:#ffd166;
+    --accent-ink:#20160a;
+    --shadow:0 18px 50px -24px rgba(0,0,0,.8);
+  }
+
+  *,*::before,*::after{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+  body{
+    margin:0;
+    background:
+      radial-gradient(1200px 480px at 50% -180px, color-mix(in srgb,var(--accent) 16%,transparent), transparent 70%),
+      var(--paper);
+    color:var(--ink);
+    font-family:var(--font-read);
+    font-size:16px;
+    line-height:1.6;
+    letter-spacing:-.01em;
+    -webkit-font-smoothing:antialiased;
+    padding-bottom:calc(48px + env(safe-area-inset-bottom));
+  }
+  a{color:inherit;text-decoration:none}
+  button{font:inherit;color:inherit;cursor:pointer}
+  :focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:6px}
+
+  /* ── top bar ──────────────────────────────────────────── */
+  .topbar{
+    position:sticky;top:0;z-index:50;
+    background:color-mix(in srgb,var(--paper) 90%,transparent);
+    -webkit-backdrop-filter:saturate(1.4) blur(14px);
+    backdrop-filter:saturate(1.4) blur(14px);
+    border-bottom:1px solid var(--line);
+  }
+  .topbar-in{
+    max-width:1080px;margin:0 auto;
+    display:flex;align-items:center;gap:10px;
+    padding:9px clamp(12px,3vw,22px);
+    padding-top:calc(9px + env(safe-area-inset-top));
+  }
+  .back-link{
+    display:inline-flex;align-items:center;gap:6px;
+    padding:7px 12px 7px 9px;border-radius:999px;
+    background:var(--card);border:1px solid var(--line);
+    font-size:14px;font-weight:700;color:var(--ink-2);
+    white-space:nowrap;
+  }
+  .back-link:hover{border-color:var(--line-strong);color:var(--ink)}
+  .brand{
+    flex:1 1 auto;min-width:0;
+    font-weight:800;font-size:15px;
+    overflow:hidden;text-overflow:ellipsis;white-space:nowrap;
+  }
+  .brand small{color:var(--ink-3);font-weight:600;margin-left:6px}
+  .theme-btn{
+    flex:0 0 auto;display:grid;place-items:center;
+    width:38px;height:38px;border-radius:50%;
+    background:var(--card);border:1px solid var(--line);
+  }
+  .theme-btn:hover{border-color:var(--line-strong)}
+  .theme-btn svg{width:18px;height:18px;stroke:currentColor;fill:none;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+  :root[data-theme="light"] .icon-sun{display:none}
+  :root[data-theme="dark"] .icon-moon{display:none}
+
+  /* ── layout ───────────────────────────────────────────── */
+  .wrap{max-width:1080px;margin:0 auto;padding:0 clamp(14px,3vw,22px)}
+
+  .hero{padding:26px 0 8px}
+  .eyebrow{
+    display:inline-flex;align-items:center;gap:6px;
+    padding:4px 10px;border-radius:999px;
+    background:color-mix(in srgb,var(--accent) 18%,var(--card));
+    border:1px solid color-mix(in srgb,var(--accent) 45%,var(--line));
+    color:var(--accent-ink);font-weight:800;font-size:12px;letter-spacing:.04em;
+  }
+  :root[data-theme="dark"] .eyebrow{color:var(--accent-2)}
+  .hero h1{
+    margin:12px 0 6px;
+    font-family:var(--font-display);
+    font-weight:400;font-size:clamp(28px,6.2vw,44px);line-height:1.18;
+    letter-spacing:-.02em;
+  }
+  .hero p{margin:0;color:var(--ink-2);font-size:15px;max-width:640px}
+  .hero-meta{
+    display:flex;flex-wrap:wrap;gap:8px;margin-top:14px;
+  }
+  .pill{
+    display:inline-flex;align-items:center;gap:5px;
+    padding:5px 11px;border-radius:999px;
+    background:var(--card);border:1px solid var(--line);
+    font-size:12.5px;font-weight:700;color:var(--ink-2);
+  }
+  .pill b{color:var(--ink)}
+
+  /* ── cards ────────────────────────────────────────────── */
+  .grid{
+    display:grid;gap:18px;margin-top:20px;
+    grid-template-columns:repeat(auto-fill,minmax(min(100%,290px),1fr));
+    align-items:start;
+  }
+  .card{
+    min-width:0;
+    background:var(--card);
+    border:1px solid var(--line);
+    border-radius:20px;
+    box-shadow:var(--shadow);
+    overflow:hidden;
+    display:flex;flex-direction:column;
+  }
+  .card-head{
+    display:flex;align-items:flex-start;gap:10px;
+    padding:14px 16px 12px;
+  }
+  .ep-no{
+    flex:0 0 auto;
+    font-family:var(--font-display);
+    font-size:13px;letter-spacing:.03em;
+    padding:4px 9px;border-radius:9px;
+    background:linear-gradient(135deg,var(--accent),var(--accent-2));
+    color:var(--accent-ink);
+    line-height:1.3;
+  }
+  .card-title{flex:1 1 auto;min-width:0}
+  .card-title h2{
+    margin:0;font-size:16px;font-weight:800;line-height:1.38;
+    letter-spacing:-.015em;word-break:keep-all;
+  }
+  .dur{
+    flex:0 0 auto;
+    font-size:12px;font-weight:800;color:var(--ink-2);
+    padding:3px 8px;border-radius:999px;
+    background:var(--card-2);border:1px solid var(--line);
+    font-variant-numeric:tabular-nums;white-space:nowrap;
+  }
+  .player{
+    position:relative;
+    background:#000;
+    width:100%;
+    aspect-ratio:9/16;
+  }
+  .player video{
+    display:block;width:100%;height:100%;
+    object-fit:contain;background:#000;
+    vertical-align:top;
+  }
+  .card-foot{
+    display:flex;flex-wrap:wrap;gap:8px;
+    padding:12px 14px 14px;
+    border-top:1px solid var(--line);
+  }
+  .btn{
+    display:inline-flex;align-items:center;justify-content:center;gap:6px;
+    min-height:38px;padding:8px 12px;
+    border-radius:11px;
+    font-size:13px;font-weight:800;
+    border:1px solid var(--line);
+    background:var(--card-2);
+    color:var(--ink);
+    white-space:nowrap;
+  }
+  .btn svg{width:15px;height:15px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+  .btn:hover{border-color:var(--line-strong)}
+  .btn.primary{
+    background:linear-gradient(135deg,var(--accent),var(--accent-2));
+    border-color:transparent;color:var(--accent-ink);
+  }
+  .btn.primary:hover{filter:brightness(1.04)}
+  .btn.ghost{background:transparent}
+  .btn.grow{flex:1 1 auto}
+
+  /* ── footer ───────────────────────────────────────────── */
+  .foot{
+    margin-top:30px;padding:20px 0 8px;
+    border-top:1px solid var(--line);
+    display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;
+    color:var(--ink-3);font-size:13px;
+  }
+  .foot a{font-weight:800;color:var(--ink-2);text-decoration:underline;text-underline-offset:3px}
+  .foot a:hover{color:var(--ink)}
+
+  @media (max-width:420px){
+    .card-head{padding:12px 13px 10px}
+    .card-foot{padding:11px 12px 13px}
+    .btn{font-size:12.5px;padding:8px 10px}
+  }
+  @media (prefers-reduced-motion:reduce){
+    html{scroll-behavior:auto}
+  }
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="topbar-in">
+    <a class="back-link" href="../">←&nbsp;본편 보기</a>
+    <div class="brand">인생 2회차 <small>쇼츠 1~5화</small></div>
+    <button class="theme-btn" id="themeBtn" type="button" aria-label="라이트/다크 테마 전환" title="테마 전환">
+      <svg class="icon-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 14.2A8.5 8.5 0 0 1 9.8 3.5a8.5 8.5 0 1 0 10.7 10.7Z"/></svg>
+      <svg class="icon-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.4M12 19.1v2.4M2.5 12h2.4M19.1 12h2.4M5.2 5.2l1.7 1.7M17.1 17.1l1.7 1.7M18.8 5.2l-1.7 1.7M6.9 17.1l-1.7 1.7"/></svg>
+    </button>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="hero">
+    <span class="eyebrow">SHORTS · 9:16 세로 영상</span>
+    <h1>「인생 2회차: 루저의 역습」<br>쇼츠 1~5화</h1>
+    <p>다시 돌아온 스무 살, 이번엔 다르다. 웹툰 본편을 세로 쇼츠로 짧게 담았습니다. 영상은 바로 재생하거나 MP4로 내려받아 볼 수 있어요.</p>
+    <div class="hero-meta">
+      <span class="pill"><b>5편</b> · 1~5화</span>
+      <span class="pill">총 <b>3분 35초</b></span>
+      <span class="pill">1080×1920 · 30fps</span>
+    </div>
+  </section>
+
+  <section class="grid" aria-label="쇼츠 목록">
+
+    <article class="card" id="ep01">
+      <div class="card-head">
+        <span class="ep-no">EP 01</span>
+        <div class="card-title"><h2>다시 돌아온 스무 살, 이번엔 다르다</h2></div>
+        <span class="dur">44.7초</span>
+      </div>
+      <div class="player">
+        <video controls playsinline preload="metadata" width="1080" height="1920" src="ep01.mp4">브라우저가 video 태그를 지원하지 않습니다. <a href="ep01.mp4">ep01.mp4 다운로드</a></video>
+      </div>
+      <div class="card-foot">
+        <a class="btn primary grow" href="ep01.mp4" download="인생2회차_쇼츠_1화.mp4">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12M7 10.5l5 5 5-5M4.5 20.5h15"/></svg>MP4 다운로드
+        </a>
+        <a class="btn" href="ep01.srt" download="인생2회차_쇼츠_1화.srt">자막 SRT</a>
+        <a class="btn ghost" href="../">웹툰 본편 보기</a>
+      </div>
+    </article>
+
+    <article class="card" id="ep02">
+      <div class="card-head">
+        <span class="ep-no">EP 02</span>
+        <div class="card-title"><h2>첫 번째 반전, 그놈들 앞에서의 등장</h2></div>
+        <span class="dur">44.6초</span>
+      </div>
+      <div class="player">
+        <video controls playsinline preload="metadata" width="1080" height="1920" src="ep02.mp4">브라우저가 video 태그를 지원하지 않습니다. <a href="ep02.mp4">ep02.mp4 다운로드</a></video>
+      </div>
+      <div class="card-foot">
+        <a class="btn primary grow" href="ep02.mp4" download="인생2회차_쇼츠_2화.mp4">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12M7 10.5l5 5 5-5M4.5 20.5h15"/></svg>MP4 다운로드
+        </a>
+        <a class="btn" href="ep02.srt" download="인생2회차_쇼츠_2화.srt">자막 SRT</a>
+        <a class="btn ghost" href="../">웹툰 본편 보기</a>
+      </div>
+    </article>
+
+    <article class="card" id="ep03">
+      <div class="card-head">
+        <span class="ep-no">EP 03</span>
+        <div class="card-title"><h2>3평 방에 붙은 첫 번째 전략</h2></div>
+        <span class="dur">43.1초</span>
+      </div>
+      <div class="player">
+        <video controls playsinline preload="metadata" width="1080" height="1920" src="ep03.mp4">브라우저가 video 태그를 지원하지 않습니다. <a href="ep03.mp4">ep03.mp4 다운로드</a></video>
+      </div>
+      <div class="card-foot">
+        <a class="btn primary grow" href="ep03.mp4" download="인생2회차_쇼츠_3화.mp4">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12M7 10.5l5 5 5-5M4.5 20.5h15"/></svg>MP4 다운로드
+        </a>
+        <a class="btn" href="ep03.srt" download="인생2회차_쇼츠_3화.srt">자막 SRT</a>
+        <a class="btn ghost" href="../">웹툰 본편 보기</a>
+      </div>
+    </article>
+
+    <article class="card" id="ep04">
+      <div class="card-head">
+        <span class="ep-no">EP 04</span>
+        <div class="card-title"><h2>첫 번째 시드머니, 판을 여는 열쇠</h2></div>
+        <span class="dur">38.1초</span>
+      </div>
+      <div class="player">
+        <video controls playsinline preload="metadata" width="1080" height="1920" src="ep04.mp4">브라우저가 video 태그를 지원하지 않습니다. <a href="ep04.mp4">ep04.mp4 다운로드</a></video>
+      </div>
+      <div class="card-foot">
+        <a class="btn primary grow" href="ep04.mp4" download="인생2회차_쇼츠_4화.mp4">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12M7 10.5l5 5 5-5M4.5 20.5h15"/></svg>MP4 다운로드
+        </a>
+        <a class="btn" href="ep04.srt" download="인생2회차_쇼츠_4화.srt">자막 SRT</a>
+        <a class="btn ghost" href="../">웹툰 본편 보기</a>
+      </div>
+    </article>
+
+    <article class="card" id="ep05">
+      <div class="card-head">
+        <span class="ep-no">EP 05</span>
+        <div class="card-title"><h2>이번 생엔, 내 편부터 지킨다</h2></div>
+        <span class="dur">44.7초</span>
+      </div>
+      <div class="player">
+        <video controls playsinline preload="metadata" width="1080" height="1920" src="ep05.mp4">브라우저가 video 태그를 지원하지 않습니다. <a href="ep05.mp4">ep05.mp4 다운로드</a></video>
+      </div>
+      <div class="card-foot">
+        <a class="btn primary grow" href="ep05.mp4" download="인생2회차_쇼츠_5화.mp4">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12M7 10.5l5 5 5-5M4.5 20.5h15"/></svg>MP4 다운로드
+        </a>
+        <a class="btn" href="ep05.srt" download="인생2회차_쇼츠_5화.srt">자막 SRT</a>
+        <a class="btn ghost" href="../">웹툰 본편 보기</a>
+      </div>
+    </article>
+
+  </section>
+
+  <footer class="foot">
+    <span>「인생 2회차: 루저의 역습」 쇼츠 1~5화 · 1화~50화 완결 웹툰</span>
+    <a href="../">웹툰 본편 1화부터 보기 →</a>
+  </footer>
+</main>
+
+<script>
+  (function () {
+    var btn = document.getElementById("themeBtn");
+    var root = document.documentElement;
+    function apply(t) {
+      root.setAttribute("data-theme", t);
+      try { localStorage.setItem("wt_life2_theme", t); } catch (e) {}
+    }
+    apply(root.getAttribute("data-theme") === "dark" ? "dark" : "light");
+    if (btn) {
+      btn.addEventListener("click", function () {
+        apply(root.getAttribute("data-theme") === "dark" ? "light" : "dark");
+      });
+    }
+  })();
+</script>
+</body>
+</html>
